@@ -1,0 +1,155 @@
+---
+import { href } from '../lib/taxonomy';
+import { CATEGORY_META, type SkillCategory } from '../lib/taxonomy';
+import type { SkillDemand } from '../lib/stats';
+
+interface Props {
+  items: SkillDemand[];
+  /** 표시할 최대 행 수 */
+  limit?: number;
+  caption?: string;
+}
+
+const { items, limit = 12, caption } = Astro.props;
+
+// 언급이 0인 역량은 막대에서 빼되, 표에서는 볼 수 있게 둡니다.
+const mentioned = items.filter((d) => d.total > 0);
+const rows = mentioned.slice(0, limit);
+const scaleMax = Math.max(1, ...rows.map((r) => r.total));
+const denominator = items[0]?.of ?? 0;
+---
+
+{
+  rows.length === 0 ? (
+    <p class="rounded-lg border border-dashed border-line-strong px-4 py-8 text-center text-sm text-ink-2">
+      아직 집계할 공고가 없습니다. <code class="text-xs">src/content/postings/</code>에 공고를
+      추가하면 여기에 빈도가 나타납니다.
+    </p>
+  ) : (
+    <figure class="m-0">
+      {/* 범례 — 두 계열이므로 필요합니다 */}
+      <div class="mb-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-ink-2">
+        <span class="inline-flex items-center gap-2">
+          <span
+            class="h-2.5 w-4 rounded-sm"
+            style="background:var(--chart-bar)"
+            aria-hidden="true"
+          />
+          자격요건
+        </span>
+        <span class="inline-flex items-center gap-2">
+          <span
+            class="h-2.5 w-4 rounded-sm"
+            style="background:var(--chart-bar-muted)"
+            aria-hidden="true"
+          />
+          우대사항
+        </span>
+        <span class="text-ink-3">공고 {denominator}건 기준</span>
+      </div>
+
+      <ul class="flex flex-col gap-2.5">
+        {rows.map((d) => {
+          const meta = CATEGORY_META[d.skill.data.category as SkillCategory];
+          const reqPct = (d.required / scaleMax) * 100;
+          const prefPct = (d.preferred / scaleMax) * 100;
+          return (
+            <li class="group grid grid-cols-[minmax(7rem,11rem)_1fr_auto] items-center gap-3 sm:grid-cols-[14rem_1fr_auto] sm:gap-4">
+              <a
+                href={href(`/skills/${d.skill.id}`)}
+                class="flex min-w-0 items-center gap-2 text-sm text-ink-1 hover:text-accent hover:underline"
+              >
+                <span
+                  class="size-2 shrink-0 rounded-full"
+                  style={`background:${meta.cssVar}`}
+                  aria-hidden="true"
+                />
+                <span class="truncate" title={d.skill.data.name}>
+                  {d.skill.data.name}
+                </span>
+              </a>
+
+              {/* 막대 — 베이스라인에 붙고, 두 구간 사이에 2px 표면 간격 */}
+              <div class="relative h-2.5">
+                <div class="absolute inset-y-0 left-0 flex w-full">
+                  {d.required > 0 && (
+                    <div
+                      class="h-full rounded-l-[4px]"
+                      style={`width:${reqPct}%;background:var(--chart-bar);${
+                        d.preferred === 0 ? 'border-radius:4px' : ''
+                      }`}
+                    />
+                  )}
+                  {d.preferred > 0 && (
+                    <div
+                      class="h-full rounded-r-[4px]"
+                      style={`width:${prefPct}%;background:var(--chart-bar-muted);margin-left:${
+                        d.required > 0 ? '2px' : '0'
+                      };${d.required === 0 ? 'border-radius:4px' : ''}`}
+                    />
+                  )}
+                </div>
+              </div>
+
+              {/* 직접 라벨 — 모든 행에 값이 보이므로 색 대비에 기대지 않습니다 */}
+              <span class="tabular w-8 text-right text-sm font-semibold text-ink-1">
+                {d.total}
+              </span>
+            </li>
+          );
+        })}
+      </ul>
+
+      {caption && <figcaption class="mt-4 text-xs text-ink-3">{caption}</figcaption>}
+
+      <details class="mt-5 text-sm">
+        <summary class="cursor-pointer text-ink-2 hover:text-ink-1">
+          표로 보기 ({mentioned.length}개 역량)
+        </summary>
+        <div class="mt-3 overflow-x-auto">
+          <table class="w-full border-collapse text-left text-sm">
+            <thead>
+              <tr class="border-b border-line text-xs text-ink-2">
+                <th scope="col" class="py-2 pr-4 font-medium">
+                  역량
+                </th>
+                <th scope="col" class="py-2 pr-4 font-medium">
+                  분류
+                </th>
+                <th scope="col" class="tabular py-2 pr-4 text-right font-medium">
+                  자격요건
+                </th>
+                <th scope="col" class="tabular py-2 pr-4 text-right font-medium">
+                  우대사항
+                </th>
+                <th scope="col" class="tabular py-2 text-right font-medium">
+                  합계
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {mentioned.map((d) => (
+                <tr class="border-b border-line last:border-0">
+                  <td class="py-2 pr-4">
+                    <a
+                      href={href(`/skills/${d.skill.id}`)}
+                      class="text-ink-1 hover:text-accent hover:underline"
+                    >
+                      {d.skill.data.name}
+                    </a>
+                  </td>
+                  <td class="py-2 pr-4 text-ink-2">
+                    {CATEGORY_META[d.skill.data.category as SkillCategory].label}
+                  </td>
+                  <td class="tabular py-2 pr-4 text-right text-ink-2">{d.required}</td>
+                  <td class="tabular py-2 pr-4 text-right text-ink-2">{d.preferred}</td>
+                  <td class="tabular py-2 text-right font-semibold text-ink-1">{d.total}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </details>
+    </figure>
+  )
+}

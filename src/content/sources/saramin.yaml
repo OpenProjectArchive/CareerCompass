@@ -1,0 +1,15 @@
+name: 사람인
+url: https://www.saramin.co.kr/
+kind: general
+region: 국내
+cadence: weekly
+tracks: [dev, data, ml, neuro]
+summary: >-
+  국내 공고 수가 가장 많습니다. IT 전문 플랫폼이 놓치는 중소 제조·의료기기 회사
+  공고가 여기에 있습니다.
+whatYouFind: >-
+  전 직군. 신경신호 쪽이라면 의료기기 제조사, 헬스케어 장비 회사, 연구용역 업체의
+  연구개발직이 이 플랫폼에만 올라오는 경우가 꽤 있습니다.
+tips:
+  - 공고 수가 많은 만큼 노이즈도 많다. "연구개발" 직무 + 산업 "의료기기"로 좁혀서 보는 편이 낫다.
+  - 스크랩과 알림 설정을 쓰면 반복 검색을 줄일 수 있다.

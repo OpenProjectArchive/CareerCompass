@@ -1,0 +1,235 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SkillChip from '../../components/SkillChip.astro';
+import StatTile from '../../components/StatTile.astro';
+import { computeDemand, postingsRequiring, type Skill } from '../../lib/stats';
+import {
+  CATEGORY_META,
+  WEIGHT_META,
+  LEVEL_META,
+  href,
+  formatDate,
+  type SkillCategory,
+  type SkillWeight,
+} from '../../lib/taxonomy';
+
+export const getStaticPaths = (async () => {
+  const skills = await getCollection('skills');
+  return skills.map((skill) => ({ params: { id: skill.id }, props: { skill } }));
+}) satisfies GetStaticPaths;
+
+const { skill } = Astro.props;
+const d = skill.data;
+
+const allSkills = await getCollection('skills');
+const postings = await getCollection('postings');
+const skillMap = new Map<string, Skill>(allSkills.map((s) => [s.id, s]));
+
+const demand = computeDemand(postings, allSkills).find((x) => x.skill.id === skill.id);
+const mentions = postingsRequiring(postings, skill.id);
+const related = d.relatedSkills.map((r) => skillMap.get(r.id)).filter((s): s is Skill => !!s);
+
+const category = CATEGORY_META[d.category as SkillCategory];
+const weight = WEIGHT_META[d.weight as SkillWeight];
+
+const RESOURCE_LABELS: Record<string, string> = {
+  course: '강의',
+  book: '책',
+  paper: '논문',
+  docs: '문서',
+  dataset: '데이터셋',
+  tool: '도구',
+  video: '영상',
+  article: '링크',
+};
+---
+
+<BaseLayout title={d.name} description={d.summary} section="skills">
+  <nav aria-label="경로" class="mb-6 text-sm text-ink-2">
+    <a href={href('/skills')} class="hover:text-accent hover:underline">역량</a>
+    <span class="mx-2 text-ink-3">/</span>
+    <span class="text-ink-1">{d.name}</span>
+  </nav>
+
+  <header class="mb-10">
+    <div class="flex flex-wrap items-center gap-2 text-sm">
+      <span class="inline-flex items-center gap-1.5 font-medium text-ink-2">
+        <span
+          class="size-2.5 rounded-full"
+          style={`background:${category.cssVar}`}
+          aria-hidden="true"></span>
+        {category.label}
+      </span>
+      <span class="text-ink-3">·</span>
+      <span class="text-ink-2" title={weight.description}>{weight.label} 역량</span>
+    </div>
+
+    <h1 class="mt-3 text-4xl font-bold tracking-tight">{d.name}</h1>
+    <p class="mt-4 max-w-3xl text-lg leading-relaxed text-ink-2">{d.summary}</p>
+
+    {
+      d.aliases.length > 0 && (
+        <p class="mt-4 text-sm text-ink-3">
+          공고에서 이렇게도 쓰입니다 · {d.aliases.join(' / ')}
+        </p>
+      )
+    }
+  </header>
+
+  <section class="mb-12 grid grid-cols-2 gap-4 sm:grid-cols-3">
+    <StatTile
+      label="자격요건에 등장"
+      value={demand?.required ?? 0}
+      unit="건"
+      hint="없으면 지원 자체가 막히는 경우"
+    />
+    <StatTile label="우대사항에 등장" value={demand?.preferred ?? 0} unit="건" hint="있으면 유리한 경우" />
+    <StatTile
+      label="전체 공고 대비"
+      value={demand && demand.of > 0 ? Math.round((demand.total / demand.of) * 100) : 0}
+      unit="%"
+      hint={`수집된 공고 ${demand?.of ?? 0}건 기준`}
+    />
+  </section>
+
+  <div class="grid gap-12 lg:grid-cols-[1.6fr_1fr]">
+    <div class="min-w-0">
+      {
+        d.howToPrepare.length > 0 && (
+          <section class="mb-12">
+            <h2 class="text-2xl font-bold tracking-tight">어떻게 준비하나</h2>
+            <ol class="mt-5 flex flex-col gap-4">
+              {d.howToPrepare.map((step, i) => (
+                <li class="flex gap-4">
+                  <span
+                    class="tabular mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full bg-surface-2 text-xs font-semibold text-ink-2"
+                    aria-hidden="true"
+                  >
+                    {i + 1}
+                  </span>
+                  <p class="leading-relaxed text-ink-1">{step}</p>
+                </li>
+              ))}
+            </ol>
+          </section>
+        )
+      }
+
+      {
+        d.provenBy.length > 0 && (
+          <section class="mb-12">
+            <h2 class="text-2xl font-bold tracking-tight">준비됐다는 증거</h2>
+            <p class="mt-2 text-ink-2">
+              "공부했다"가 아니라 이력서와 면접에서 내놓을 수 있는 형태입니다.
+            </p>
+            <ul class="mt-5 flex flex-col gap-3">
+              {d.provenBy.map((item) => (
+                <li class="flex gap-3 rounded-lg border border-line bg-surface-1 px-4 py-3">
+                  <svg
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="var(--status-good)"
+                    stroke-width="2.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    class="mt-0.5 shrink-0"
+                    aria-hidden="true"
+                  >
+                    <path d="M20 6 9 17l-5-5" />
+                  </svg>
+                  <span class="leading-relaxed text-ink-1">{item}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )
+      }
+
+      {
+        mentions.length > 0 && (
+          <section>
+            <h2 class="text-2xl font-bold tracking-tight">이 역량을 요구한 공고</h2>
+            <ul class="mt-5 flex flex-col gap-3">
+              {mentions.map(({ posting, kind }) => (
+                <li>
+                  <a
+                    href={href(`/postings/${posting.id}`)}
+                    class="card flex items-center gap-4 px-4 py-3 transition-colors hover:border-line-strong"
+                  >
+                    <span
+                      class:list={[
+                        'shrink-0 rounded px-2 py-0.5 text-[11px] font-semibold',
+                        kind === 'required'
+                          ? 'bg-accent-soft text-accent-ink'
+                          : 'bg-surface-2 text-ink-2',
+                      ]}
+                    >
+                      {kind === 'required' ? '자격요건' : '우대'}
+                    </span>
+                    <span class="min-w-0 flex-1">
+                      <span class="block truncate text-sm font-medium text-ink-1">
+                        {posting.data.title}
+                      </span>
+                      <span class="block truncate text-xs text-ink-3">
+                        {posting.data.company} · {LEVEL_META[posting.data.level]}
+                      </span>
+                    </span>
+                    <span class="shrink-0 text-xs text-ink-3">
+                      {formatDate(posting.data.postedAt)}
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )
+      }
+    </div>
+
+    <aside class="min-w-0">
+      {
+        d.resources.length > 0 && (
+          <section class="mb-10">
+            <h2 class="text-lg font-bold tracking-tight">자료</h2>
+            <ul class="mt-4 flex flex-col gap-3">
+              {d.resources.map((r) => (
+                <li class="card p-4">
+                  <span class="mb-1.5 inline-block rounded bg-surface-2 px-1.5 py-0.5 text-[11px] font-medium text-ink-2">
+                    {RESOURCE_LABELS[r.type] ?? r.type}
+                  </span>
+                  <a
+                    href={r.url}
+                    rel="noopener nofollow"
+                    class="block text-sm font-medium leading-snug text-ink-1 hover:text-accent hover:underline"
+                  >
+                    {r.title}
+                  </a>
+                  {r.note && <p class="mt-1.5 text-xs leading-relaxed text-ink-3">{r.note}</p>}
+                </li>
+              ))}
+            </ul>
+          </section>
+        )
+      }
+
+      {
+        related.length > 0 && (
+          <section>
+            <h2 class="text-lg font-bold tracking-tight">같이 보면 좋은 역량</h2>
+            <ul class="mt-4 flex flex-wrap gap-2">
+              {related.map((s) => (
+                <li>
+                  <SkillChip id={s.id} name={s.data.name} category={s.data.category} size="sm" />
+                </li>
+              ))}
+            </ul>
+          </section>
+        )
+      }
+    </aside>
+  </div>
+</BaseLayout>

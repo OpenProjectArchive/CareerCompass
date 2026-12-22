@@ -1,0 +1,250 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import {
+  CADENCE_META,
+  SOURCE_KIND_META,
+  SOURCE_KIND_ORDER,
+  href,
+  type SourceCadence,
+  type SourceKind,
+  type TrackId,
+} from '../lib/taxonomy';
+
+const sources = await getCollection('sources');
+const tracks = (await getCollection('tracks')).sort((a, b) => a.data.order - b.data.order);
+
+const byKind = SOURCE_KIND_ORDER.map((kind) => ({
+  kind,
+  items: sources
+    .filter((s) => s.data.kind === kind)
+    .sort(
+      (a, b) =>
+        Number(b.data.essential) - Number(a.data.essential) ||
+        a.data.name.localeCompare(b.data.name, 'ko'),
+    ),
+})).filter((g) => g.items.length > 0);
+
+// 번호를 붙여 보여주므로 순서에 근거가 있어야 합니다.
+// 파일 이름순이 아니라 분류 우선순위(학계 → 종합 → 기업 → 공공 → 해외 → 커뮤니티)를 따릅니다.
+const essentials = sources
+  .filter((s) => s.data.essential)
+  .sort(
+    (a, b) =>
+      SOURCE_KIND_ORDER.indexOf(a.data.kind as SourceKind) -
+      SOURCE_KIND_ORDER.indexOf(b.data.kind as SourceKind),
+  );
+const trackName = (id: TrackId) => tracks.find((t) => t.id === id)?.data.name ?? id;
+---
+
+<BaseLayout
+  title="공고 찾는 곳"
+  description="채용공고를 어디서 가져오는가. 학계·연구소, 종합 플랫폼, 해외, 커뮤니티별 출처와 검색 요령."
+  section="sources"
+>
+  <header class="mb-10">
+    <h1 class="text-4xl font-bold tracking-tight">공고 찾는 곳</h1>
+    <p class="mt-3 max-w-3xl text-lg leading-relaxed text-ink-2">
+      이 사이트의 모든 통계는 공고에서 나옵니다. 공고를 못 모으면 나머지가 전부 멈춥니다.
+      그런데 신경신호 분야는 공고가 한 군데 모여 있지 않습니다 — 연구실 자리는 BRIC에,
+      의료기기 회사는 사람인에, 스타트업은 원티드에, 해외 포닥은 또 다른 곳에 있습니다.
+      어디를 봐야 하는지 정리했습니다.
+    </p>
+  </header>
+
+  {/* 먼저 볼 곳 */}
+  <section class="mb-14">
+    <h2 class="text-2xl font-bold tracking-tight">시간이 없다면 여기부터</h2>
+    <p class="mt-2 max-w-2xl text-ink-2">
+      전부 돌 필요는 없습니다. 신경신호 쪽을 노린다면 이 {essentials.length}곳이 공고의
+      대부분을 덮습니다.
+    </p>
+    <ol class="mt-6 grid gap-3 sm:grid-cols-2">
+      {
+        essentials.map((s, i) => (
+          <li class="card flex items-start gap-4 p-4">
+            <span
+              class="tabular mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-full bg-accent-soft text-sm font-bold text-accent-ink"
+              aria-hidden="true"
+            >
+              {i + 1}
+            </span>
+            <div class="min-w-0">
+              <a
+                href={s.data.url}
+                rel="noopener nofollow"
+                class="font-semibold text-ink-1 hover:text-accent hover:underline"
+              >
+                {s.data.name}
+              </a>
+              <p class="mt-1 text-sm leading-relaxed text-ink-2">{s.data.summary}</p>
+              <p class="mt-1.5 text-xs text-ink-3">
+                {SOURCE_KIND_META[s.data.kind as SourceKind].label} · 확인 주기{' '}
+                {CADENCE_META[s.data.cadence as SourceCadence]}
+              </p>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  {/* 검색어 */}
+  <section class="mb-14">
+    <h2 class="text-2xl font-bold tracking-tight">무슨 말로 검색할 것인가</h2>
+    <p class="mt-2 max-w-3xl text-ink-2">
+      같은 일을 조직마다 다르게 부릅니다. "뇌파"로만 검색하면 "생체신호 알고리즘"
+      공고를 놓칩니다. 트랙별로 번갈아 넣어볼 말들입니다.
+    </p>
+    <div class="mt-6 flex flex-col gap-5">
+      {
+        tracks
+          .filter((t) => t.data.searchKeywords.length > 0)
+          .map((t) => (
+            <div class="card p-5">
+              <div class="flex items-center gap-2.5">
+                <span
+                  class="h-4 w-1 rounded-full"
+                  style={`background:${t.data.accent}`}
+                  aria-hidden="true"
+                />
+                <a
+                  href={href(`/tracks/${t.id}`)}
+                  class="font-semibold text-ink-1 hover:text-accent hover:underline"
+                >
+                  {t.data.name}
+                </a>
+              </div>
+              <ul class="mt-3 flex flex-wrap gap-1.5">
+                {t.data.searchKeywords.map((kw) => (
+                  <li class="rounded-md border border-line bg-surface-2 px-2 py-1 font-mono text-xs text-ink-1">
+                    {kw}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))
+      }
+    </div>
+  </section>
+
+  {/* 출처 전체 */}
+  <section>
+    <h2 class="text-2xl font-bold tracking-tight">출처 전체</h2>
+
+    <nav aria-label="출처 분류 바로가기" class="mt-4 flex flex-wrap gap-2">
+      {
+        byKind.map(({ kind, items }) => (
+          <a
+            href={`#kind-${kind}`}
+            class="rounded-full border border-line px-3 py-1 text-sm text-ink-2 transition-colors hover:border-line-strong hover:text-ink-1"
+          >
+            {SOURCE_KIND_META[kind].label}
+            <span class="tabular ml-1.5 text-ink-3">{items.length}</span>
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="mt-10 flex flex-col gap-14">
+      {
+        byKind.map(({ kind, items }) => (
+          <div id={`kind-${kind}`} class="scroll-mt-24">
+            <div class="flex items-center gap-2.5">
+              <span
+                class="size-3 rounded-sm"
+                style={`background:${SOURCE_KIND_META[kind].cssVar}`}
+                aria-hidden="true"
+              />
+              <h3 class="text-xl font-bold tracking-tight">{SOURCE_KIND_META[kind].label}</h3>
+            </div>
+            <p class="mt-1.5 text-ink-2">{SOURCE_KIND_META[kind].description}</p>
+
+            <div class="mt-5 flex flex-col gap-4">
+              {items.map((s) => (
+                <article class="card p-6">
+                  <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                    <h4 class="text-lg font-semibold">
+                      <a
+                        href={s.data.url}
+                        rel="noopener nofollow"
+                        class="text-ink-1 hover:text-accent hover:underline"
+                      >
+                        {s.data.name}
+                      </a>
+                    </h4>
+                    {s.data.essential && (
+                      <span class="rounded bg-accent-soft px-1.5 py-0.5 text-[11px] font-semibold text-accent-ink">
+                        핵심
+                      </span>
+                    )}
+                    <span class="text-xs text-ink-3">{s.data.region}</span>
+                    <span class="text-xs text-ink-3">·</span>
+                    <span class="text-xs text-ink-3">
+                      확인 주기 {CADENCE_META[s.data.cadence as SourceCadence]}
+                    </span>
+                  </div>
+
+                  <p class="mt-2.5 leading-relaxed text-ink-2">{s.data.summary}</p>
+
+                  <div class="mt-4 rounded-lg border border-line bg-surface-2 p-4">
+                    <p class="text-xs font-semibold text-ink-3">어떤 공고가 올라오나</p>
+                    <p class="mt-1 text-sm leading-relaxed text-ink-2">{s.data.whatYouFind}</p>
+                  </div>
+
+                  {s.data.tips.length > 0 && (
+                    <>
+                      <p class="mt-4 text-xs font-semibold text-ink-3">쓰는 요령</p>
+                      <ul class="mt-2 flex flex-col gap-2">
+                        {s.data.tips.map((tip) => (
+                          <li class="flex gap-2.5 text-sm leading-relaxed text-ink-1">
+                            <span
+                              class="mt-2 size-1.5 shrink-0 rounded-full bg-line-strong"
+                              aria-hidden="true"
+                            />
+                            {tip}
+                          </li>
+                        ))}
+                      </ul>
+                    </>
+                  )}
+
+                  {s.data.tracks.length > 0 && (
+                    <ul class="mt-4 flex flex-wrap gap-1.5">
+                      {s.data.tracks.map((t) => (
+                        <li>
+                          <a
+                            href={href(`/tracks/${t}`)}
+                            class="rounded-full border border-line px-2 py-0.5 text-xs text-ink-2 transition-colors hover:border-line-strong hover:text-ink-1"
+                          >
+                            {trackName(t as TrackId)}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </article>
+              ))}
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="mt-16 rounded-xl border border-line bg-surface-1 p-6">
+    <h2 class="text-lg font-bold tracking-tight">찾은 공고를 여기에 넣으려면</h2>
+    <p class="mt-2 leading-relaxed text-ink-2">
+      공고를 하나 찾으면 <code class="rounded bg-surface-2 px-1.5 py-0.5 text-xs"
+        >src/content/postings/</code
+      >에 YAML 파일을 하나 추가합니다. 자격요건과 우대사항을 나눠 적고 역량 id를 걸면,
+      다음 빌드에서 역량 빈도와 체크리스트 우선순위가 다시 계산됩니다. 형식은 README에
+      있습니다.
+    </p>
+    <p class="mt-3 leading-relaxed text-ink-2">
+      공고는 금방 내려갑니다. <strong class="font-semibold text-ink-1"
+        >원문을 저장해두는 습관</strong
+      >을 들이세요. 링크만 남겨두면 나중에 그 공고가 무엇을 요구했는지 확인할 수 없게 됩니다.
+    </p>
+  </section>
+</BaseLayout>

@@ -1,0 +1,78 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostingExplorer, { type PostingRow } from '../../components/PostingExplorer';
+import {
+  href,
+  type PostingLevel,
+  type PostingStatus,
+  type SkillCategory,
+  type TrackId,
+} from '../../lib/taxonomy';
+
+const postings = await getCollection('postings');
+const skills = await getCollection('skills');
+const tracks = (await getCollection('tracks')).sort((a, b) => a.data.order - b.data.order);
+
+const skillMap = new Map(skills.map((s) => [s.id, s]));
+
+const rows: PostingRow[] = postings.map((p) => ({
+  id: p.id,
+  company: p.data.company,
+  title: p.data.title,
+  track: p.data.track as TrackId,
+  trackName: tracks.find((t) => t.id === p.data.track)?.data.name ?? p.data.track,
+  level: p.data.level as PostingLevel,
+  employmentType: p.data.employmentType,
+  location: p.data.location,
+  status: p.data.status as PostingStatus,
+  sample: p.data.sample,
+  autoCollected: p.data.autoCollected,
+  postedAt: p.data.postedAt?.toISOString() ?? null,
+  closesAt: p.data.closesAt?.toISOString() ?? null,
+  skills: p.data.required
+    .map((r) => skillMap.get(r.id))
+    .filter((s) => !!s)
+    .map((s) => ({
+      id: s!.id,
+      name: s!.data.name,
+      category: s!.data.category as SkillCategory,
+    })),
+}));
+
+const trackOptions = tracks.map((t) => ({ id: t.id as TrackId, name: t.data.name }));
+const sampleCount = postings.filter((p) => p.data.sample).length;
+---
+
+<BaseLayout
+  title="공고"
+  description="수집한 채용공고 목록. 트랙·경력·모집 상태로 걸러볼 수 있습니다."
+  section="postings"
+>
+  <header class="mb-8">
+    <h1 class="text-4xl font-bold tracking-tight">공고</h1>
+    <p class="mt-3 max-w-2xl text-lg leading-relaxed text-ink-2">
+      이 사이트의 모든 통계가 여기서 나옵니다. 공고 하나를 추가할 때마다 역량 우선순위가
+      조금씩 정확해집니다.
+    </p>
+    <a
+      href={href('/sources')}
+      class="mt-5 inline-flex items-center gap-2 rounded-lg border border-line-strong px-4 py-2 text-sm font-medium text-ink-1 transition-colors hover:bg-surface-2"
+    >
+      공고는 어디서 찾나 →
+    </a>
+  </header>
+
+  {
+    sampleCount > 0 && (
+      <p class="mb-6 rounded-lg border border-line bg-surface-2 px-4 py-3 text-sm leading-relaxed text-ink-2">
+        <strong class="font-semibold text-ink-1">{sampleCount}건은 샘플 데이터입니다.</strong>{' '}
+        실제 공고가 아니라 YAML 구조를 보여주기 위한 예시이며, 출처 링크도
+        <code class="mx-1 rounded bg-surface-3 px-1.5 py-0.5 text-xs">example.com</code>
+        으로 되어 있습니다. 실제 공고를 넣을 때 삭제하세요.
+      </p>
+    )
+  }
+
+  <PostingExplorer client:load postings={rows} tracks={trackOptions} />
+</BaseLayout>

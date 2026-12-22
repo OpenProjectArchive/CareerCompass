@@ -1,0 +1,22 @@
+name: 결과 시각화
+category: research
+weight: important
+aliases: [시각화, visualization, matplotlib, 그래프, figure, 토포맵]
+summary: >-
+  분석 결과를 남이 이해할 수 있게 그리는 능력. 논문 figure와 사내 보고 모두에 쓰이고,
+  포트폴리오의 설득력을 가장 크게 좌우하는 요소이기도 합니다.
+howToPrepare:
+  - matplotlib의 Figure/Axes 구조를 제대로 익힌다. plt.을 남발하는 코드는 복잡한 그림에서 무너진다.
+  - 토포맵, 시간-주파수 플롯, ERP 중첩 플롯 등 이 분야의 관습적 표현을 익힌다.
+  - 색각 이상을 고려한 컬러맵을 쓴다. jet은 쓰지 않는다. viridis 계열이 기본값이다.
+  - 자기 그림을 설명 없이 남에게 보여주고 뭐가 보이는지 물어본다. 가장 빠른 피드백이다.
+provenBy:
+  - 포트폴리오나 논문에 실린 읽히는 그림
+resources:
+  - title: matplotlib 공식 가이드
+    url: https://matplotlib.org/stable/users/index.html
+    type: docs
+  - title: MNE 시각화 예제
+    url: https://mne.tools/stable/auto_examples/visualization/index.html
+    type: docs
+relatedSkills: [paper-writing, python]

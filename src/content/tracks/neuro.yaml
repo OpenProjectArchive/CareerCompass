@@ -1,0 +1,45 @@
+name: 신경 신호 분석
+tagline: EEG·MEG·BCI — 뇌에서 나온 신호를 읽는 일
+order: 1
+accent: var(--cat-signal)
+searchKeywords:
+  - 뇌파
+  - EEG
+  - 생체신호
+  - 신경신호
+  - BCI
+  - 뇌-컴퓨터 인터페이스
+  - 신경공학
+  - 뉴로
+  - 디지털 치료제
+  - biosignal
+  - neural decoding
+  - neurotechnology
+description: >-
+  뇌파를 비롯한 신경 신호를 전처리·분석·디코딩하는 직무. 연구실, 의료기기 회사,
+  BCI 스타트업, 대기업 헬스케어 조직으로 갈립니다. 공통적으로 요구되는 건
+  신호처리 기초와 MNE-Python이고, 여기에 각 조직의 성격에 따라 딥러닝·실시간 처리·
+  규제 지식이 얹힙니다. 분석만 할 줄 아는 사람은 많고, 데이터를 직접 수집해봤거나
+  실시간으로 동작하는 걸 만들어본 사람은 드뭅니다. 그 격차가 지원자를 가릅니다.
+pillars: [eeg-preprocessing, mne-python, signal-processing-fundamentals, deep-learning-eeg, bci-paradigms]
+roadmap:
+  - phase: 1단계 — 신호를 읽을 수 있게
+    goal: 원시 EEG를 받아 분석 가능한 상태로 만들고, 기본적인 주파수 분석을 할 수 있다.
+    skills: [signal-processing-fundamentals, python, mne-python, eeg-preprocessing]
+    outcome: 공개 데이터셋 하나를 끝까지 전처리한 노트북
+  - phase: 2단계 — 현상을 재현할 수 있게
+    goal: 알려진 신경 현상을 직접 재현하고, 결과를 통계적으로 검증한다.
+    skills: [time-frequency-analysis, neuroscience-basics, statistics, data-visualization]
+    outcome: 운동심상 ERD 또는 P300 재현 결과 + 다중비교 보정된 통계
+  - phase: 3단계 — 디코딩할 수 있게
+    goal: 신호에서 의도나 상태를 분류한다. 평가 설계를 제대로 하는 게 핵심이다.
+    skills: [ml-fundamentals, bci-paradigms, deep-learning-eeg, pytorch]
+    outcome: cross-subject 평가를 지킨 BCI 분류 프로젝트
+  - phase: 4단계 — 남이 쓸 수 있게
+    goal: 연구용 코드를 넘어 실제로 돌아가는 것을 만든다. 여기부터 차별화 구간이다.
+    skills: [realtime-bci, git, docker, experiment-design]
+    outcome: 실시간 데모 또는 직접 수집한 데이터로 한 연구
+  - phase: 5단계 — 증명할 수 있게
+    goal: 역량을 외부에서 확인 가능한 형태로 남긴다.
+    skills: [paper-writing, english-research, medical-device-regulation]
+    outcome: 학회 발표 또는 논문, 정리된 포트폴리오 저장소

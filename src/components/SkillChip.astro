@@ -1,0 +1,41 @@
+---
+import { CATEGORY_META, href, type SkillCategory } from '../lib/taxonomy';
+
+interface Props {
+  id: string;
+  name: string;
+  category: SkillCategory;
+  /** 옆에 붙일 보조 숫자 (예: 공고 언급 횟수) */
+  count?: number;
+  link?: boolean;
+  size?: 'sm' | 'md';
+}
+
+const { id, name, category, count, link = true, size = 'md' } = Astro.props;
+const meta = CATEGORY_META[category];
+
+// 색은 보조 신호일 뿐이고 이름은 언제나 글자로 나옵니다 — 색만으로 뜻을 나르지 않습니다.
+const Tag = link ? 'a' : 'span';
+const pad = size === 'sm' ? 'px-2 py-0.5 text-xs gap-1.5' : 'px-2.5 py-1 text-sm gap-2';
+---
+
+<Tag
+  href={link ? href(`/skills/${id}`) : undefined}
+  title={meta.label}
+  class:list={[
+    'inline-flex items-center rounded-full border border-line bg-surface-1 font-medium text-ink-1',
+    pad,
+    link && 'transition-colors hover:border-line-strong hover:bg-surface-2',
+  ]}
+>
+  <span
+    class="size-2 shrink-0 rounded-full"
+    style={`background:${meta.cssVar}`}
+    aria-hidden="true"></span>
+  {name}
+  {
+    count !== undefined && (
+      <span class="tabular text-ink-3">{count}</span>
+    )
+  }
+</Tag>

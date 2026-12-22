@@ -1,0 +1,279 @@
+# 자동 수집 대상 회사 목록.
+#
+# 여기 적힌 토큰은 모두 실제 응답을 확인한 것입니다. 추가할 때도 먼저 확인하세요:
+#   curl -s https://boards-api.greenhouse.io/v1/boards/<token>/jobs | head -c 200
+#   curl -s "https://api.lever.co/v0/postings/<token>?mode=json" | head -c 200
+#   curl -s https://api.ashbyhq.com/posting-api/job-board/<token> | head -c 200
+#
+# 토큰 찾는 법 — 회사 채용 페이지 주소를 보면 보통 드러납니다.
+#   job-boards.greenhouse.io/<token>      → ats: greenhouse
+#   jobs.lever.co/<token>                 → ats: lever
+#   jobs.ashbyhq.com/<token>              → ats: ashby
+#
+# `track` 은 기본값일 뿐입니다. 실제 분류는 공고에 걸린 역량을 보고 수집기가 다시 정합니다.
+#
+# ⚠️ 동명이인을 조심하세요. 토큰이 응답한다고 해서 내가 생각한 그 회사가 아닙니다.
+#    실제로 겪은 예 — ashby/kernel 은 뉴로테크 Kernel 이 아니라 AI 영업 에이전트 회사였고,
+#    ashby/brainco 는 BCI 회사 BrainCo 가 아니라 동명의 AI 컨설팅 "Brain Co." 였습니다.
+#    토큰을 추가하기 전에 반드시 공고 제목과 본문을 눈으로 확인하세요.
+
+companies:
+  # ── 신경신호 · BCI ────────────────────────────────────────────────
+  - name: Beacon Biosignals
+    ats: greenhouse
+    token: beaconbiosignals
+    track: neuro
+    note: EEG 기반 신경 바이오마커. 이 분야에서 가장 참고할 만한 공고가 나오는 곳.
+
+  - name: Ceribell
+    ats: greenhouse
+    token: ceribell
+    track: neuro
+    note: 응급·중환자용 신속 EEG 진단 장비.
+
+  - name: Neuralink
+    ats: greenhouse
+    token: neuralink
+    track: neuro
+    note: 침습형 BCI.
+
+  - name: NeuroPace
+    ats: greenhouse
+    token: neuropace
+    track: neuro
+    note: 반응성 신경자극 의료기기. 규제 환경 아래의 신호처리.
+
+  - name: Motif Neurotech
+    ats: greenhouse
+    token: motifneurotech
+    track: neuro
+    note: 초소형 신경자극 임플란트.
+
+  - name: Subsense
+    ats: lever
+    token: subsense
+    track: neuro
+    note: 나노입자 기반 비수술 BCI.
+
+  # ── AI / ML ──────────────────────────────────────────────────────
+  - name: Anthropic
+    ats: greenhouse
+    token: anthropic
+    track: ml
+
+  - name: OpenAI
+    ats: ashby
+    token: openai
+    track: ml
+
+  - name: Cohere
+    ats: ashby
+    token: cohere
+    track: ml
+
+  - name: Alljoined
+    ats: ashby
+    token: alljoined
+    track: neuro
+    note: EEG 데이터셋·디코딩. 계산신경과학자·ML 리서처 공고가 나옵니다.
+
+  - name: Eko Health
+    ats: lever
+    token: ekohealth
+    track: neuro
+    note: 심음·폐음 생체신호 ML. 신경신호는 아니지만 신호처리 요구사항이 거의 겹칩니다. 공고 수가 적습니다.
+
+  - name: Butterfly Network
+    ats: greenhouse
+    token: butterflynetwork
+    track: ml
+    note: 휴대용 초음파 영상 AI. 의료영상 쪽이라 채택률은 낮습니다.
+
+  # ── 데이터 ────────────────────────────────────────────────────────
+  - name: Scale AI
+    ats: greenhouse
+    token: scaleai
+    track: data
+
+  # ── 국내 기업 ─────────────────────────────────────────────────────
+  # 국내에도 Greenhouse 를 쓰는 회사가 있습니다. 사람인 API 없이도 여기는 자동으로 들어옵니다.
+  # 다만 국내 공고 전체에서 보면 아주 일부입니다 — 대부분의 국내 기업은 자사 채용 페이지나
+  # 사람인·원티드만 씁니다. 국내 커버리지를 제대로 늘리려면 사람인 오픈 API 가 필요합니다.
+  - name: 퓨리오사AI
+    ats: greenhouse
+    token: furiosaai
+    track: ml
+    note: AI 반도체. 서울 근무. 알고리즘·AI 리서치 공고가 꾸준히 나옵니다.
+
+  - name: 쿠팡
+    ats: greenhouse
+    token: coupang
+    track: data
+    note: 공고 수가 많습니다(600+). 대부분 비개발 직군이라 필터에서 대량으로 걸러집니다.
+
+  - name: 크래프톤
+    ats: greenhouse
+    token: krafton
+    track: ml
+    note: 게임. AI 리서치 조직이 따로 있습니다.
+
+  - name: 몰로코
+    ats: greenhouse
+    token: moloco
+    track: ml
+    note: 애드테크 ML. 서울·미국 양쪽.
+
+  - name: 당근
+    ats: greenhouse
+    token: daangn
+    track: dev
+
+  - name: 센드버드
+    ats: greenhouse
+    token: sendbird
+    track: dev
+
+  # ── 추가 수집 대상 (2026-12 확인) ────────────────────────────────
+  # 아래는 전부 실제 응답을 확인했습니다. 공고 수가 많은 곳은 비기술 직군이
+  # 대량으로 걸러지므로 "수신 건수"와 "채택 건수"가 크게 차이납니다.
+
+  # 신경·의료 신호
+  - name: Cognito Therapeutics
+    ats: ashby
+    token: cognito-therapeutics
+    track: neuro
+    note: 감마 감각자극 알츠하이머 치료. EEG 기반 임상. 임상데이터 사이언티스트 공고가 나옵니다.
+
+  # 자율주행 — 센서 신호처리와 실시간 추론이 신경신호 쪽과 많이 겹칩니다
+  - name: Waymo
+    ats: greenhouse
+    token: waymo
+    track: ml
+  - name: Zoox
+    ats: lever
+    token: zoox
+    track: ml
+  - name: Nuro
+    ats: greenhouse
+    token: nuro
+    track: ml
+  - name: Figure
+    ats: greenhouse
+    token: figure
+    track: ml
+
+  # 음성·오디오 신호 — 시계열 신호처리 요구사항이 겹칩니다
+  - name: ElevenLabs
+    ats: ashby
+    token: elevenlabs
+    track: ml
+  - name: Deepgram
+    ats: ashby
+    token: deepgram
+    track: ml
+  - name: AssemblyAI
+    ats: greenhouse
+    token: assemblyai
+    track: ml
+  - name: Speechmatics
+    ats: ashby
+    token: speechmatics
+    track: ml
+
+  # ML 인프라·플랫폼
+  - name: Databricks
+    ats: greenhouse
+    token: databricks
+    track: data
+  - name: Snowflake
+    ats: ashby
+    token: snowflake
+    track: data
+  - name: Anyscale
+    ats: ashby
+    token: anyscale
+    track: ml
+  - name: Modal
+    ats: ashby
+    token: modal
+    track: ml
+  - name: LangChain
+    ats: ashby
+    token: langchain
+    track: ml
+  - name: Pinecone
+    ats: ashby
+    token: pinecone
+    track: ml
+
+  # 바이오·헬스 ML
+  - name: insitro
+    ats: ashby
+    token: insitro
+    track: ml
+  - name: Abridge
+    ats: ashby
+    token: abridge
+    track: ml
+  - name: Komodo Health
+    ats: greenhouse
+    token: komodohealth
+    track: data
+  - name: Benchling
+    ats: ashby
+    token: benchling
+    track: dev
+
+  # 데이터 인프라
+  - name: Fivetran
+    ats: greenhouse
+    token: fivetran
+    track: data
+  - name: Datadog
+    ats: greenhouse
+    token: datadog
+    track: data
+
+  # 개발 전반 — 코딩테스트·시스템설계 요구사항 표본을 늘리기 위한 곳들
+  - name: Stripe
+    ats: greenhouse
+    token: stripe
+    track: dev
+  - name: Figma
+    ats: greenhouse
+    token: figma
+    track: dev
+  - name: Notion
+    ats: ashby
+    token: notion
+    track: dev
+  - name: Linear
+    ats: ashby
+    token: linear
+    track: dev
+  - name: Vercel
+    ats: greenhouse
+    token: vercel
+    track: dev
+  - name: Supabase
+    ats: ashby
+    token: supabase
+    track: dev
+  - name: Plaid
+    ats: ashby
+    token: plaid
+    track: dev
+  - name: Airbnb
+    ats: greenhouse
+    token: airbnb
+    track: dev
+  - name: Robinhood
+    ats: greenhouse
+    token: robinhood
+    track: dev
+
+  # 국내 추가
+  - name: 무신사
+    ats: ashby
+    token: musinsa
+    track: dev

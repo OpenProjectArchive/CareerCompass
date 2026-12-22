@@ -1,0 +1,52 @@
+---
+import { CATEGORY_META, type SkillCategory } from '../lib/taxonomy';
+import { pct } from '../lib/stats';
+
+interface Props {
+  data: { category: SkillCategory; total: number; share: number }[];
+}
+
+const { data } = Astro.props;
+const items = data.filter((d) => d.total > 0);
+const grand = items.reduce((a, b) => a + b.total, 0);
+---
+
+{
+  items.length > 0 && (
+    <figure class="m-0">
+      {/* 분절 막대 — 구간 사이 2px 표면 간격 */}
+      <div class="flex h-3 w-full gap-[2px] overflow-hidden" role="presentation">
+        {items.map((d, i) => (
+          <div
+            style={`width:${d.share * 100}%;background:${CATEGORY_META[d.category].cssVar}`}
+            class:list={[
+              'h-full',
+              i === 0 && 'rounded-l-[4px]',
+              i === items.length - 1 && 'rounded-r-[4px]',
+            ]}
+          />
+        ))}
+      </div>
+
+      {/* 범례 겸 값 표 — 색만으로 구분되지 않게 이름과 숫자를 항상 같이 둡니다 */}
+      <ul class="mt-4 grid grid-cols-1 gap-x-6 gap-y-2 text-sm sm:grid-cols-2">
+        {items.map((d) => (
+          <li class="flex items-center gap-2">
+            <span
+              class="size-2.5 shrink-0 rounded-sm"
+              style={`background:${CATEGORY_META[d.category].cssVar}`}
+              aria-hidden="true"
+            />
+            <span class="flex-1 truncate text-ink-1">{CATEGORY_META[d.category].label}</span>
+            <span class="tabular text-ink-2">{pct(d.share)}</span>
+            <span class="tabular w-7 text-right text-ink-3">{d.total}</span>
+          </li>
+        ))}
+      </ul>
+
+      <figcaption class="mt-4 text-xs text-ink-3">
+        공고에 등장한 역량 언급 {grand}건을 분류별로 나눈 비율입니다.
+      </figcaption>
+    </figure>
+  )
+}

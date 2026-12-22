@@ -1,0 +1,12 @@
+name: 로켓펀치
+url: https://www.rocketpunch.com/
+kind: general
+region: 국내
+cadence: monthly
+tracks: [ml, dev, data, neuro]
+summary: >-
+  초기 스타트업 채용. 뉴로테크·헬스케어 분야의 작은 회사들이 여기에 먼저 올리는
+  경우가 있습니다.
+whatYouFind: 시드~시리즈A 단계 스타트업의 전 직군. 회사 정보와 투자 이력도 같이 봅니다.
+tips:
+  - 공고보다 회사 검색이 유용하다. "뇌파", "디지털 치료제" 같은 키워드로 회사를 먼저 찾고, 그 회사 채용 페이지를 직접 확인하는 방식이 낫다.

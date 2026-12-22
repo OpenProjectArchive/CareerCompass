@@ -1,0 +1,18 @@
+name: 데이터 파이프라인
+category: data
+weight: nice
+aliases: [ETL, Airflow, 데이터 엔지니어링, 파이프라인, Spark]
+summary: >-
+  수집·변환·적재를 자동화하는 일. 데이터 직군의 핵심이고, 신경신호 쪽에서도
+  다피험자·다세션 데이터를 다루기 시작하면 결국 필요해집니다.
+howToPrepare:
+  - 수동으로 돌리던 전처리 스크립트를 재현 가능한 파이프라인으로 바꿔본다. 작게 시작해도 된다.
+  - 멱등성(idempotency)과 재시도를 이해한다. 중간에 실패해도 다시 돌릴 수 있게 설계하는 게 핵심이다.
+  - Airflow나 Prefect로 간단한 DAG를 만들어본다. 개념만 잡혀도 면접에서 말이 된다.
+provenBy:
+  - 자동화된 데이터 처리 파이프라인을 구축한 프로젝트
+resources:
+  - title: Apache Airflow 문서
+    url: https://airflow.apache.org/docs/
+    type: docs
+relatedSkills: [sql, docker, python]

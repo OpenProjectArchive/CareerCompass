@@ -1,0 +1,28 @@
+name: 디지털 신호처리 기초
+category: signal
+weight: core
+aliases: [DSP, 신호처리, Digital Signal Processing, 신호 및 시스템]
+summary: >-
+  샘플링, 푸리에 변환, 필터 설계, 컨볼루션. 신경 신호를 다루는 모든 작업이 여기서
+  출발합니다. 이게 흔들리면 전처리 코드를 "돌아가니까 맞겠지"로 쓰게 됩니다.
+howToPrepare:
+  - 나이퀴스트 정리와 에일리어싱을 직접 그려서 설명할 수 있을 때까지 본다. 면접 단골 질문이다.
+  - FIR과 IIR의 차이, 특히 위상 왜곡과 zero-phase filtering(filtfilt)이 왜 필요한지 이해한다.
+  - scipy.signal로 버터워스 필터를 직접 설계해 주파수 응답을 그려본다. 차수를 바꿔가며 통과대역 리플과 롤오프의 트레이드오프를 눈으로 확인한다.
+  - 파워 스펙트럼 밀도(PSD)를 Welch 방법으로 추정해보고, 윈도우 길이가 주파수 해상도와 분산에 주는 영향을 확인한다.
+provenBy:
+  - 전처리 파이프라인의 필터 파라미터를 왜 그 값으로 골랐는지 근거를 대며 설명할 수 있다
+  - 신호 및 시스템 / 디지털 신호처리 과목 수강 이력
+resources:
+  - title: MIT OCW 6.003 Signals and Systems
+    url: https://ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/
+    type: course
+    note: 이론 기초. 강의노트만 훑어도 도움이 된다.
+  - title: scipy.signal 공식 문서
+    url: https://docs.scipy.org/doc/scipy/reference/signal.html
+    type: docs
+  - title: Analyzing Neural Time Series Data (Mike X Cohen)
+    url: https://mitpress.mit.edu/9780262019873/analyzing-neural-time-series-data/
+    type: book
+    note: 신경 신호에 특화된 DSP. 이 분야 사실상의 표준 교재.
+relatedSkills: [time-frequency-analysis, eeg-preprocessing]

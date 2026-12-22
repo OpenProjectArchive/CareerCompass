@@ -1,0 +1,24 @@
+name: Python
+category: programming
+weight: core
+aliases: [파이썬, NumPy, SciPy, pandas, 넘파이]
+summary: >-
+  이 분야 모든 직군의 공통 분모. 다만 요구 수준은 다릅니다. 연구직은 NumPy 벡터화와
+  과학 계산 스택, 엔지니어직은 패키징·타입힌트·테스트까지 봅니다.
+howToPrepare:
+  - NumPy 브로드캐스팅과 축(axis) 조작에 익숙해진다. 채널 × 시점 × 시행 3차원 배열을 반복문 없이 다룰 수 있어야 한다.
+  - for 루프로 짠 신호처리 코드를 벡터화해 속도를 비교해본다. 수십 배 차이를 직접 보면 습관이 바뀐다.
+  - 타입힌트와 docstring을 쓰는 습관을 들인다. 협업하는 코드에서 바로 티가 난다.
+  - pytest로 분석 함수의 테스트를 짜본다. 과학 코드에 테스트가 있으면 드물게 돋보인다.
+  - 가상환경과 의존성 관리(uv, conda, poetry 중 하나)를 제대로 쓴다. "제 컴퓨터에서는 되는데요"를 없애는 기본기다.
+provenBy:
+  - 패키지 구조를 갖추고 테스트가 있는 공개 저장소
+  - 다른 사람이 설치해서 돌릴 수 있는 재현 가능한 분석 코드
+resources:
+  - title: NumPy 공식 문서
+    url: https://numpy.org/doc/stable/
+    type: docs
+  - title: Scientific Python Lectures
+    url: https://lectures.scientific-python.org/
+    type: course
+relatedSkills: [git, ml-fundamentals, mne-python]

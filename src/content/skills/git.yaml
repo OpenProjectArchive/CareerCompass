@@ -1,0 +1,24 @@
+name: Git · 버전 관리
+category: programming
+weight: core
+aliases: [git, 깃, GitHub, 버전관리, 형상관리, PR, 코드리뷰]
+summary: >-
+  코드를 혼자 쓰다가 팀에 들어가면 가장 먼저 부딪히는 지점. 연구직 공고에서도
+  "버전 관리 경험"이 요구사항으로 올라오는 경우가 늘고 있습니다.
+howToPrepare:
+  - 브랜치를 나누고 PR로 합치는 흐름을 몸에 익힌다. 혼자 하는 프로젝트에서도 이렇게 해보면 된다.
+  - 충돌(conflict)을 일부러 만들어 해결해본다. 처음 겪을 때 당황하지 않는 게 목적이다.
+  - 커밋 메시지를 "무엇을 왜 바꿨는지"로 쓴다. "update" 같은 메시지로 채워진 저장소는 마이너스다.
+  - 데이터 파일은 Git에 넣지 않는다. .gitignore와 Git LFS, DVC 같은 대안을 안다.
+provenBy:
+  - 커밋 이력이 꾸준하고 메시지가 읽히는 공개 저장소
+  - 오픈소스 프로젝트에 올린 PR
+resources:
+  - title: Pro Git (한국어)
+    url: https://git-scm.com/book/ko/v2
+    type: book
+  - title: Learn Git Branching
+    url: https://learngitbranching.js.org/?locale=ko
+    type: course
+    note: 브랜치 개념을 시각적으로 익히기 좋다.
+relatedSkills: [python, docker]

@@ -1,0 +1,12 @@
+name: 잡코리아
+url: https://www.jobkorea.co.kr/
+kind: general
+region: 국내
+cadence: monthly
+tracks: [dev, data]
+summary: >-
+  사람인과 겹치는 부분이 많지만 대기업 공채와 일부 중견기업 공고는 이쪽이 더 빠를 때가
+  있습니다. 보조 수단으로 씁니다.
+whatYouFind: 대기업 공채, 중견기업 경력직, 전 직군 일반 채용.
+tips:
+  - 사람인과 중복이 많으니 메인으로 쓰기보다 공채 시즌에 확인하는 용도로 쓴다.

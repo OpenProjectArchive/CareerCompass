@@ -1,0 +1,33 @@
+name: AI/ML 연구 · 엔지니어
+tagline: 모델을 설계하고 학습시키고 돌아가게 만드는 일
+order: 2
+accent: var(--cat-ml)
+searchKeywords:
+  - 머신러닝
+  - 딥러닝
+  - 인공지능
+  - AI 연구원
+  - ML Engineer
+  - Research Scientist
+  - 모델 개발
+  - 비전
+  - 시계열
+description: >-
+  연구직(Research Scientist)과 엔지니어직(ML Engineer)은 요구사항이 꽤 다릅니다.
+  연구직은 논문 실적과 문제 정의 능력을, 엔지니어직은 학습 파이프라인과 서빙까지의
+  구현력을 봅니다. 지원하려는 자리가 둘 중 어느 쪽인지 공고에서 먼저 구분하세요.
+  신경신호 배경이 있다면 "데이터가 적고 노이즈가 큰 도메인 경험"으로 포지셔닝할 수 있습니다.
+pillars: [pytorch, ml-fundamentals, python, paper-writing]
+roadmap:
+  - phase: 1단계 — 기초
+    goal: 모델을 직접 짜고 학습시킬 수 있다.
+    skills: [python, ml-fundamentals, pytorch]
+    outcome: 논문 하나를 밑바닥부터 재현한 저장소
+  - phase: 2단계 — 평가를 믿을 수 있게
+    goal: 성능 숫자가 무엇을 의미하는지 설명할 수 있다.
+    skills: [statistics, data-visualization]
+    outcome: 평가 프로토콜을 명시한 실험 리포트
+  - phase: 3단계 — 방향 정하기
+    goal: 연구직이면 실적을, 엔지니어직이면 시스템 구현력을 쌓는다.
+    skills: [paper-writing, docker, data-pipeline, cs-fundamentals]
+    outcome: 논문·학회 발표 또는 배포까지 간 ML 프로젝트

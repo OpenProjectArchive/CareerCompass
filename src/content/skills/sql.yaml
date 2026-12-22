@@ -1,0 +1,23 @@
+name: SQL
+category: data
+weight: important
+aliases: [SQL, 쿼리, 데이터베이스, PostgreSQL, MySQL, BigQuery]
+summary: >-
+  데이터 직군의 기본 언어이고, ML 엔지니어 공고에도 거의 빠지지 않습니다.
+  신경신호 쪽에서도 피험자·세션 메타데이터를 다룰 때 쓰입니다.
+howToPrepare:
+  - JOIN과 GROUP BY를 자유롭게 쓸 수 있게 한다. 여기까지가 실무 쿼리의 대부분이다.
+  - 윈도우 함수(ROW_NUMBER, LAG, SUM OVER)를 익힌다. 데이터 직군 면접에서 변별점이 된다.
+  - 실행 계획을 읽고 인덱스가 왜 필요한지 이해한다. 느린 쿼리를 고칠 줄 아는 게 실무 역량이다.
+  - 직접 문제를 풀어본다. 눈으로 읽어서는 절대 늘지 않는다.
+provenBy:
+  - SQL 기반 분석 프로젝트 또는 데이터 추출 경험
+  - SQLD 등 자격증 (가점 수준)
+resources:
+  - title: PostgreSQL 공식 튜토리얼
+    url: https://www.postgresql.org/docs/current/tutorial.html
+    type: docs
+  - title: 프로그래머스 SQL 고득점 Kit
+    url: https://school.programmers.co.kr/learn/challenges?tab=sql_practice_kit
+    type: tool
+relatedSkills: [data-pipeline, python]

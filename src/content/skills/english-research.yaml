@@ -1,0 +1,29 @@
+name: 영어 (연구용)
+category: soft
+weight: important
+# "영어"나 "English"만 넣으면 어느 공고에나 걸립니다 — 쿠팡 공고 78건이 그렇게 잡혔습니다.
+aliases:
+  - 영어 논문
+  - 영어 회화
+  - 어학 성적
+  - 국제학회
+  - English proficiency
+  - fluent in English
+  - business English
+  - 비즈니스 영어
+summary: >-
+  논문을 빠르게 읽고 결과를 영어로 쓸 수 있는 수준. 외국계·글로벌 연구조직은 면접까지
+  영어로 가기도 합니다. 토익 점수보다 "영어 논문을 읽고 요약할 수 있는가"가 실질 기준입니다.
+howToPrepare:
+  - 매주 논문 한 편을 영어로 요약해본다. 읽기만 하는 것과 쓰는 것은 다른 능력이다.
+  - 자기 연구를 3분 영어로 설명하는 연습을 한다. 면접과 학회에서 그대로 쓰인다.
+  - 분야 전문용어를 영어로 익힌다. 한국어로만 공부하면 "유발전위"는 알아도 evoked potential이 안 나온다.
+provenBy:
+  - 영어 논문 작성 또는 국제학회 발표 경험
+  - 공인 어학 성적 (지원 자격 요건으로 걸린 경우에 한해)
+resources:
+  - title: Connected Papers
+    url: https://www.connectedpapers.com/
+    type: tool
+    note: 논문 간 관계를 그래프로 보여준다. 분야 지형을 빨리 파악할 때.
+relatedSkills: [paper-writing]

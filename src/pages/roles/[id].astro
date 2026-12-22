@@ -1,0 +1,253 @@
+---
+import { getCollection, getEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { ROLE_META, ROLE_ORDER, STAGE_META } from '../../lib/roles';
+import { statsFor, rankedSkills, pct, postingsByRole } from '../../lib/roleStats';
+import { href } from '../../lib/taxonomy';
+import type { RoleId } from '../../content.config';
+
+export async function getStaticPaths() {
+  return ROLE_ORDER.map((id) => ({ params: { id } }));
+}
+
+const { id } = Astro.params as { id: RoleId };
+const meta = ROLE_META[id];
+
+const all = await getCollection('postings');
+const mine = postingsByRole(all).get(id) ?? [];
+const s = statsFor(mine);
+const skills = rankedSkills(s);
+
+const skillNames = new Map<string, { name: string; category: string }>();
+for (const r of skills) {
+  const e = await getEntry('skills', r.id);
+  if (e) skillNames.set(r.id, { name: e.data.name, category: e.data.category });
+}
+
+const topCompanies = [...s.companies.entries()].sort((a, b) => b[1] - a[1]).slice(0, 8);
+const stageList = [...s.stages.entries()].sort((a, b) => b[1] - a[1]);
+
+// 통계를 낼 표본이 너무 적으면 비율을 보여주지 않습니다 — 3건 중 2건을 67%라 쓰면 거짓말입니다.
+const ENOUGH = 10;
+const enough = s.total >= ENOUGH;
+---
+
+<BaseLayout
+  title={meta.name}
+  description={`${meta.name} 공고 ${s.total}건에서 뽑아낸 요구사항과 준비 방법.`}
+>
+  <nav class="mb-6 text-sm text-ink-3">
+    <a href={href('/roles')} class="hover:text-accent hover:underline">직무</a>
+    <span class="mx-2">/</span>
+    <span>{meta.name}</span>
+  </nav>
+
+  <header class="mb-10">
+    <h1 class="mb-2 text-3xl font-bold tracking-tight text-ink-1">{meta.name}</h1>
+    <p class="mb-4 text-lg text-ink-2">{meta.tagline}</p>
+    <p class="max-w-3xl leading-relaxed text-ink-2">{meta.summary}</p>
+  </header>
+
+  {
+    s.total === 0 ? (
+      <p class="rounded-lg border border-line bg-surface-2 p-5 text-sm leading-relaxed text-ink-2">
+        아직 이 직무로 분류된 공고가 없습니다. 아래 준비 방법은 공고 통계가 아니라 편집자의
+        판단이니 참고만 하세요.
+      </p>
+    ) : (
+      <>
+        <section class="mb-12">
+          <h2 class="mb-1 text-xl font-bold tracking-tight text-ink-1">공고가 말하는 것</h2>
+          <p class="mb-5 text-sm text-ink-2">
+            이 직무로 분류된 공고 <strong class="font-semibold text-ink-1">{s.total}건</strong>에서
+            뽑아낸 숫자입니다. 여기까지는 데이터이고, 아래 "어떻게 준비하나"부터는 판단입니다.
+          </p>
+
+          <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <div class="rounded-lg border border-line bg-surface-2 p-4">
+              <div class="mb-1 text-xs font-medium text-ink-3">요구 학위</div>
+              {s.degree.known === 0 ? (
+                <div class="text-sm text-ink-3">공고에서 읽어내지 못함</div>
+              ) : (
+                <>
+                  <div class="text-2xl font-bold text-ink-1">
+                    {s.degree.phd >= s.degree.master && s.degree.phd >= s.degree.bachelor
+                      ? '박사'
+                      : s.degree.master >= s.degree.bachelor
+                        ? '석사'
+                        : '학사'}
+                    <span class="ml-1 text-sm font-normal text-ink-3">가 최다</span>
+                  </div>
+                  <div class="mt-1 text-xs text-ink-3">
+                    학사 {s.degree.bachelor} · 석사 {s.degree.master} · 박사 {s.degree.phd}
+                    <span class="block">({s.degree.known}건에서 확인)</span>
+                  </div>
+                </>
+              )}
+            </div>
+
+            <div class="rounded-lg border border-line bg-surface-2 p-4">
+              <div class="mb-1 text-xs font-medium text-ink-3">요구 경력</div>
+              {s.years.median === null ? (
+                <div class="text-sm text-ink-3">공고에서 읽어내지 못함</div>
+              ) : (
+                <>
+                  <div class="text-2xl font-bold text-ink-1">
+                    {s.years.median}
+                    <span class="ml-1 text-sm font-normal text-ink-3">년 (중앙값)</span>
+                  </div>
+                  <div class="mt-1 text-xs text-ink-3">
+                    신입 가능 {s.years.newgrad}건 · {s.years.known}건에서 확인
+                  </div>
+                </>
+              )}
+            </div>
+
+            <div class="rounded-lg border border-line bg-surface-2 p-4">
+              <div class="mb-1 text-xs font-medium text-ink-3">제출물 요구</div>
+              <div class="space-y-1 text-sm text-ink-2">
+                <div>
+                  포트폴리오{' '}
+                  <strong class="font-semibold text-ink-1">
+                    {s.wantsPortfolio}건{enough && ` (${pct(s.wantsPortfolio, s.total)}%)`}
+                  </strong>
+                </div>
+                <div>
+                  GitHub{' '}
+                  <strong class="font-semibold text-ink-1">
+                    {s.wantsGithub}건{enough && ` (${pct(s.wantsGithub, s.total)}%)`}
+                  </strong>
+                </div>
+                <div>
+                  논문{' '}
+                  <strong class="font-semibold text-ink-1">
+                    {s.wantsPublications}건{enough && ` (${pct(s.wantsPublications, s.total)}%)`}
+                  </strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="rounded-lg border border-line bg-surface-2 p-4">
+              <div class="mb-1 text-xs font-medium text-ink-3">확인된 전형 단계</div>
+              {stageList.length === 0 ? (
+                <div class="text-sm leading-relaxed text-ink-3">
+                  없음. 대부분의 공고는 전형 절차를 본문에 적지 않습니다.
+                </div>
+              ) : (
+                <ul class="space-y-1 text-sm text-ink-2">
+                  {stageList.map(([k, v]) => (
+                    <li>
+                      {STAGE_META[k as keyof typeof STAGE_META]?.label ?? k}{' '}
+                      <span class="text-ink-3">{v}건</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          </div>
+        </section>
+
+        {skills.length > 0 && (
+          <section class="mb-12">
+            <h2 class="mb-1 text-xl font-bold tracking-tight text-ink-1">요구 역량 순위</h2>
+            <p class="mb-5 text-sm text-ink-2">
+              자격요건에 걸린 횟수 기준입니다. 위에서부터 손대는 게 효율적입니다.
+            </p>
+            <ol class="space-y-2">
+              {skills.slice(0, 12).map((r, i) => {
+                const info = skillNames.get(r.id);
+                const w = pct(r.required, Math.max(...skills.map((x) => x.required)) || 1);
+                return (
+                  <li class="flex items-center gap-3">
+                    <span class="w-5 shrink-0 text-right text-xs text-ink-3">{i + 1}</span>
+                    <a
+                      href={href(`/skills/${r.id}`)}
+                      class="w-44 shrink-0 truncate text-sm font-medium text-ink-1 hover:text-accent hover:underline"
+                    >
+                      {info?.name ?? r.id}
+                    </a>
+                    <div class="h-2 flex-1 overflow-hidden rounded-full bg-surface-3">
+                      <div class="h-full rounded-full" style={`width:${w}%;background:var(--chart-bar)`} />
+                    </div>
+                    <span class="w-20 shrink-0 text-right text-xs text-ink-3">
+                      자격 {r.required}
+                      {r.preferred > 0 && ` · 우대 ${r.preferred}`}
+                    </span>
+                  </li>
+                );
+              })}
+            </ol>
+          </section>
+        )}
+      </>
+    )
+  }
+
+  <section class="mb-12">
+    <h2 class="mb-1 text-xl font-bold tracking-tight text-ink-1">어떻게 준비하나</h2>
+    <p class="mb-5 max-w-3xl text-sm leading-relaxed text-ink-2">
+      여기부터는 공고에서 뽑은 숫자가 아니라 판단입니다. 위 요구 역량을 무엇으로 증명할 것인가에
+      대한 답이고, 정답은 아닙니다.
+    </p>
+
+    <div
+      class="mb-6 flex gap-3 rounded-lg border border-line bg-surface-2 p-4 text-sm leading-relaxed text-ink-2"
+    >
+      <span class="shrink-0 font-semibold text-ink-1">서류에서 흔히 떨어지는 이유</span>
+      <span>{meta.commonReject}</span>
+    </div>
+
+    <h3 class="mb-3 text-base font-semibold text-ink-1">포트폴리오에 올릴 것</h3>
+    <ol class="mb-8 space-y-3">
+      {
+        meta.artifacts.map((a, i) => (
+          <li class="rounded-lg border border-line bg-surface-2 p-4">
+            <div class="mb-1 flex flex-wrap items-baseline gap-2">
+              <span class="text-xs text-ink-3">{i + 1}</span>
+              <strong class="font-semibold text-ink-1">{a.title}</strong>
+              <span class="ml-auto rounded border border-line bg-surface-3 px-1.5 py-0.5 text-[11px] text-ink-2">
+                {a.effort}
+              </span>
+            </div>
+            <p class="text-sm leading-relaxed text-ink-2">
+              <span class="text-ink-3">증명하는 것 —</span> {a.proves}
+            </p>
+          </li>
+        ))
+      }
+    </ol>
+
+    <h3 class="mb-3 text-base font-semibold text-ink-1">이력서에서 먼저 보는 것</h3>
+    <ul class="space-y-1.5 text-sm leading-relaxed text-ink-2">
+      {
+        meta.resumeFocus.map((r) => (
+          <li class="flex gap-2">
+            <span class="text-ink-3">·</span>
+            <span>{r}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  {
+    topCompanies.length > 0 && (
+      <section class="mb-12">
+        <h2 class="mb-4 text-xl font-bold tracking-tight text-ink-1">이 직무를 뽑는 곳</h2>
+        <div class="flex flex-wrap gap-2">
+          {topCompanies.map(([c, n]) => (
+            <span class="rounded-md border border-line bg-surface-2 px-2.5 py-1 text-sm text-ink-2">
+              {c} <span class="text-ink-3">{n}</span>
+            </span>
+          ))}
+        </div>
+        <a
+          href={href(`/postings?role=${id}`)}
+          class="mt-4 inline-block text-sm font-medium text-accent hover:underline"
+        >
+          이 직무 공고 {s.total}건 모두 보기 →
+        </a>
+      </section>
+    )
+  }
+</BaseLayout>

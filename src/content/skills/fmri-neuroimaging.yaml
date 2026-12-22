@@ -1,0 +1,22 @@
+name: fMRI · 뇌영상
+category: signal
+weight: nice
+aliases: [fMRI, MRI, 뇌영상, neuroimaging, nilearn, SPM, FSL, DTI]
+summary: >-
+  EEG와 함께 묶여 공고에 나오는 경우가 많습니다. 두 양식(modality)을 다 다룰 수 있으면
+  지원 가능한 자리가 눈에 띄게 늘어납니다. 시간해상도와 공간해상도의 상보 관계를 이해하는 게 출발점입니다.
+howToPrepare:
+  - BOLD 신호가 신경 활동의 직접 측정이 아니라 혈류 반응이라는 점, 그래서 시간해상도가 왜 낮은지 이해한다.
+  - nilearn으로 공개 데이터 하나를 분석해본다. 파이썬 생태계라 EEG 하던 사람에게 진입이 쉽다.
+  - 표준 전처리 흐름(움직임 보정, 정규화, 평활화)과 fMRIPrep의 역할을 안다.
+  - GLM 기반 1차·2차 수준 분석의 구조를 파악한다.
+provenBy:
+  - fMRI 데이터 분석 경험 또는 EEG-fMRI 동시 측정 연구 참여
+resources:
+  - title: nilearn
+    url: https://nilearn.github.io/stable/index.html
+    type: tool
+  - title: fMRIPrep
+    url: https://fmriprep.org/
+    type: tool
+relatedSkills: [neuroscience-basics, statistics, python]

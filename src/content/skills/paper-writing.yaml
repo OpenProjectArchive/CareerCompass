@@ -1,0 +1,28 @@
+name: 논문 작성 · 게재
+category: research
+weight: important
+aliases: [논문, publication, 학회, SCI, IEEE EMBC, 저널, 투고]
+summary: >-
+  연구직 공고에서 실적은 가장 직접적인 증거입니다. 다만 "논문 몇 편"보다 중요한 건
+  본인이 그 연구에서 무엇을 했고 왜 그렇게 했는지 설명할 수 있느냐입니다.
+howToPrepare:
+  - 이 분야 주요 학회를 파악한다. IEEE EMBC, BCI Society Meeting, SfN, 국내는 대한의용생체공학회·한국뇌신경과학회. ML 쪽이면 NeurIPS·ICLR 워크숍도 경로가 된다.
+  - 학회 포스터부터 시작한다. 저널보다 주기가 짧아 경험을 쌓기 좋고, 공고에서도 학회 발표를 실적으로 인정한다.
+  - 리뷰어 의견에 대응해본 경험을 만든다. 이게 있으면 연구 성숙도가 다르게 보인다.
+  - 재현 가능성에 신경 쓴다. 코드와 데이터를 공개한 논문은 그 자체로 평가가 올라간다.
+provenBy:
+  - 1저자 논문 또는 학회 발표
+  - 코드·데이터를 공개한 논문 (재현성 측면에서 가점)
+  - arXiv 프리프린트 (게재 전이어도 보여줄 수 있다)
+resources:
+  - title: IEEE EMBC
+    url: https://embc.embs.org/
+    type: article
+    note: 생체의공학 분야 대표 학회. 신경신호 세션이 크다.
+  - title: BCI Society
+    url: https://bcisociety.org/
+    type: article
+  - title: arXiv q-bio.NC
+    url: https://arxiv.org/list/q-bio.NC/recent
+    type: article
+relatedSkills: [statistics, english-research]

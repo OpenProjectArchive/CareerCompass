@@ -1,0 +1,21 @@
+name: MATLAB · EEGLAB · FieldTrip
+category: signal
+weight: important
+aliases: [MATLAB, EEGLAB, FieldTrip, 매트랩]
+summary: >-
+  연구실·병원 쪽 레거시 파이프라인이 여전히 MATLAB 기반인 경우가 많습니다. 파이썬으로
+  넘어가는 추세지만, 기존 코드를 읽고 이어받아야 하는 자리에서는 필수 조건으로 걸립니다.
+howToPrepare:
+  - EEGLAB GUI로 전처리 흐름을 한 번 돌려본다. MNE와 개념은 같으니 용어 대응만 익히면 빠르다.
+  - FieldTrip의 cfg 구조체 방식에 익숙해진다. 문서가 튜토리얼 중심이라 따라 하기 좋다.
+  - MATLAB .set / .mat 파일을 파이썬에서 읽는 법을 알아둔다. 실무에서 두 생태계를 오가는 일이 잦다.
+provenBy:
+  - MATLAB 기반 기존 분석 코드를 읽고 수정하거나 파이썬으로 포팅한 경험
+resources:
+  - title: EEGLAB 공식 사이트
+    url: https://sccn.ucsd.edu/eeglab/index.php
+    type: tool
+  - title: FieldTrip 튜토리얼
+    url: https://www.fieldtriptoolbox.org/tutorial/
+    type: course
+relatedSkills: [eeg-preprocessing, mne-python]

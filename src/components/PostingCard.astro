@@ -1,0 +1,67 @@
+---
+import { href, LEVEL_META, STATUS_META, formatDate } from '../lib/taxonomy';
+import type { Posting, Skill } from '../lib/stats';
+import SkillChip from './SkillChip.astro';
+
+interface Props {
+  posting: Posting;
+  /** id → 역량. 칩에 이름과 분류를 붙이는 데 씁니다. */
+  skillMap: Map<string, Skill>;
+}
+
+const { posting, skillMap } = Astro.props;
+const d = posting.data;
+const status = STATUS_META[d.status];
+const required = d.required.map((r) => skillMap.get(r.id)).filter((s): s is Skill => !!s);
+---
+
+<article class="card flex flex-col gap-3 p-5 transition-colors hover:border-line-strong">
+  <div class="flex flex-wrap items-center gap-2">
+    <span
+      class="inline-flex items-center gap-1.5 text-xs font-medium"
+      style={`color:${status.cssVar}`}
+    >
+      <span class="size-1.5 rounded-full" style={`background:${status.cssVar}`} aria-hidden="true"
+      ></span>
+      {status.label}
+    </span>
+    <span class="text-xs text-ink-3">·</span>
+    <span class="text-xs text-ink-2">{LEVEL_META[d.level]}</span>
+    <span class="text-xs text-ink-3">·</span>
+    <span class="text-xs text-ink-2">{d.employmentType}</span>
+    {
+      (d.sample || d.autoCollected) && (
+        <span class="ml-auto rounded border border-line bg-surface-2 px-1.5 py-0.5 text-[11px] font-medium text-ink-2">
+          {d.sample ? '샘플' : '자동 수집'}
+        </span>
+      )
+    }
+  </div>
+
+  <div>
+    <p class="text-sm text-ink-2">{d.company}</p>
+    <h3 class="mt-0.5 text-lg font-semibold leading-snug">
+      <a href={href(`/postings/${posting.id}`)} class="text-ink-1 hover:text-accent">
+        {d.title}
+      </a>
+    </h3>
+  </div>
+
+  {
+    required.length > 0 && (
+      <ul class="flex flex-wrap gap-1.5">
+        {required.map((s) => (
+          <li>
+            <SkillChip id={s.id} name={s.data.name} category={s.data.category} size="sm" />
+          </li>
+        ))}
+      </ul>
+    )
+  }
+
+  <div class="mt-auto flex flex-wrap items-center gap-x-3 gap-y-1 pt-1 text-xs text-ink-3">
+    <span>{d.location}</span>
+    <span>게시 {formatDate(d.postedAt)}</span>
+    {d.closesAt && <span>마감 {formatDate(d.closesAt)}</span>}
+  </div>
+</article>

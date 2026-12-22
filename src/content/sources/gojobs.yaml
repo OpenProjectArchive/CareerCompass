@@ -1,0 +1,12 @@
+name: 나라일터
+url: https://www.gojobs.go.kr/
+kind: public
+region: 국내
+cadence: occasional
+tracks: [neuro, data]
+summary: >-
+  정부 부처와 공공기관의 공무직·연구직 채용. 연구직 공무원이나 국책기관
+  계약직 연구원 자리를 찾을 때 봅니다.
+whatYouFind: 경력경쟁채용, 전문임기제 공무원, 부처 산하 연구기관 채용.
+tips:
+  - 전문임기제 공무원은 민간 경력을 인정받는 경로다. 데이터·AI 관련 자리가 늘고 있다.

@@ -1,0 +1,78 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { ROLE_META, ROLE_ORDER } from '../../lib/roles';
+import { postingsByRole, statsFor, pct } from '../../lib/roleStats';
+import { href } from '../../lib/taxonomy';
+
+const all = await getCollection('postings');
+const byRole = postingsByRole(all);
+const unclassified = all.filter((p) => !p.data.role).length;
+
+const rows = ROLE_ORDER.map((id) => {
+  const mine = byRole.get(id) ?? [];
+  const s = statsFor(mine);
+  return { id, meta: ROLE_META[id], count: mine.length, s };
+}).sort((a, b) => b.count - a.count);
+---
+
+<BaseLayout
+  title="직무"
+  description="수집된 공고를 직무별로 나누고, 각 직무가 실제로 요구하는 것과 준비 방법을 정리했습니다."
+>
+  <header class="mb-10">
+    <h1 class="mb-3 text-3xl font-bold tracking-tight text-ink-1">직무</h1>
+    <p class="max-w-3xl leading-relaxed text-ink-2">
+      "AI 직군"은 너무 뭉뚱그린 말입니다. 리서치 사이언티스트와 ML 엔지니어는 같은 모델을 다뤄도
+      요구사항이 전혀 다릅니다 — 전자는 논문을, 후자는 장애 대응을 봅니다. 아래 분류는 수집된 공고
+      제목에서 실제로 뽑아낸 것입니다.
+    </p>
+  </header>
+
+  <div class="mb-6 overflow-x-auto">
+    <table class="w-full border-collapse text-sm">
+      <thead>
+        <tr class="border-b border-line text-left text-xs text-ink-3">
+          <th class="py-2 pr-4 font-medium">직무</th>
+          <th class="py-2 pr-4 text-right font-medium">공고</th>
+          <th class="py-2 pr-4 text-right font-medium">박사 요구</th>
+          <th class="py-2 pr-4 text-right font-medium">경력 중앙값</th>
+          <th class="py-2 text-right font-medium">포트폴리오 요구</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          rows.map(({ id, meta, count, s }) => (
+            <tr class="border-b border-line-soft">
+              <td class="py-2.5 pr-4">
+                <a
+                  href={href(`/roles/${id}`)}
+                  class="font-medium text-ink-1 hover:text-accent hover:underline"
+                >
+                  {meta.name}
+                </a>
+                <span class="ml-2 text-xs text-ink-3">{meta.tagline}</span>
+              </td>
+              <td class="py-2.5 pr-4 text-right tabular-nums text-ink-2">{count}</td>
+              <td class="py-2.5 pr-4 text-right tabular-nums text-ink-2">
+                {s.degree.known ? `${s.degree.phd}건` : '—'}
+              </td>
+              <td class="py-2.5 pr-4 text-right tabular-nums text-ink-2">
+                {s.years.median === null ? '—' : `${s.years.median}년`}
+              </td>
+              <td class="py-2.5 text-right tabular-nums text-ink-2">
+                {count >= 10 ? `${pct(s.wantsPortfolio, count)}%` : s.wantsPortfolio ? `${s.wantsPortfolio}건` : '—'}
+              </td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <p class="text-sm leading-relaxed text-ink-3">
+    "—"는 공고에서 읽어내지 못했다는 뜻이지 요구가 없다는 뜻이 아닙니다. 공고가 10건 미만인 직무는
+    비율 대신 건수로 적었습니다 — 3건 중 2건을 67%라고 쓰면 과장이기 때문입니다.
+    {unclassified > 0 && ` 어느 직무로도 분류되지 않은 공고가 ${unclassified}건 있습니다 (대부분 매니저·기획 직군).`}
+  </p>
+</BaseLayout>

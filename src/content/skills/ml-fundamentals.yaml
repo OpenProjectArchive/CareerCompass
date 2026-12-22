@@ -1,0 +1,24 @@
+name: 머신러닝 기초
+category: ml
+weight: core
+aliases: [머신러닝, machine learning, 교차검증, cross-validation, 과적합, scikit-learn]
+summary: >-
+  분류·회귀, 편향-분산, 교차검증, 평가지표. 신경신호 분야에서는 데이터가 적고 피험자 간
+  변동이 커서, 평가 설계를 제대로 못 하면 결과 전체가 무의미해집니다. 여기가 제일 중요합니다.
+howToPrepare:
+  - 데이터 누수(leakage)의 사례를 손으로 만들어본다. 전처리를 분할 전에 하면 왜 안 되는지 직접 겪어봐야 안 잊는다.
+  - 불균형 데이터에서 정확도가 왜 쓸모없는지, 그래서 어떤 지표를 쓰는지 정리한다. BCI는 클래스 불균형이 흔하다.
+  - 중첩 교차검증(nested CV)을 구현해본다. 하이퍼파라미터 튜닝과 성능 추정을 분리하는 이유를 설명할 수 있어야 한다.
+  - scikit-learn의 Pipeline으로 전처리까지 묶어본다. 누수를 구조적으로 막는 방법이다.
+provenBy:
+  - 평가 프로토콜의 타당성을 설명한 분석 리포트
+  - 캐글·데이콘 등에서 리더보드와 로컬 검증 점수의 괴리를 다뤄본 경험
+resources:
+  - title: scikit-learn 사용자 가이드
+    url: https://scikit-learn.org/stable/user_guide.html
+    type: docs
+  - title: Neuromatch Academy
+    url: https://compneuro.neuromatch.io/
+    type: course
+    note: 신경과학 맥락에서 ML을 다룬다. 이 분야 지원자에게 특히 잘 맞는다.
+relatedSkills: [statistics, pytorch, python]

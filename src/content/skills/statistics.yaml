@@ -1,0 +1,25 @@
+name: 통계적 검정
+category: research
+weight: core
+aliases: [통계, statistics, 다중비교, permutation test, cluster-based, 유의성]
+summary: >-
+  신경 데이터는 채널 × 시점 × 주파수로 비교 횟수가 수만 번씩 나옵니다. 다중비교 보정을
+  모르고 p<0.05를 보고하면 연구가 통째로 무너집니다. 연구직에서는 거의 자격요건입니다.
+howToPrepare:
+  - 다중비교 문제를 숫자로 체감해본다. 무작위 노이즈로 시뮬레이션을 돌려 "유의한" 결과가 얼마나 쉽게 나오는지 직접 본다.
+  - 군집 기반 순열검정(cluster-based permutation test)을 구현하거나 MNE 함수로 돌려본다. 이 분야의 표준 해법이다.
+  - 그 검정이 "군집이 유의하다"는 말이지 "군집의 경계가 유의하다"는 말이 아니라는 점을 이해한다. 흔한 해석 오류다.
+  - 효과크기와 신뢰구간을 같이 보고하는 습관을 들인다. p값만 보고하는 리포트는 요즘 리뷰에서 지적받는다.
+  - 혼합효과모형(mixed-effects model)을 하나 돌려본다. 피험자를 랜덤효과로 넣는 게 왜 맞는지 알면 분석 설계가 달라진다.
+provenBy:
+  - 다중비교 보정을 적용한 분석 결과물
+  - 통계·실험설계 과목 수강 이력 또는 논문의 통계 섹션 작성 경험
+resources:
+  - title: "Maris & Oostenveld (2007) — 군집 기반 순열검정"
+    url: https://doi.org/10.1016/j.jneumeth.2007.03.024
+    type: paper
+    note: 이 분야 통계의 출발점. 인용 수가 말해준다.
+  - title: MNE 통계 분석 예제
+    url: https://mne.tools/stable/auto_tutorials/stats-sensor-space/index.html
+    type: docs
+relatedSkills: [ml-fundamentals, experiment-design, paper-writing]

@@ -1,0 +1,270 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import StatTile from '../components/StatTile.astro';
+import DemandBars from '../components/DemandBars.astro';
+import CategoryBar from '../components/CategoryBar.astro';
+import PostingCard from '../components/PostingCard.astro';
+import { ROLE_META, ROLE_ORDER } from '../lib/roles';
+import { postingsByRole, statsFor, pct as rpct } from '../lib/roleStats';
+import { computeDemand, demandByCategory, type Skill } from '../lib/stats';
+import { href } from '../lib/taxonomy';
+
+const skills = await getCollection('skills');
+const postings = await getCollection('postings');
+const tracks = (await getCollection('tracks')).sort((a, b) => a.data.order - b.data.order);
+
+const skillMap = new Map<string, Skill>(skills.map((s) => [s.id, s]));
+const demand = computeDemand(postings, skills);
+const byCategory = demandByCategory(demand);
+
+const top = demand[0];
+const sampleCount = postings.filter((p) => p.data.sample).length;
+const autoCount = postings.filter((p) => p.data.autoCollected).length;
+const openCount = postings.filter((p) => p.data.status === 'open').length;
+
+const byRole = postingsByRole(postings);
+const roleRows = ROLE_ORDER.map((id) => {
+  const mine = byRole.get(id) ?? [];
+  return { id, meta: ROLE_META[id], count: mine.length, s: statsFor(mine) };
+})
+  .filter((r) => r.count > 0)
+  .sort((a, b) => b.count - a.count)
+  .slice(0, 8);
+
+const recent = [...postings]
+  .sort((a, b) => (b.data.postedAt?.getTime() ?? 0) - (a.data.postedAt?.getTime() ?? 0))
+  .slice(0, 3);
+---
+
+<BaseLayout title="CareerCompass" section="home">
+  <section class="mb-12">
+    <h1 class="text-4xl font-bold tracking-tight sm:text-5xl">
+      이 직무는 실제로<br class="hidden sm:block" /> 무엇을 요구하나
+    </h1>
+    <p class="mt-5 max-w-2xl text-lg leading-relaxed text-ink-2">
+      채용공고 {postings.length}건에서 요구 학위·경력·역량·전형을 뽑아냈습니다. 직무를 고르면
+      박사를 몇 건이나 요구하는지, 어떤 역량이 자격요건에 가장 자주 걸리는지, 포트폴리오로
+      무엇을 내야 하는지가 숫자로 나옵니다.
+    </p>
+    <div class="mt-7 flex flex-wrap gap-3">
+      <a
+        href={href('/roles')}
+        class="rounded-lg bg-accent px-5 py-2.5 font-medium text-white transition-colors hover:bg-accent-hover"
+      >
+        직무별로 보기
+      </a>
+      <a
+        href={href('/checklist')}
+        class="rounded-lg border border-line-strong px-5 py-2.5 font-medium text-ink-1 transition-colors hover:bg-surface-2"
+      >
+        내 준비 점검하기
+      </a>
+      <a
+        href={href('/sources')}
+        class="rounded-lg border border-line-strong px-5 py-2.5 font-medium text-ink-1 transition-colors hover:bg-surface-2"
+      >
+        공고 찾는 곳
+      </a>
+    </div>
+  </section>
+
+  {
+    sampleCount > 0 && (
+      <aside class="mb-12 flex gap-3 rounded-lg border border-line bg-surface-2 p-4 text-sm">
+        <svg
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="var(--status-warning)"
+          stroke-width="2"
+          stroke-linecap="round"
+          class="mt-0.5 shrink-0"
+          aria-hidden="true"
+        >
+          <circle cx="12" cy="12" r="9" />
+          <path d="M12 8v5M12 16.5v.01" />
+        </svg>
+        <p class="leading-relaxed text-ink-2">
+          <strong class="font-semibold text-ink-1">공고 {sampleCount}건은 샘플입니다.</strong>{' '}
+          구조를 보여주기 위한 예시이고 실제 채용공고가 아닙니다. 통계를 정확히 보려면
+          <code class="mx-1 rounded bg-surface-3 px-1.5 py-0.5 text-xs">src/content/postings/sample-*.yaml</code>
+          을 지우세요.
+        </p>
+      </aside>
+    )
+  }
+
+  {
+    autoCount > 0 && (
+      <aside class="mb-12 flex gap-3 rounded-lg border border-line bg-surface-2 p-4 text-sm">
+        <svg
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          class="mt-0.5 shrink-0 text-ink-3"
+          aria-hidden="true"
+        >
+          <rect x="3" y="8" width="18" height="12" rx="2" />
+          <path d="M12 8V4M9 13v.01M15 13v.01M9 17h6" />
+        </svg>
+        <p class="leading-relaxed text-ink-2">
+          <strong class="font-semibold text-ink-1">{autoCount}건은 자동 수집된 공고입니다.</strong>{' '}
+          Greenhouse·Lever·Ashby 공개 채용보드 API에서 매일 가져옵니다. 역량은 공고 본문의
+          문자열 매칭으로 채워져 있어 사람이 분류한 것만큼 정확하지 않습니다 — 아래 순위는
+          대략의 경향으로 보시고, 중요한 공고는 원문을 확인하세요. 수집 대상 회사는{' '}
+          <code class="rounded bg-surface-3 px-1.5 py-0.5 text-xs">scripts/collect/companies.yaml</code>
+          에서 늘릴 수 있습니다.
+        </p>
+      </aside>
+    )
+  }
+
+  <section class="mb-14 grid grid-cols-2 gap-4 lg:grid-cols-4">
+    <StatTile label="수집된 공고" value={postings.length} unit="건" hint={`모집 중 ${openCount}건`} />
+    <StatTile label="정리된 역량" value={skills.length} unit="개" hint="공고에서 추출·분류" />
+    <StatTile label="직무 트랙" value={tracks.length} unit="개" hint="트랙마다 준비 순서가 다릅니다" />
+    <StatTile
+      label="가장 많이 요구된 역량"
+      value={top?.total ?? 0}
+      unit="건"
+      hint={top ? top.skill.data.name : '공고를 추가하면 계산됩니다'}
+    />
+  </section>
+
+  <section class="mb-14">
+    <h2 class="text-2xl font-bold tracking-tight">직무별로 요구가 다릅니다</h2>
+    <p class="mt-2 max-w-2xl text-ink-2">
+      같은 ML 모델을 다뤄도 리서치 사이언티스트는 논문을, ML 엔지니어는 장애 대응을 봅니다.
+      아래는 수집된 공고 제목에서 실제로 분류한 직무입니다.
+    </p>
+    <div class="mt-6 overflow-x-auto">
+      <table class="w-full border-collapse text-sm">
+        <thead>
+          <tr class="border-b border-line text-left text-xs text-ink-3">
+            <th class="py-2 pr-4 font-medium">직무</th>
+            <th class="py-2 pr-4 text-right font-medium">공고</th>
+            <th class="py-2 pr-4 text-right font-medium">박사 요구</th>
+            <th class="py-2 pr-4 text-right font-medium">경력 중앙값</th>
+            <th class="py-2 text-right font-medium">포트폴리오</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            roleRows.map((r) => (
+              <tr class="border-b border-line-soft">
+                <td class="py-2.5 pr-4">
+                  <a
+                    href={href(`/roles/${r.id}`)}
+                    class="font-medium text-ink-1 hover:text-accent hover:underline"
+                  >
+                    {r.meta.name}
+                  </a>
+                </td>
+                <td class="py-2.5 pr-4 text-right tabular-nums text-ink-2">{r.count}</td>
+                <td class="py-2.5 pr-4 text-right tabular-nums text-ink-2">
+                  {r.s.degree.phd || '—'}
+                </td>
+                <td class="py-2.5 pr-4 text-right tabular-nums text-ink-2">
+                  {r.s.years.median === null ? '—' : `${r.s.years.median}년`}
+                </td>
+                <td class="py-2.5 text-right tabular-nums text-ink-2">
+                  {r.count >= 10 ? `${rpct(r.s.wantsPortfolio, r.count)}%` : '—'}
+                </td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+    <a href={href('/roles')} class="mt-4 inline-block text-sm font-medium text-accent hover:underline">
+      직무 16개 전부 보기 →
+    </a>
+  </section>
+
+  <section class="mb-14">
+    <h2 class="text-2xl font-bold tracking-tight">어느 트랙으로 갈 것인가</h2>
+    <p class="mt-2 max-w-2xl text-ink-2">
+      같은 "AI 직무"라도 연구직과 엔지니어직은 요구사항이 다릅니다. 먼저 트랙을 정하고 그
+      트랙의 로드맵을 따라가는 편이 빠릅니다.
+    </p>
+    <div class="mt-6 grid gap-4 sm:grid-cols-2">
+      {
+        tracks.map((track) => (
+          <a
+            href={href(`/tracks/${track.id}`)}
+            class="card group flex flex-col p-6 transition-colors hover:border-line-strong"
+          >
+            <span
+              class="mb-3 h-1 w-10 rounded-full"
+              style={`background:${track.data.accent}`}
+              aria-hidden="true"
+            />
+            <h3 class="text-lg font-semibold text-ink-1 group-hover:text-accent">
+              {track.data.name}
+            </h3>
+            <p class="mt-1 text-sm text-ink-2">{track.data.tagline}</p>
+            <p class="mt-3 text-sm leading-relaxed text-ink-3">
+              {track.data.description.slice(0, 95)}…
+            </p>
+            <span class="mt-4 text-sm font-medium text-accent">
+              로드맵 {track.data.roadmap.length}단계 →
+            </span>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="mb-14 grid gap-10 lg:grid-cols-[1.4fr_1fr] lg:gap-12">
+    <div>
+      <h2 class="text-2xl font-bold tracking-tight">가장 많이 요구되는 역량</h2>
+      <p class="mt-2 text-ink-2">
+        자격요건에 걸린 것과 우대사항에 걸린 것을 나눠서 셉니다. 자격요건 쪽이 긴 역량부터
+        손대는 게 효율적입니다.
+      </p>
+      <div class="mt-6">
+        <DemandBars
+          items={demand}
+          limit={12}
+          caption="한 공고가 같은 역량을 자격요건과 우대사항 양쪽에 걸어둔 경우 자격요건으로만 셉니다."
+        />
+      </div>
+      <a href={href('/skills')} class="mt-5 inline-block text-sm font-medium text-accent hover:underline">
+        전체 역량 보기 →
+      </a>
+    </div>
+
+    <div>
+      <h2 class="text-2xl font-bold tracking-tight">무엇을 묻고 있나</h2>
+      <p class="mt-2 text-ink-2">요구사항이 어느 영역에 몰려 있는지 봅니다.</p>
+      <div class="mt-6">
+        <CategoryBar data={byCategory} />
+      </div>
+    </div>
+  </section>
+
+  {
+    recent.length > 0 && (
+      <section>
+        <div class="flex items-end justify-between gap-4">
+          <h2 class="text-2xl font-bold tracking-tight">최근 공고</h2>
+          <a href={href('/postings')} class="text-sm font-medium text-accent hover:underline">
+            전체 보기 →
+          </a>
+        </div>
+        <div class="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          {recent.map((posting) => (
+            <PostingCard posting={posting} skillMap={skillMap} />
+          ))}
+        </div>
+      </section>
+    )
+  }
+</BaseLayout>

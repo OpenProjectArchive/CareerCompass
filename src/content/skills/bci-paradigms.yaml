@@ -1,0 +1,35 @@
+name: BCI 패러다임
+category: domain
+weight: core
+# "ERP" 만 넣으면 전사자원관리(Enterprise Resource Planning) 공고가 잡힙니다.
+aliases:
+  - BCI
+  - brain-computer interface
+  - 뇌-컴퓨터 인터페이스
+  - P300
+  - SSVEP
+  - Motor Imagery
+  - 운동심상
+  - event-related potential
+  - 사건관련전위
+  - 뉴로피드백
+  - neurofeedback
+summary: >-
+  P300, SSVEP, 운동심상(MI), ErrP 같은 뇌-컴퓨터 인터페이스 패러다임. 각각 어떤 신호를
+  어떻게 끌어내고 왜 그 패러다임을 고르는지 아는 것이 BCI 포지션의 기본 전제입니다.
+howToPrepare:
+  - 세 가지 주요 패러다임(P300, SSVEP, MI)의 신호 특성·필요 전극·훈련 부담·정보 전송률을 표로 정리한다. 면접에서 비교를 요구받는다.
+  - BCI Competition IV 데이터셋 2a로 운동심상 분류를 끝까지 해본다. 이 분야의 공통 언어 같은 데이터다.
+  - CSP(Common Spatial Pattern)를 직접 구현해본다. 딥러닝 이전의 표준이고, 여전히 강력한 베이스라인이다.
+  - 실제 사용자 관점의 한계를 생각해본다. BCI illiteracy, 세션 간 변동, 캘리브레이션 부담 같은 실용 문제를 말할 수 있으면 깊이가 드러난다.
+provenBy:
+  - BCI Competition 데이터셋으로 분류 파이프라인을 구축한 프로젝트
+  - 직접 EEG를 측정해 온라인 또는 오프라인 BCI를 구현한 경험 (매우 강한 신호)
+resources:
+  - title: BCI Competition IV 데이터셋
+    url: https://www.bbci.de/competition/iv/
+    type: dataset
+  - title: PhysioNet EEG Motor Movement/Imagery 데이터셋
+    url: https://physionet.org/content/eegmmidb/1.0.0/
+    type: dataset
+relatedSkills: [eeg-preprocessing, deep-learning-eeg, neuroscience-basics]

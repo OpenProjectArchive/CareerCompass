@@ -1,0 +1,40 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SkillExplorer, { type SkillRow } from '../../components/SkillExplorer';
+import { computeDemand } from '../../lib/stats';
+import type { SkillCategory, SkillWeight } from '../../lib/taxonomy';
+
+const skills = await getCollection('skills');
+const postings = await getCollection('postings');
+const demand = computeDemand(postings, skills);
+
+// 아일랜드로 넘기려면 직렬화 가능한 평범한 객체여야 합니다.
+const rows: SkillRow[] = demand.map((d) => ({
+  id: d.skill.id,
+  name: d.skill.data.name,
+  category: d.skill.data.category as SkillCategory,
+  weight: d.skill.data.weight as SkillWeight,
+  summary: d.skill.data.summary,
+  aliases: d.skill.data.aliases,
+  required: d.required,
+  preferred: d.preferred,
+  total: d.total,
+}));
+---
+
+<BaseLayout
+  title="역량"
+  description="채용공고에서 추출한 역량 목록. 분류와 공고 빈도로 걸러볼 수 있습니다."
+  section="skills"
+>
+  <header class="mb-8">
+    <h1 class="text-4xl font-bold tracking-tight">역량</h1>
+    <p class="mt-3 max-w-2xl text-lg leading-relaxed text-ink-2">
+      공고에서 반복되는 요구사항을 하나의 역량으로 묶었습니다. 각 역량에는 어떻게 준비하고
+      무엇으로 증명하는지가 같이 붙어 있습니다.
+    </p>
+  </header>
+
+  <SkillExplorer client:load skills={rows} />
+</BaseLayout>

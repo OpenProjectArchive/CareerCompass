@@ -1,0 +1,18 @@
+name: Docker · 재현 환경
+category: programming
+weight: nice
+aliases: [도커, Docker, 컨테이너, 재현성, reproducibility, 배포]
+summary: >-
+  환경을 코드로 고정하는 도구. 엔지니어 직군에서는 기본값이고, 연구직에서도
+  재현 가능한 분석 환경을 만들 줄 알면 눈에 띕니다.
+howToPrepare:
+  - 내 분석 환경을 Dockerfile로 만들어본다. 설치 과정을 글로 적던 걸 코드로 옮기는 일이다.
+  - 이미지와 컨테이너의 차이, 레이어 캐시가 어떻게 동작하는지 이해한다.
+  - GPU 컨테이너를 한 번 띄워본다. 딥러닝 쪽은 결국 여기로 온다.
+provenBy:
+  - Dockerfile이 포함된 공개 저장소
+resources:
+  - title: Docker 공식 문서
+    url: https://docs.docker.com/get-started/
+    type: docs
+relatedSkills: [git, python, data-pipeline]

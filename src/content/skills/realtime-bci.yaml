@@ -1,0 +1,37 @@
+name: 실시간 신호 처리
+category: signal
+weight: important
+# 별칭은 구체적이어야 합니다. "실시간"이나 "real-time"만 넣었더니
+# 커머스·애드테크 백엔드 공고 62건이 전부 이 역량으로 잡혔습니다.
+aliases:
+  - 온라인 BCI
+  - online BCI
+  - 실시간 뇌파
+  - 실시간 신호처리
+  - real-time signal processing
+  - real-time EEG
+  - 저지연 신호
+  - Lab Streaming Layer
+  - LSL
+  - BrainFlow
+  - 인과 필터
+  - causal filter
+summary: >-
+  오프라인 분석과 실시간 처리는 전혀 다른 문제입니다. 미래 데이터를 못 쓰고,
+  지연 예산이 있고, 실패해도 멈출 수 없습니다. 제품을 만드는 회사가 특히 중요하게 봅니다.
+howToPrepare:
+  - 인과 필터(causal filter)만 써야 하는 제약을 이해한다. filtfilt를 못 쓴다는 게 무슨 뜻인지 직접 겪어본다.
+  - 슬라이딩 윈도우 버퍼를 직접 구현한다. 윈도우 길이와 지연의 트레이드오프가 설계의 핵심이다.
+  - LSL로 스트림을 받아 실시간 처리 루프를 만들어본다. 장비가 없으면 가짜 스트림을 만들어서라도 해본다.
+  - 종단 지연(end-to-end latency)을 실제로 측정해본다. "실시간"이라고 쓰려면 숫자가 있어야 한다.
+provenBy:
+  - 동작하는 온라인 BCI 또는 실시간 신호 처리 데모 (영상이 있으면 가장 강하다)
+resources:
+  - title: Lab Streaming Layer
+    url: https://labstreaminglayer.org/
+    type: tool
+  - title: BrainFlow
+    url: https://brainflow.readthedocs.io/
+    type: tool
+    note: 여러 상용 EEG 장비를 공통 API로 다룬다.
+relatedSkills: [signal-processing-fundamentals, bci-paradigms, python]

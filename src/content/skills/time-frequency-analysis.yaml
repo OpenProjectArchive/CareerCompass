@@ -1,0 +1,23 @@
+name: 시간-주파수 분석
+category: signal
+weight: core
+aliases: [time-frequency, 웨이블릿, wavelet, STFT, 멀티테이퍼, ERSP, 스펙트로그램]
+summary: >-
+  뇌파의 주파수 성분이 시간에 따라 어떻게 변하는지 보는 분석. 알파·베타·감마 대역 파워 변화,
+  ERD/ERS, 위상 동기화가 여기 속합니다. ERP만 다룰 줄 아는 지원자와 갈리는 지점입니다.
+howToPrepare:
+  - Morlet 웨이블릿의 cycle 수가 시간 해상도와 주파수 해상도를 어떻게 맞바꾸는지 직접 그려서 확인한다. 불확정성 원리의 실전판이다.
+  - 베이스라인 보정 방식(dB, percent change, z-score)의 차이와 각각 언제 쓰는지 구분한다.
+  - Motor imagery 데이터로 뮤 리듬 ERD를 재현해본다. 이 분야에서 가장 교과서적인 결과라 검증하기 좋다.
+  - 위상 동기화 지표(PLV, PLI)를 계산해보고, 볼륨 전도 문제 때문에 PLI가 선호되는 이유를 이해한다.
+provenBy:
+  - 공개 데이터에서 알려진 시간-주파수 현상(ERD/ERS 등)을 재현한 결과물
+resources:
+  - title: MNE-Python 시간-주파수 튜토리얼
+    url: https://mne.tools/stable/auto_tutorials/time-freq/index.html
+    type: docs
+  - title: Mike X Cohen 유튜브 강의
+    url: https://www.youtube.com/@mikexcohen1
+    type: video
+    note: 시간-주파수 분석 설명이 특히 좋다.
+relatedSkills: [signal-processing-fundamentals, eeg-preprocessing, mne-python]

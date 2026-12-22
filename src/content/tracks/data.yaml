@@ -1,0 +1,30 @@
+name: 데이터 직군
+tagline: 데이터 분석가 · 사이언티스트 · 엔지니어
+order: 4
+accent: var(--cat-data)
+searchKeywords:
+  - 데이터 분석
+  - 데이터 사이언티스트
+  - 데이터 엔지니어
+  - Data Analyst
+  - 그로스 분석
+  - BI
+description: >-
+  세 직무가 한 묶음으로 불리지만 요구 역량은 다릅니다. 분석가는 SQL과 비즈니스 해석,
+  사이언티스트는 통계·실험설계(A/B 테스트), 엔지니어는 파이프라인과 인프라입니다.
+  연구 경험이 있다면 통계와 실험설계가 그대로 강점이 됩니다 — 다만 용어를 비즈니스
+  언어로 옮겨서 말할 수 있어야 합니다.
+pillars: [sql, statistics, python, ml-fundamentals]
+roadmap:
+  - phase: 1단계 — 데이터를 꺼낼 수 있게
+    goal: 필요한 데이터를 직접 쿼리해서 가져온다.
+    skills: [sql, python]
+    outcome: SQL 기반 분석 포트폴리오
+  - phase: 2단계 — 결론을 낼 수 있게
+    goal: 분석 결과를 의사결정으로 연결한다.
+    skills: [statistics, data-visualization, ml-fundamentals]
+    outcome: 가설 → 검증 → 결론 구조를 갖춘 분석 리포트
+  - phase: 3단계 — 규모를 다룰 수 있게
+    goal: 일회성 분석을 넘어 지속 가능한 시스템을 만든다.
+    skills: [data-pipeline, docker, git]
+    outcome: 자동화된 데이터 파이프라인

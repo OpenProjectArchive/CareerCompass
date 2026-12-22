@@ -1,0 +1,13 @@
+name: jobRxiv
+url: https://jobrxiv.org/
+kind: overseas
+region: 해외
+cadence: weekly
+tracks: [neuro, ml]
+summary: >-
+  연구실이 직접 올리는 무료 채용 게시판. 광고비가 없어서 작은 연구실 공고가
+  상대적으로 많이 올라옵니다.
+whatYouFind: 박사과정·박사후연구원 모집. 전산생물학·신경과학 비중이 높습니다.
+tips:
+  - 대형 플랫폼에 돈을 쓰지 않는 연구실이 여기를 쓴다. 경쟁률이 낮을 가능성이 있다.
+  - 분야 태그로 neuroscience, computational biology를 걸어둔다.

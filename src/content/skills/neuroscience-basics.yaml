@@ -1,0 +1,25 @@
+name: 신경과학 기초
+category: domain
+weight: important
+aliases: [신경해부학, 신경생리, neuroscience, 뇌과학, 피질]
+summary: >-
+  뇌파가 어디서 어떻게 생기는지에 대한 이해. 피라미드 뉴런의 동기화된 후시냅스 전위,
+  주요 리듬의 기능적 의미, 전극 위치와 피질 영역의 대응 관계. 이게 있어야 신호를
+  숫자가 아니라 현상으로 다룰 수 있습니다.
+howToPrepare:
+  - EEG 신호의 물리적 기원을 설명할 수 있게 한다. "왜 두피에서 측정이 되는가"는 면접 단골이고, 의외로 답을 못 하는 지원자가 많다.
+  - 10-20 전극 배치와 대응 피질 영역을 외운다. C3/C4가 왜 운동심상에서 중요한지 바로 나와야 한다.
+  - 주요 주파수 대역(델타·세타·알파·베타·감마)과 각각 알려진 기능적 연관을 정리한다. 다만 단순 대응은 과장이라는 점도 같이 안다.
+  - 볼륨 전도와 역문제(inverse problem)가 왜 어려운지 이해한다. 소스 추정 결과를 해석할 때 필요하다.
+provenBy:
+  - 신경과학·생리학 관련 과목 수강 또는 연구실 경험
+  - 분석 결과를 신경과학적으로 해석한 보고서나 논문
+resources:
+  - title: Principles of Neural Science (Kandel)
+    url: https://www.mhprofessional.com/principles-of-neural-science-sixth-edition-9781259642234-usa
+    type: book
+    note: 표준 교과서. 전체를 다 볼 필요는 없고 피질과 전기생리 부분 위주로.
+  - title: Neuromatch Academy Computational Neuroscience
+    url: https://compneuro.neuromatch.io/
+    type: course
+relatedSkills: [bci-paradigms, eeg-preprocessing]

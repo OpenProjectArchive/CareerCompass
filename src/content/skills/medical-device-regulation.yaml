@@ -1,0 +1,20 @@
+name: 의료기기 인허가 이해
+category: domain
+weight: nice
+aliases: [인허가, 식약처, MFDS, 의료기기, GMP, IEC 60601, 임상시험, 규제]
+summary: >-
+  뉴로핏·와이브레인처럼 실제 의료기기를 만드는 회사라면, 분석 알고리즘도 규제 틀 안에서
+  설계해야 합니다. 개발자가 이걸 이해하고 있으면 희소성이 큽니다.
+howToPrepare:
+  - 의료기기 등급 분류와 전기·전자 의료기기 안전 규격(IEC 60601)의 존재를 안다. 깊이보다 맥락 파악이 먼저다.
+  - 소프트웨어 의료기기(SaMD) 개념과 식약처 허가 절차의 큰 그림을 잡는다.
+  - 검증(verification)과 유효성 확인(validation)의 차이를 이해한다. 연구용 코드와 제품용 코드가 갈리는 지점이다.
+  - 임상시험 데이터가 연구 데이터와 어떻게 다른지(기록 보존, 변경 이력, 감사 추적) 알아둔다.
+provenBy:
+  - 의료기기 개발 또는 임상시험 과제 참여 경험
+  - 규제 대응 문서 작성에 참여한 이력
+resources:
+  - title: 식품의약품안전처 의료기기 정보
+    url: https://www.mfds.go.kr/
+    type: docs
+relatedSkills: [experiment-design, realtime-bci]

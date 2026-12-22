@@ -1,0 +1,13 @@
+name: 점핏
+url: https://jumpit.saramin.co.kr/
+kind: general
+region: 국내
+cadence: weekly
+tracks: [dev, ml, data]
+summary: >-
+  개발자 특화 플랫폼. 기술 스택 기준 필터가 잘 되어 있어 개발 직군 공고를
+  모으기에 효율적입니다.
+whatYouFind: 백엔드·프론트엔드·AI·데이터 엔지니어 등 개발 직군 중심.
+tips:
+  - 기술 스택 필터로 Python, PyTorch 등을 걸어두면 관련 공고만 추릴 수 있다.
+  - 연봉 정보를 공개하는 공고 비율이 높은 편이라 시장가를 파악하는 데 도움이 된다.

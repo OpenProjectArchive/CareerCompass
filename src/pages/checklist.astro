@@ -1,0 +1,88 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ReadinessTool, {
+  type ToolPosting,
+  type ToolSkill,
+  type ToolRole,
+} from '../components/ReadinessTool';
+import { ROLE_META, ROLE_ORDER } from '../lib/roles';
+import { postingsByRole } from '../lib/roleStats';
+
+const skills = await getCollection('skills');
+const postings = await getCollection('postings');
+
+const byRole = postingsByRole(postings);
+
+// 공고가 하나도 없는 직무는 고를 수 없게 합니다 — 선택해봐야 빈 화면만 나옵니다.
+const roles: ToolRole[] = ROLE_ORDER.filter((id) => (byRole.get(id)?.length ?? 0) > 0)
+  .sort((a, b) => (byRole.get(b)?.length ?? 0) - (byRole.get(a)?.length ?? 0))
+  .map((id) => ({
+    id,
+    name: `${ROLE_META[id].name} (${byRole.get(id)?.length ?? 0}건)`,
+    artifacts: ROLE_META[id].artifacts.map((a) => ({
+      title: a.title,
+      proves: a.proves,
+      effort: a.effort,
+    })),
+    resumeFocus: ROLE_META[id].resumeFocus,
+  }));
+
+const toolPostings: ToolPosting[] = postings
+  .filter((p) => p.data.role)
+  .map((p) => ({
+    id: p.id,
+    company: p.data.company,
+    title: p.data.title,
+    role: p.data.role,
+    degree: p.data.degree,
+    yearsMin: p.data.yearsMin,
+    required: p.data.required.map((r) => r.id),
+    stages: p.data.stages,
+    wantsPortfolio: p.data.wantsPortfolio,
+    wantsGithub: p.data.wantsGithub,
+    wantsPublications: p.data.wantsPublications,
+  }));
+
+const toolSkills: ToolSkill[] = skills.map((s) => ({
+  id: s.id,
+  name: s.data.name,
+  category: s.data.category,
+}));
+---
+
+<BaseLayout
+  title="준비 점검"
+  description="목표 직무를 고르고 지금 가진 역량을 체크하면, 무엇을 채웠을 때 지원 가능한 공고가 얼마나 늘어나는지 계산합니다."
+>
+  <header class="mb-10">
+    <h1 class="mb-3 text-3xl font-bold tracking-tight text-ink-1">준비 점검</h1>
+    <p class="max-w-3xl leading-relaxed text-ink-2">
+      역량 목록에 체크만 하는 건 준비가 아닙니다. 여기서는 목표 직무의 실제 공고를 기준으로,
+      <strong class="font-semibold text-ink-1">무엇을 채우면 지원 가능한 공고가 몇 건 늘어나는지</strong>를
+      계산합니다. 다음에 뭘 할지가 숫자로 나와야 의미가 있다고 봤습니다.
+    </p>
+  </header>
+
+  {
+    roles.length === 0 ? (
+      <p class="rounded-lg border border-line bg-surface-2 p-5 text-sm text-ink-2">
+        아직 직무로 분류된 공고가 없습니다. <code>node scripts/collect/run.ts</code> 를 먼저
+        돌려주세요.
+      </p>
+    ) : (
+      <ReadinessTool
+        client:load
+        postings={toolPostings}
+        skills={toolSkills}
+        roles={roles}
+      />
+    )
+  }
+
+  <p class="mt-12 border-t border-line pt-6 text-sm leading-relaxed text-ink-3">
+    이 도구가 "지원 가능"이라고 해도 뽑힌다는 뜻은 아닙니다. 서류를 통과할 최소 조건을 보는
+    것이고, 그 다음은 포트폴리오와 면접입니다. 반대로 "아직"이라고 나와도 지원하지 말라는 뜻은
+    아닙니다 — 공고의 자격요건은 희망사항이 섞여 있고, 다 채우고 지원하는 사람은 드뭅니다.
+  </p>
+</BaseLayout>
