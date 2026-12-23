@@ -34,6 +34,13 @@ for (const k of [8, 16, 32, 48])
 const ITERATIONS = 18;
 const SEED = 20261223;
 
+/**
+ * 격자 전체를 도는 데 몇 분이 걸립니다. 배포할 때마다 매번 돌 이유는 없어서,
+ * CC_SWEEP=1 일 때만 탐색하고 평소에는 지난번에 고른 값으로 한 번만 학습합니다.
+ * 수집 워크플로(.github/workflows/collect.yml)가 매일 탐색을 돌립니다.
+ */
+const DO_SWEEP = process.env.CC_SWEEP === '1';
+
 // ─────────────────────────────── 선형대수 (k×k 라서 단순 구현으로 충분)
 
 function solve(A: number[][], b: number[]): number[] {
@@ -237,9 +244,21 @@ async function main() {
 
   // ── 하이퍼파라미터 탐색 ────────────────────────────────────────
   // 성능은 고르는 것이지 주장하는 게 아닙니다. 격자를 다 돌려보고 NDCG@10 로 고릅니다.
-  console.log(`ALS 하이퍼파라미터 ${GRID.length}개 조합 탐색…`);
+  let grid = GRID;
+  if (!DO_SWEEP) {
+    // 지난번에 고른 값이 있으면 그것만 씁니다. 없으면 어쩔 수 없이 전체를 돕니다.
+    const prev = await readFile(OUT_FILE, 'utf8').then(
+      (t) => JSON.parse(t)?.evaluation?.hyper,
+      () => undefined,
+    );
+    if (prev?.k) {
+      grid = [{ k: prev.k, lambda: prev.lambda, alpha: prev.alpha }];
+      console.log(`저장된 하이퍼파라미터 재사용 (탐색하려면 CC_SWEEP=1)`);
+    }
+  }
+  console.log(`ALS 하이퍼파라미터 ${grid.length}개 조합 평가…`);
   let best: { hp: Hyper; Y: number[][]; ndcg: number } | undefined;
-  for (const hp of GRID) {
+  for (const hp of grid) {
     const { Y } = train(trainRows, nItems, mulberry(SEED), hp);
     const YtY = gram(Y);
     const ranks = evalRanks((row) => {
