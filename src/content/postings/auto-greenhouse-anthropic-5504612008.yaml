@@ -3,17 +3,18 @@
 # 손으로 관리하고 싶으면 autoCollected 를 false 로 바꾸세요 — 그러면 수집기가 건드리지 않습니다.
 company: Anthropic
 title: "Technical Solutions Specialist, Data Operations "
-track: ml
+track: data
 level: unknown
 employmentType: 정규직
 location: New York City, NY; San Francisco, CA
 source: https://job-boards.greenhouse.io/anthropic/jobs/5504612008
 postedAt: 2026-12-15
-collectedAt: 2026-12-22
+collectedAt: 2026-12-23
 status: open
 autoCollected: true
 collectedFrom: greenhouse
 required:
+  - data-quality
   - ml-fundamentals
   - python
   - sql

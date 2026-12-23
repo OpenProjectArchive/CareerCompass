@@ -9,14 +9,17 @@ employmentType: 정규직
 location: Seoul
 source: https://furiosa.ai/careers?gh_jid=4006986201
 postedAt: 2026-12-10
-collectedAt: 2026-12-22
+collectedAt: 2026-12-23
 status: open
 autoCollected: true
 collectedFrom: greenhouse
 required:
-  - docker
+  - ci-cd
+  - cpp
   - git
+  - linux-systems
   - python
+  - rust
 preferred: []
 role: backend
 degree: bachelor

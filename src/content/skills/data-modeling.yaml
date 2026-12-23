@@ -1,0 +1,14 @@
+name: 데이터 모델링
+category: data
+weight: important
+aliases: [data modeling, 데이터 모델링, 스타 스키마, star schema, dimensional modeling, 차원 모델링, 정규화, normalization, ERD, 스키마 설계, slowly changing dimension]
+summary: >-
+  데이터를 어떤 표로 나눠 담을지 정하는 일. 도구는 바뀌어도 이건 안 바뀌어서,
+  데이터 직군 면접에서 가장 오래가는 질문 영역입니다.
+howToPrepare:
+  - 정규화와 비정규화를 언제 선택하는지 근거를 댈 수 있게 한다. 분석용과 운영용의 판단이 다르다.
+  - 팩트 테이블과 디멘션 테이블로 익숙한 서비스 하나를 모델링해본다.
+  - 시간에 따라 변하는 속성(주소 변경 같은 것)을 어떻게 기록할지 생각해둔다.
+provenBy:
+  - 직접 설계한 스키마와 그 선택 이유를 적은 문서
+relatedSkills: [sql, data-warehouse, dbt-analytics-engineering]

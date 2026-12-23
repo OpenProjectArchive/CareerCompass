@@ -9,15 +9,20 @@ employmentType: 정규직
 location: Seoul, Korea
 source: https://job-boards.greenhouse.io/moloco/jobs/5820201003
 postedAt: 2026-12-01
-collectedAt: 2026-12-22
+collectedAt: 2026-12-23
 status: open
 autoCollected: true
 collectedFrom: greenhouse
 required:
+  - ab-testing
+  - bayesian-methods
   - experiment-design
+  - java-jvm
+  - llm-inference-serving
   - ml-fundamentals
+  - model-evaluation
+  - model-monitoring
   - python
-  - sql
   - statistics
 preferred: []
 role: ml-engineer

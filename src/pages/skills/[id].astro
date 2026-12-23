@@ -72,7 +72,7 @@ const RESOURCE_LABELS: Record<string, string> = {
     {
       d.aliases.length > 0 && (
         <p class="mt-4 text-sm text-ink-3">
-          공고에서 이렇게도 쓰입니다 · {d.aliases.join(' / ')}
+          공고 내 표기 변형 · {d.aliases.join(' / ')}
         </p>
       )
     }
@@ -99,7 +99,7 @@ const RESOURCE_LABELS: Record<string, string> = {
       {
         d.howToPrepare.length > 0 && (
           <section class="mb-12">
-            <h2 class="text-2xl font-bold tracking-tight">어떻게 준비하나</h2>
+            <h2 class="text-2xl font-bold tracking-tight">학습 순서</h2>
             <ol class="mt-5 flex flex-col gap-4">
               {d.howToPrepare.map((step, i) => (
                 <li class="flex gap-4">
@@ -120,7 +120,7 @@ const RESOURCE_LABELS: Record<string, string> = {
       {
         d.provenBy.length > 0 && (
           <section class="mb-12">
-            <h2 class="text-2xl font-bold tracking-tight">준비됐다는 증거</h2>
+            <h2 class="text-2xl font-bold tracking-tight">역량 증빙 자료</h2>
             <p class="mt-2 text-ink-2">
               "공부했다"가 아니라 이력서와 면접에서 내놓을 수 있는 형태입니다.
             </p>

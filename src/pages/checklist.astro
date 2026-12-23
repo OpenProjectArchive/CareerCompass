@@ -6,8 +6,15 @@ import ReadinessTool, {
   type ToolSkill,
   type ToolRole,
 } from '../components/ReadinessTool';
+import ResumeAnalyzer, {
+  type AnalyzerPosting,
+  type AnalyzerSkill,
+  type AnalyzerRole,
+} from '../components/ResumeAnalyzer';
 import { ROLE_META, ROLE_ORDER } from '../lib/roles';
 import { postingsByRole } from '../lib/roleStats';
+import recommenderModel from '../data/recommender.json';
+import type { RecModel } from '../lib/recommend';
 
 const skills = await getCollection('skills');
 const postings = await getCollection('postings');
@@ -49,18 +56,53 @@ const toolSkills: ToolSkill[] = skills.map((s) => ({
   name: s.data.name,
   category: s.data.category,
 }));
+
+// 이력서 분석기는 별칭 사전이 더 필요합니다 — 공고를 분석할 때 쓴 것과 같은 사전으로
+// 지원자 쪽도 읽어야 양쪽 숫자가 비교 가능해집니다.
+const analyzerSkills: AnalyzerSkill[] = skills.map((s) => ({
+  id: s.id,
+  name: s.data.name,
+  category: s.data.category,
+  aliases: s.data.aliases,
+}));
+
+const analyzerPostings: AnalyzerPosting[] = toolPostings.map((p) => ({
+  id: p.id,
+  company: p.company,
+  title: p.title,
+  role: p.role,
+  degree: p.degree,
+  yearsMin: p.yearsMin,
+  required: p.required,
+}));
+
+const analyzerRoles: AnalyzerRole[] = ROLE_ORDER.filter(
+  (id) => (byRole.get(id)?.length ?? 0) > 0,
+).map((id) => ({
+  id,
+  name: ROLE_META[id].name,
+  commonReject: ROLE_META[id].commonReject,
+  artifacts: ROLE_META[id].artifacts.map((a) => ({
+    title: a.title,
+    proves: a.proves,
+    effort: a.effort,
+  })),
+  resumeFocus: ROLE_META[id].resumeFocus,
+}));
+
+const model = recommenderModel as unknown as RecModel;
 ---
 
 <BaseLayout
-  title="준비 점검"
+  title="준비도 진단"
   description="목표 직무를 고르고 지금 가진 역량을 체크하면, 무엇을 채웠을 때 지원 가능한 공고가 얼마나 늘어나는지 계산합니다."
 >
   <header class="mb-10">
-    <h1 class="mb-3 text-3xl font-bold tracking-tight text-ink-1">준비 점검</h1>
+    <h1 class="mb-3 text-3xl font-bold tracking-tight text-ink-1">준비도 진단</h1>
     <p class="max-w-3xl leading-relaxed text-ink-2">
-      역량 목록에 체크만 하는 건 준비가 아닙니다. 여기서는 목표 직무의 실제 공고를 기준으로,
+      이력서를 올리면 보유 역량·학력·경력을 추출해 목표 직무의 실제 공고와 대조하고,
       <strong class="font-semibold text-ink-1">무엇을 채우면 지원 가능한 공고가 몇 건 늘어나는지</strong>를
-      계산합니다. 다음에 뭘 할지가 숫자로 나와야 의미가 있다고 봤습니다.
+      추천 모델로 순위화합니다. 모든 처리는 브라우저 안에서 수행되며 이력서는 전송되지 않습니다.
     </p>
   </header>
 
@@ -71,12 +113,31 @@ const toolSkills: ToolSkill[] = skills.map((s) => ({
         돌려주세요.
       </p>
     ) : (
-      <ReadinessTool
-        client:load
-        postings={toolPostings}
-        skills={toolSkills}
-        roles={roles}
-      />
+      <div class="space-y-14">
+        <ResumeAnalyzer
+          client:load
+          postings={analyzerPostings}
+          skills={analyzerSkills}
+          roles={analyzerRoles}
+          model={model}
+        />
+
+        <div class="border-t border-line pt-10">
+          <h2 class="mb-2 text-xl font-bold tracking-tight text-ink-1">
+            이력서 없이 직접 체크하기
+          </h2>
+          <p class="mb-6 max-w-3xl text-sm leading-relaxed text-ink-2">
+            위와 같은 계산을 역량을 직접 선택해 받을 수 있습니다. 선택 내용은 이 브라우저에만
+            저장됩니다.
+          </p>
+          <ReadinessTool
+            client:load
+            postings={toolPostings}
+            skills={toolSkills}
+            roles={roles}
+          />
+        </div>
+      </div>
     )
   }
 

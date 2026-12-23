@@ -1,0 +1,17 @@
+name: Rust
+category: programming
+weight: nice
+aliases: [Rust, 러스트, borrow checker, 소유권 모델]
+summary: >-
+  안전과 성능을 동시에 요구하는 곳에서 채택이 늘고 있습니다. 로보틱스·임베디드·추론 엔진
+  일부 공고에서 보입니다. 아직 수가 많지는 않습니다.
+howToPrepare:
+  - 소유권과 빌림 규칙을 먼저 넘는다. 여기를 못 넘으면 아무것도 안 된다.
+  - 작은 CLI 도구 하나를 완성해본다. 컴파일러가 가르쳐주는 게 많다.
+provenBy:
+  - Rust로 완성해 돌아가는 프로그램
+resources:
+  - title: The Rust Programming Language
+    url: https://doc.rust-lang.org/book/
+    type: book
+relatedSkills: [cpp, embedded-firmware]

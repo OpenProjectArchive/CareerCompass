@@ -1,0 +1,12 @@
+name: Google Cloud
+category: programming
+weight: nice
+aliases: [Google Cloud, GCP, BigQuery, Vertex AI, Dataflow, Cloud Run, 구글 클라우드, GKE]
+summary: >-
+  구글 계열 스택을 쓰는 조직의 기본 환경. 데이터 직군에서는 BigQuery 때문에 특히 자주 요구됩니다.
+howToPrepare:
+  - BigQuery에서 공개 데이터셋을 직접 쿼리해본다. 스캔량과 비용의 관계를 체감하는 게 중요하다.
+  - 서비스 계정과 권한 모델을 이해한다. AWS의 IAM과 설계가 다르다.
+provenBy:
+  - BigQuery 기반 분석이나 파이프라인을 구성한 경험
+relatedSkills: [cloud-aws, data-warehouse, sql]

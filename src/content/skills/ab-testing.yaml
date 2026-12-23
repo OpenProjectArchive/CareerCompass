@@ -1,0 +1,15 @@
+name: A/B 테스트 · 온라인 실험
+category: data
+weight: important
+aliases: [A/B test, AB 테스트, 에이비 테스트, online experiment, 온라인 실험, randomized controlled, 대조군, control group, 실험 플랫폼, statistical power, 검정력, 유의수준 설계]
+summary: >-
+  제품 변경이 실제로 효과가 있었는지 가르는 방법. 데이터 사이언티스트 공고에서 가장 자주 요구되는
+  역량이고, 통계 배경이 있는 지원자가 곧바로 강점을 보일 수 있는 영역입니다.
+howToPrepare:
+  - 실험 전에 표본 크기를 계산하는 습관을 들인다. 끝나고 나서 계산하면 이미 늦었다.
+  - 여러 지표를 동시에 보면 왜 위험한지, 어떻게 보정하는지 설명할 수 있게 한다.
+  - 실험이 불가능한 상황(네트워크 효과, 소수 사용자)에서 무엇을 대신 쓸지 생각해둔다.
+provenBy:
+  - 설계부터 해석까지 직접 한 실험 보고서
+  - 유의하지 않은 결과를 그대로 보고한 경험
+relatedSkills: [statistics, causal-inference, experiment-design]

@@ -1,7 +1,7 @@
 name: SQL
 category: data
 weight: important
-aliases: [SQL, 쿼리, 데이터베이스, PostgreSQL, MySQL, BigQuery]
+aliases: [SQL, 쿼리, 데이터베이스, PostgreSQL, MySQL, 조인, window function, 윈도우 함수]
 summary: >-
   데이터 직군의 기본 언어이고, ML 엔지니어 공고에도 거의 빠지지 않습니다.
   신경신호 쪽에서도 피험자·세션 메타데이터를 다룰 때 쓰입니다.

@@ -3,20 +3,21 @@
 # 손으로 관리하고 싶으면 autoCollected 를 false 로 바꾸세요 — 그러면 수집기가 건드리지 않습니다.
 company: Robinhood
 title: Data Scientist Product, Corporate Strategy
-track: dev
+track: data
 level: unknown
 employmentType: 정규직
 location: Menlo Park, CA
 source: https://boards.greenhouse.io/robinhood/jobs/8477149?t=gh_src=&gh_jid=8477149
 postedAt: 2026-12-17
-collectedAt: 2026-12-22
+collectedAt: 2026-12-23
 status: open
 autoCollected: true
 collectedFrom: greenhouse
 required:
-  - data-pipeline
+  - bi-dashboards
+  - classical-ml
+  - data-quality
   - data-visualization
-  - docker
   - python
   - sql
   - statistics

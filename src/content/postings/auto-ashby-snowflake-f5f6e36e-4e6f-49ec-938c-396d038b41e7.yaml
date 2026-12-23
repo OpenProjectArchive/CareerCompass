@@ -3,20 +3,27 @@
 # 손으로 관리하고 싶으면 autoCollected 를 false 로 바꾸세요 — 그러면 수집기가 건드리지 않습니다.
 company: Snowflake
 title: Senior Solution Engineer, Partnerships - Brazil
-track: data
+track: dev
 level: senior
 employmentType: 정규직
 location: BR-Brazil-Remote
 source: https://jobs.ashbyhq.com/snowflake/f5f6e36e-4e6f-49ec-938c-396d038b41e7
 postedAt: 2026-11-06
-collectedAt: 2026-12-22
+collectedAt: 2026-12-23
 status: open
 autoCollected: true
 collectedFrom: ashby
 required:
+  - ci-cd
+  - cloud-aws
+  - cloud-azure
+  - cloud-gcp
   - cs-fundamentals
   - data-pipeline
+  - java-jvm
+  - spark-bigdata
   - sql
+  - streaming-kafka
 preferred: []
 role: solutions-fde
 degree: phd

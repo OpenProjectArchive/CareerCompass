@@ -3,22 +3,23 @@
 # 손으로 관리하고 싶으면 autoCollected 를 false 로 바꾸세요 — 그러면 수집기가 건드리지 않습니다.
 company: 크래프톤
 title: "[AI Research Div.] Research Scientist - Foundation Models (2년 이상 / 계약직)"
-track: dev
+track: ml
 level: research
 employmentType: 연구원
 location: Seoul
 source: https://job-boards.greenhouse.io/krafton/jobs/8434572002
 postedAt: 2026-11-18
-collectedAt: 2026-12-22
+collectedAt: 2026-12-23
 status: open
 autoCollected: true
 collectedFrom: greenhouse
 required:
   - cs-fundamentals
   - data-pipeline
-  - docker
+  - distributed-training
   - experiment-design
   - paper-writing
+  - transformers-llm
 preferred: []
 role: research-scientist
 degree: phd

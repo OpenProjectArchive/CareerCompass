@@ -1,0 +1,15 @@
+name: 데이터 품질 · 거버넌스
+category: data
+weight: nice
+aliases: [data quality, 데이터 품질, data governance, 데이터 거버넌스, data validation, 데이터 검증, lineage, 계보, 데이터 카탈로그, data catalog, 결측치 처리, 이상치 처리]
+summary: >-
+  데이터를 믿을 수 있게 만드는 일. 공고에서 이름을 직접 대는 경우는 적지만,
+  "데이터가 틀렸을 때 어떻게 알았나"는 데이터 직군 면접의 단골 질문입니다.
+howToPrepare:
+  - 파이프라인 중간에 검증을 거는 습관을 들인다. 끝에서 발견하면 이미 늦다.
+  - 결측과 이상치를 어떻게 처리했는지 항상 기록으로 남긴다. 조용히 지우는 건 최악이다.
+  - 데이터 계보를 추적할 수 있게 해두면 문제 발생 시 범위를 좁힐 수 있다.
+provenBy:
+  - 검증 규칙이 코드로 들어가 있는 파이프라인
+  - 데이터 문제를 발견하고 원인까지 추적한 기록
+relatedSkills: [data-pipeline, dbt-analytics-engineering, statistics]

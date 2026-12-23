@@ -1,0 +1,22 @@
+name: 트랜스포머 · LLM
+category: ml
+weight: core
+aliases: [Transformer, 트랜스포머, LLM, large language model, 대규모 언어 모델, BERT, attention mechanism, 어텐션 메커니즘]
+summary: >-
+  어텐션 구조와 그 위에 올라간 언어 모델. ML 직군 공고에서 가장 빠르게 늘어난 요구사항이고,
+  "API를 호출해봤다"와 "모델이 왜 그렇게 동작하는지 설명할 수 있다" 사이의 간극을 봅니다.
+howToPrepare:
+  - 어텐션을 수식이 아니라 행렬 연산으로 직접 구현해본다. nanoGPT 수준의 작은 모델을 밑바닥부터 학습시켜보는 게 가장 빠르다.
+  - KV 캐시, 위치 인코딩(RoPE 포함), 토크나이저가 각각 무엇을 해결하려고 들어갔는지 설명할 수 있게 한다.
+  - 컨텍스트 길이·파라미터 수·배치 크기가 메모리에 어떻게 곱해지는지 계산해본다. 면접에서 자주 묻는다.
+provenBy:
+  - 작은 트랜스포머를 밑바닥부터 학습시켜 손실 곡선과 샘플 출력을 남긴 저장소
+  - 토크나이저나 어텐션 변형을 바꿔가며 성능을 비교한 실험 기록
+resources:
+  - title: Hugging Face Transformers 문서
+    url: https://huggingface.co/docs/transformers
+    type: docs
+  - title: Hugging Face LLM 코스
+    url: https://huggingface.co/learn/nlp-course
+    type: course
+relatedSkills: [pytorch, nlp, llm-finetuning]

@@ -3,22 +3,25 @@
 # 손으로 관리하고 싶으면 autoCollected 를 false 로 바꾸세요 — 그러면 수집기가 건드리지 않습니다.
 company: 크래프톤
 title: "[AI Research Div.] Postdoctoral Researcher - LLMs (계약직)"
-track: dev
+track: ml
 level: research
 employmentType: 연구원
 location: Seoul
 source: https://job-boards.greenhouse.io/krafton/jobs/8339620002
 postedAt: 2026-12-02
-collectedAt: 2026-12-22
+collectedAt: 2026-12-23
 status: open
 autoCollected: true
 collectedFrom: greenhouse
 required:
   - cs-fundamentals
+  - model-evaluation
   - paper-writing
   - python
   - pytorch
   - statistics
+  - tensorflow-jax
+  - transformers-llm
 preferred: []
 role: research-scientist
 degree: phd

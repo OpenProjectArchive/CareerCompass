@@ -1,7 +1,7 @@
 name: 데이터 파이프라인
 category: data
 weight: nice
-aliases: [ETL, Airflow, 데이터 엔지니어링, 파이프라인, Spark]
+aliases: [ETL, ELT, 데이터 파이프라인, data pipeline, 배치 처리, batch processing, 데이터 적재, data ingestion]
 summary: >-
   수집·변환·적재를 자동화하는 일. 데이터 직군의 핵심이고, 신경신호 쪽에서도
   다피험자·다세션 데이터를 다루기 시작하면 결국 필요해집니다.

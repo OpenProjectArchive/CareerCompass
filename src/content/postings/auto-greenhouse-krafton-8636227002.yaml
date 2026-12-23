@@ -3,22 +3,28 @@
 # 손으로 관리하고 싶으면 autoCollected 를 false 로 바꾸세요 — 그러면 수집기가 건드리지 않습니다.
 company: 크래프톤
 title: "[AI Research Div.] '26, '27년 전문연구요원 신규편입 (경력무관)"
-track: dev
+track: ml
 level: unknown
 employmentType: 정규직
 location: Seoul
 source: https://job-boards.greenhouse.io/krafton/jobs/8636227002
 postedAt: 2026-10-30
-collectedAt: 2026-12-22
+collectedAt: 2026-12-23
 status: open
 autoCollected: true
 collectedFrom: greenhouse
 required:
   - cs-fundamentals
   - data-pipeline
-  - docker
+  - distributed-training
   - experiment-design
+  - generative-models
+  - ml-fundamentals
   - paper-writing
+  - rag-retrieval
+  - reinforcement-learning
+  - time-series-ml
+  - transformers-llm
 preferred: []
 role: ml-engineer
 degree: phd

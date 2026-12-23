@@ -1,0 +1,17 @@
+name: JavaScript · TypeScript
+category: programming
+weight: nice
+aliases: [JavaScript, 자바스크립트, TypeScript, 타입스크립트, Node.js, npm, ES6]
+summary: >-
+  웹에서 돌아가는 거의 모든 것의 언어. 풀스택이나 내부 도구를 만드는 자리에서 요구되고,
+  연구 결과를 보여줄 대시보드를 직접 만들 때도 필요합니다.
+howToPrepare:
+  - 비동기 처리(Promise, async/await)를 확실히 한다. 파이썬만 써온 사람이 가장 많이 헤매는 부분이다.
+  - 타입스크립트의 타입이 런타임에 없다는 걸 이해한다. 검증은 따로 해야 한다.
+provenBy:
+  - 직접 만든 웹 도구나 대시보드
+resources:
+  - title: TypeScript 핸드북
+    url: https://www.typescriptlang.org/docs/
+    type: docs
+relatedSkills: [react-frontend, api-design]

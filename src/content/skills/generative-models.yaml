@@ -1,0 +1,14 @@
+name: 생성 모델
+category: ml
+weight: nice
+aliases: [diffusion, 디퓨전, 확산 모델, GAN, generative adversarial, VAE, variational autoencoder, Stable Diffusion, image generation, 이미지 생성, 생성 모델]
+summary: >-
+  데이터를 만들어내는 모델. 콘텐츠 생성 제품뿐 아니라 데이터가 부족한 분야에서
+  합성 데이터를 만드는 용도로도 요구됩니다. 신경신호 쪽에서도 증강 목적으로 쓰입니다.
+howToPrepare:
+  - 디퓨전의 순방향·역방향 과정을 수식이 아니라 그림으로 설명할 수 있게 한다.
+  - 생성 품질을 어떻게 재는지 안다. FID 같은 지표의 한계까지 말할 수 있어야 한다.
+  - 작은 데이터셋으로 VAE나 디퓨전을 직접 학습시켜 모드 붕괴를 겪어본다.
+provenBy:
+  - 생성 모델을 직접 학습시키고 품질 지표와 실패 사례를 함께 기록한 저장소
+relatedSkills: [pytorch, computer-vision, transformers-llm]

@@ -1,7 +1,7 @@
 name: Docker · 재현 환경
 category: programming
 weight: nice
-aliases: [도커, Docker, 컨테이너, 재현성, reproducibility, 배포]
+aliases: [도커, Docker, 컨테이너, Dockerfile, containerization, 재현 가능한 환경]
 summary: >-
   환경을 코드로 고정하는 도구. 엔지니어 직군에서는 기본값이고, 연구직에서도
   재현 가능한 분석 환경을 만들 줄 알면 눈에 띕니다.

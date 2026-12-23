@@ -3,21 +3,25 @@
 # 손으로 관리하고 싶으면 autoCollected 를 false 로 바꾸세요 — 그러면 수집기가 건드리지 않습니다.
 company: Snowflake
 title: Solutions Architect, AI/ML
-track: data
+track: ml
 level: unknown
 employmentType: 정규직
 location: US-IL-Chicago-MSO
 source: https://jobs.ashbyhq.com/snowflake/b03d6227-9b7e-4159-8aa3-bac14c8eaf73
 postedAt: 2026-12-09
-collectedAt: 2026-12-22
+collectedAt: 2026-12-23
 status: open
 autoCollected: true
 collectedFrom: ashby
 required:
-  - data-pipeline
+  - cloud-aws
+  - cloud-azure
+  - cloud-gcp
   - ml-fundamentals
   - python
+  - spark-bigdata
   - sql
+  - transformers-llm
 preferred: []
 role: ml-engineer
 degree: master

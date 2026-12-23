@@ -3,23 +3,29 @@
 # 손으로 관리하고 싶으면 autoCollected 를 false 로 바꾸세요 — 그러면 수집기가 건드리지 않습니다.
 company: 쿠팡
 title: Staff Software Engineer, AI Platform (GenAI & Agent Infrastructure)
-track: dev
+track: ml
 level: senior
 employmentType: 정규직
 location: Seoul, South Korea
 source: https://www.coupang.jobs/en/jobs/?gh_jid=8382373
 postedAt: 2026-12-21
-collectedAt: 2026-12-22
+collectedAt: 2026-12-23
 status: open
 autoCollected: true
 collectedFrom: greenhouse
 required:
-  - data-pipeline
-  - docker
-  - git
+  - cloud-aws
+  - distributed-systems
+  - java-jvm
   - python
   - sql
-preferred: []
+  - streaming-kafka
+preferred:
+  - docker
+  - kubernetes
+  - rag-retrieval
+  - terraform-iac
+  - transformers-llm
 role: ml-engineer
 degree: bachelor
 yearsMin: 5

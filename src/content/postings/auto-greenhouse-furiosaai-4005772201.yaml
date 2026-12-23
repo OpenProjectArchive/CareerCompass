@@ -3,20 +3,21 @@
 # 손으로 관리하고 싶으면 autoCollected 를 false 로 바꾸세요 — 그러면 수집기가 건드리지 않습니다.
 company: 퓨리오사AI
 title: Hardware - Silicon Validation Engineer (NPU SoC)
-track: ml
+track: dev
 level: unknown
 employmentType: 정규직
 location: Seoul, South Korea
 source: https://furiosa.ai/careers?gh_jid=4005772201
 postedAt: 2026-12-10
-collectedAt: 2026-12-22
+collectedAt: 2026-12-23
 status: open
 autoCollected: true
 collectedFrom: greenhouse
 required:
-  - data-pipeline
-  - experiment-design
+  - cpp
+  - rust
+preferred:
+  - linux-systems
   - python
-preferred: []
 role: embedded-hardware
 notes: 자동 수집된 공고입니다. 역량은 공고 본문의 문자열 매칭으로 채워졌으므로 사람이 분류한 것만큼 정확하지 않을 수 있습니다. 정확한 내용은 원문을 확인하세요.

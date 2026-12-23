@@ -3,18 +3,19 @@
 # 손으로 관리하고 싶으면 autoCollected 를 false 로 바꾸세요 — 그러면 수집기가 건드리지 않습니다.
 company: Stripe
 title: Software Engineer, Data Orchestration
-track: data
+track: dev
 level: unknown
 employmentType: 정규직
 location: N/A
 source: https://stripe.com/jobs/search?gh_jid=7230670
 postedAt: 2026-12-21
-collectedAt: 2026-12-22
+collectedAt: 2026-12-23
 status: open
 autoCollected: true
 collectedFrom: greenhouse
 required:
-  - data-pipeline
+  - airflow-orchestration
+  - java-jvm
   - python
   - sql
 preferred: []

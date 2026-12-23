@@ -1,0 +1,15 @@
+name: 모델 모니터링 · 드리프트
+category: ml
+weight: nice
+aliases: [model monitoring, 모델 모니터링, data drift, 데이터 드리프트, concept drift, model decay, 성능 저하 감지, shadow deployment, 섀도 배포, 재학습 파이프라인, retraining]
+summary: >-
+  배포한 모델이 조용히 망가지는 걸 알아채는 일. 공고에서 직접 이름을 대는 경우는 많지 않지만,
+  "프로덕션 경험"을 묻는 질문의 실체가 대개 이것입니다.
+howToPrepare:
+  - 입력 분포가 변했는지 어떻게 감지할지 구체적인 방법을 하나 정해둔다. 통계적 거리든 단순 임계값이든 근거가 있어야 한다.
+  - 레이블이 늦게 오는 상황(며칠 뒤에야 정답을 아는 경우)에서 무엇을 대신 볼지 생각해둔다.
+  - 재학습을 언제 돌릴지 기준을 정해본다. "주기적으로"는 답이 아니다.
+provenBy:
+  - 드리프트 지표를 정의하고 대시보드로 띄운 프로젝트
+  - 성능 저하를 감지해 대응한 경험과 그 판단 근거
+relatedSkills: [mlops-tooling, bi-dashboards, model-evaluation]

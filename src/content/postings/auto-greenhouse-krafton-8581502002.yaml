@@ -3,24 +3,27 @@
 # 손으로 관리하고 싶으면 autoCollected 를 false 로 바꾸세요 — 그러면 수집기가 건드리지 않습니다.
 company: 크래프톤
 title: "[Publishing Platform Div.] Game Security Data Scientist (7년 이상)"
-track: dev
+track: ml
 level: unknown
 employmentType: 정규직
 location: Seoul
 source: https://job-boards.greenhouse.io/krafton/jobs/8581502002
 postedAt: 2026-10-30
-collectedAt: 2026-12-22
+collectedAt: 2026-12-23
 status: open
 autoCollected: true
 collectedFrom: greenhouse
 required:
-  - data-pipeline
+  - classical-ml
+  - data-quality
   - data-visualization
-  - docker
   - ml-fundamentals
+  - model-evaluation
   - python
+  - spark-bigdata
   - sql
   - statistics
+  - time-series-ml
 preferred: []
 role: data-scientist
 wantsPortfolio: true

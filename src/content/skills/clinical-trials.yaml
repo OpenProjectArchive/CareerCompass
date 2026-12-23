@@ -1,0 +1,15 @@
+name: 임상시험 · 연구 윤리
+category: domain
+weight: nice
+aliases: [임상시험, clinical trial, GCP 가이드라인, IRB, 기관생명윤리위원회, informed consent, 동의서, 피험자 보호, protocol deviation, CRF, 증례기록서, 임상 연구, clinical study]
+summary: >-
+  사람을 대상으로 하는 연구의 규칙. 의료기기·디지털 치료제·임상 AI 회사 공고에서 요구되고,
+  연구실에서 IRB를 직접 받아본 경험이 그대로 경력으로 인정됩니다.
+howToPrepare:
+  - 직접 IRB 신청서를 써보거나 작성 과정에 참여한다. 경험 자체가 희소하다.
+  - 동의 취득과 데이터 익명화 절차를 구체적으로 설명할 수 있게 한다.
+  - 프로토콜을 벗어난 상황이 생겼을 때 어떻게 기록하고 보고하는지 안다.
+provenBy:
+  - IRB 승인을 받은 연구에 참여한 이력
+  - 사람 대상 데이터 수집 프로토콜을 직접 설계한 경험
+relatedSkills: [experiment-design, medical-device-regulation, healthcare-data]

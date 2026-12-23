@@ -1,0 +1,15 @@
+name: 기술 리딩 · 멘토링
+category: soft
+weight: nice
+aliases: [mentoring, 멘토링, technical leadership, 기술 리딩, 팀 리드, tech lead, 주니어 교육, 기술 의사결정]
+summary: >-
+  시니어·스태프 공고에서 기술 역량만큼 비중 있게 보는 부분. 수집된 공고의 경력 중앙값이
+  5년 이상인 걸 보면, 지원하려는 자리 상당수가 이걸 요구합니다.
+howToPrepare:
+  - 후배나 동료를 가르친 구체적 사례를 하나 정리해둔다. 무엇이 바뀌었는지까지 말할 수 있어야 한다.
+  - 기술 결정을 문서로 남기고 합의를 끌어낸 경험을 준비한다. 설계 문서는 좋은 증거다.
+  - 반대 의견을 조율한 사례를 준비한다. 면접에서 반드시 물어본다.
+provenBy:
+  - 설계 문서나 기술 제안서로 팀의 결정을 이끈 기록
+  - 멘토링이나 교육을 맡은 이력
+relatedSkills: [paper-writing, customer-facing, distributed-systems]

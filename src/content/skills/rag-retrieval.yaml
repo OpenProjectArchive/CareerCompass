@@ -1,0 +1,15 @@
+name: RAG · 검색 증강
+category: ml
+weight: important
+aliases: [RAG, retrieval-augmented, 검색 증강, vector database, 벡터 데이터베이스, 벡터 DB, embedding search, 임베딩 검색, semantic search, FAISS, Pinecone, 리랭킹, reranking]
+summary: >-
+  모델이 모르는 사실을 외부에서 찾아 넣어주는 구조. LLM 제품 공고에서 사실상 기본 요구사항이 됐습니다.
+  어려운 건 벡터 검색을 붙이는 게 아니라, 검색이 틀렸을 때를 다루는 부분입니다.
+howToPrepare:
+  - 청킹 전략·임베딩 모델·리랭커를 바꿔가며 같은 질문셋에 대한 검색 정확도를 측정해본다.
+  - 검색 결과가 틀렸을 때 모델이 어떻게 반응하는지 관찰한다. 환각은 대부분 검색 실패에서 온다.
+  - 검색 품질(recall@k)과 최종 답변 품질을 따로 측정한다. 섞어서 보면 어디가 문제인지 모른다.
+provenBy:
+  - 검색 단계와 생성 단계를 분리해 각각 평가한 RAG 파이프라인
+  - 청킹·임베딩 선택이 정확도에 준 영향을 수치로 비교한 기록
+relatedSkills: [transformers-llm, model-evaluation, nosql]

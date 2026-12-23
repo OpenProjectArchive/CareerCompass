@@ -1,0 +1,15 @@
+name: 컴퓨터 비전
+category: ml
+weight: important
+aliases: [computer vision, 컴퓨터 비전, 영상처리, object detection, 객체 검출, segmentation, 세그멘테이션, OpenCV, YOLO, image classification, 이미지 분류, 3D vision, point cloud, 포인트 클라우드]
+summary: >-
+  이미지와 영상에서 의미를 뽑는 일. 자율주행·로보틱스·의료영상 공고의 중심 역량이고,
+  이 사이트가 수집한 공고에서도 자율주행 회사 비중이 큽니다.
+howToPrepare:
+  - 검출·분할·분류의 평가 지표(mAP, IoU, Dice)가 각각 무엇을 재는지 구분한다. 지표를 섞어 쓰면 바로 드러난다.
+  - 데이터 증강이 왜 효과가 있는지, 어떤 증강이 어떤 과제에서 오히려 해로운지 실험으로 확인한다.
+  - 카메라 모델과 좌표계를 이해한다. 3D나 로보틱스 쪽으로 갈 거라면 이게 갈림길이다.
+provenBy:
+  - 공개 벤치마크에서 기준선을 재현하고 개선 시도를 기록한 저장소
+  - 실제 촬영 데이터처럼 조건이 나쁜 입력에서 성능을 측정한 기록
+relatedSkills: [pytorch, deep-learning-eeg, autonomous-driving]

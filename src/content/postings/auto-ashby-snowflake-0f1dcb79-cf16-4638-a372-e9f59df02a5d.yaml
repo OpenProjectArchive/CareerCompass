@@ -3,20 +3,28 @@
 # 손으로 관리하고 싶으면 autoCollected 를 false 로 바꾸세요 — 그러면 수집기가 건드리지 않습니다.
 company: Snowflake
 title: Senior Solution Engineer, Philippines
-track: data
+track: dev
 level: senior
 employmentType: 정규직
 location: PH-Philippines-Remote
 source: https://jobs.ashbyhq.com/snowflake/0f1dcb79-cf16-4638-a372-e9f59df02a5d
 postedAt: 2026-12-22
-collectedAt: 2026-12-22
+collectedAt: 2026-12-23
 status: open
 autoCollected: true
 collectedFrom: ashby
 required:
+  - bi-dashboards
+  - cloud-aws
+  - cloud-azure
+  - cloud-gcp
+  - customer-facing
   - data-pipeline
   - data-visualization
+  - data-warehouse
+  - java-jvm
   - python
+  - spark-bigdata
   - sql
 preferred: []
 role: solutions-fde

@@ -1,0 +1,19 @@
+name: Spark · 대용량 처리
+category: data
+weight: important
+aliases: [Apache Spark, PySpark, Spark SQL, 스파크, Hadoop, 하둡, MapReduce, Databricks, 분산 처리, 대용량 데이터 처리]
+summary: >-
+  한 대의 머신에 안 들어가는 데이터를 다루는 표준 도구. 데이터 엔지니어 공고의 중심이고,
+  ML 엔지니어 공고에서도 학습 데이터를 만드는 단계에서 요구됩니다.
+howToPrepare:
+  - 셔플이 왜 비싼지, 어떤 연산이 셔플을 일으키는지 안다. 성능 질문은 대부분 여기로 수렴한다.
+  - 파티션 수와 데이터 치우침(skew)이 작업 시간에 어떻게 영향을 주는지 직접 실험한다.
+  - 로컬 모드로라도 실제 작업을 돌려보고 실행 계획을 읽어본다.
+provenBy:
+  - 실행 계획을 보고 쿼리를 개선해 처리 시간을 줄인 기록
+  - 대용량 데이터를 실제로 처리한 파이프라인
+resources:
+  - title: Apache Spark 문서
+    url: https://spark.apache.org/docs/latest/
+    type: docs
+relatedSkills: [data-pipeline, sql, data-warehouse]

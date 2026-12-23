@@ -1,0 +1,28 @@
+# 이 파일은 scripts/collect/run.ts 가 자동으로 만들었습니다.
+# 직접 고치면 다음 수집 때 덮어쓰입니다.
+# 손으로 관리하고 싶으면 autoCollected 를 false 로 바꾸세요 — 그러면 수집기가 건드리지 않습니다.
+company: Abridge
+title: Senior IT Engineer
+track: neuro
+level: senior
+employmentType: 정규직
+location: SF Office
+source: https://jobs.ashbyhq.com/Abridge/d2433946-9f2e-46d7-8a8e-28158c6c9dcf
+postedAt: 2026-12-17
+collectedAt: 2026-12-23
+status: open
+autoCollected: true
+collectedFrom: ashby
+required:
+  - git
+  - healthcare-data
+  - python
+  - security-engineering
+preferred:
+  - api-design
+  - ci-cd
+  - terraform-iac
+  - transformers-llm
+degree: phd
+wantsGithub: true
+notes: 자동 수집된 공고입니다. 역량은 공고 본문의 문자열 매칭으로 채워졌으므로 사람이 분류한 것만큼 정확하지 않을 수 있습니다. 정확한 내용은 원문을 확인하세요.

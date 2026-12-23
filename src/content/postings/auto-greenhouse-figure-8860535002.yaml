@@ -3,18 +3,18 @@
 # 손으로 관리하고 싶으면 autoCollected 를 false 로 바꾸세요 — 그러면 수집기가 건드리지 않습니다.
 company: Figure
 title: Senior Pricing Analyst
-track: ml
+track: data
 level: senior
 employmentType: 정규직
 location: Remote; New York, NY
 source: https://job-boards.greenhouse.io/figure/jobs/8860535002
 postedAt: 2026-12-15
-collectedAt: 2026-12-22
+collectedAt: 2026-12-23
 status: open
 autoCollected: true
 collectedFrom: greenhouse
 required:
-  - data-visualization
+  - bi-dashboards
   - python
   - sql
 preferred: []

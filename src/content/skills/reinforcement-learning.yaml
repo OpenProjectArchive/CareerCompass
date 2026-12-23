@@ -1,0 +1,14 @@
+name: 강화학습
+category: ml
+weight: nice
+aliases: [강화학습, reinforcement learning, policy gradient, Q-learning, PPO, actor-critic, RLHF, 보상 함수, reward model, imitation learning, 모방학습]
+summary: >-
+  보상을 최대화하는 정책을 학습시키는 일. 로보틱스·자율주행·게임 쪽 공고에서 요구되고,
+  LLM 정렬(RLHF) 때문에 언어 모델 팀에서도 다시 찾기 시작했습니다.
+howToPrepare:
+  - 간단한 환경에서 PPO를 직접 구현해 돌려본다. 학습이 불안정한 이유를 겪어보는 게 핵심이다.
+  - 보상 설계가 잘못되면 어떤 엉뚱한 행동이 나오는지 직접 만들어본다. 면접에서 자주 묻는다.
+  - 오프폴리시와 온폴리시의 차이, 샘플 효율성 문제를 설명할 수 있게 한다.
+provenBy:
+  - 학습 곡선과 실패한 보상 설계까지 함께 남긴 실험 저장소
+relatedSkills: [pytorch, ml-fundamentals, autonomous-driving]

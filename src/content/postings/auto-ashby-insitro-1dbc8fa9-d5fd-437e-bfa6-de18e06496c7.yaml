@@ -3,17 +3,18 @@
 # 손으로 관리하고 싶으면 autoCollected 를 false 로 바꾸세요 — 그러면 수집기가 건드리지 않습니다.
 company: insitro
 title: Senior, LIMS Systems Analyst
-track: ml
+track: data
 level: senior
 employmentType: 정규직
 location: South San Francisco, CA
 source: https://jobs.ashbyhq.com/insitro/1dbc8fa9-d5fd-437e-bfa6-de18e06496c7
 postedAt: 2026-12-18
-collectedAt: 2026-12-22
+collectedAt: 2026-12-23
 status: open
 autoCollected: true
 collectedFrom: ashby
 required:
+  - data-quality
   - sql
 preferred:
   - ml-fundamentals

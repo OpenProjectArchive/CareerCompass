@@ -1,7 +1,7 @@
 name: 머신러닝 기초
 category: ml
 weight: core
-aliases: [머신러닝, machine learning, 교차검증, cross-validation, 과적합, scikit-learn]
+aliases: [머신러닝, machine learning, 교차검증, cross-validation, 과적합, overfitting, 지도학습, supervised learning]
 summary: >-
   분류·회귀, 편향-분산, 교차검증, 평가지표. 신경신호 분야에서는 데이터가 적고 피험자 간
   변동이 커서, 평가 설계를 제대로 못 하면 결과 전체가 무의미해집니다. 여기가 제일 중요합니다.

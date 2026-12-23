@@ -1,0 +1,19 @@
+name: 자연어 처리
+category: ml
+weight: important
+aliases: [NLP, 자연어처리, 자연어 처리, natural language processing, named entity, 개체명, text classification, 텍스트 분류, 토크나이저, tokenizer, spaCy]
+summary: >-
+  텍스트를 다루는 일 전반. LLM이 많은 과제를 흡수했지만, 분류·추출·검색처럼 작고 정확해야 하는
+  문제에서는 여전히 전통적인 접근이 쓰입니다. 공고도 두 갈래를 섞어 요구합니다.
+howToPrepare:
+  - 토큰화가 언어마다 어떻게 깨지는지 직접 본다. 한국어는 특히 그렇다.
+  - 분류·추출 과제에서 LLM과 작은 전용 모델의 비용·지연·정확도를 비교해본다. 선택 근거를 말할 수 있어야 한다.
+  - 평가셋을 직접 만들어본다. 레이블 불일치를 겪어봐야 지표를 믿는 법을 안다.
+provenBy:
+  - 직접 구축한 평가셋과 그 위에서의 모델 비교 결과
+  - 전처리·토큰화 선택이 성능에 준 영향을 분리해 측정한 실험
+resources:
+  - title: Hugging Face NLP 코스
+    url: https://huggingface.co/learn/nlp-course
+    type: course
+relatedSkills: [transformers-llm, model-evaluation, python]

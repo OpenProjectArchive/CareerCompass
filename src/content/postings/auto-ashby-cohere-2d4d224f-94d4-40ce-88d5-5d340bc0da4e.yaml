@@ -3,17 +3,19 @@
 # 손으로 관리하고 싶으면 autoCollected 를 false 로 바꾸세요 — 그러면 수집기가 건드리지 않습니다.
 company: Cohere
 title: Senior Research Engineer - Safety Tooling and Data
-track: ml
+track: dev
 level: research
 employmentType: 연구원
 location: New York
 source: https://jobs.ashbyhq.com/cohere/2d4d224f-94d4-40ce-88d5-5d340bc0da4e
 postedAt: 2026-06-26
-collectedAt: 2026-12-22
+collectedAt: 2026-12-23
 status: open
 autoCollected: true
 collectedFrom: ashby
 required:
+  - cloud-gcp
+  - data-warehouse
   - python
   - pytorch
   - sql

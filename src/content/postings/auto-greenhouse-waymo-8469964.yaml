@@ -9,14 +9,17 @@ employmentType: 연구원
 location: Mountain View, CA, USA; San Francisco, CA, USA
 source: https://careers.withwaymo.com/jobs?gh_jid=8469964
 postedAt: 2026-12-11
-collectedAt: 2026-12-22
+collectedAt: 2026-12-23
 status: open
 autoCollected: true
 collectedFrom: greenhouse
 required:
-  - ml-fundamentals
+  - distributed-training
+  - generative-models
   - python
   - pytorch
+  - reinforcement-learning
+  - tensorflow-jax
 preferred: []
 role: research-scientist
 degree: phd

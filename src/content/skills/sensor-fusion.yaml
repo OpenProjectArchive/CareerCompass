@@ -1,0 +1,13 @@
+name: 센서 퓨전 · 상태 추정
+category: signal
+weight: nice
+aliases: [sensor fusion, 센서 퓨전, Kalman filter, 칼만 필터, particle filter, state estimation, 상태 추정, IMU, LiDAR, 라이다, radar, 레이더, SLAM, 자세 추정]
+summary: >-
+  여러 센서의 불확실한 측정을 합쳐 더 나은 추정을 만드는 일. 자율주행·로보틱스·웨어러블에서
+  요구되고, 확률적 신호처리를 공부한 사람이 바로 들어갈 수 있는 영역입니다.
+howToPrepare:
+  - 칼만 필터를 직접 구현해 잡음 섞인 궤적을 복원해본다. 수식보다 구현이 이해를 빠르게 한다.
+  - 센서마다 좌표계와 시각이 다르다는 문제(동기화, 캘리브레이션)를 겪어본다. 현장에서 제일 많이 쓰는 시간이다.
+provenBy:
+  - 여러 센서 데이터를 융합해 추정 오차를 줄인 구현
+relatedSkills: [signal-processing-fundamentals, computer-vision, autonomous-driving]

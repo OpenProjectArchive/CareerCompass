@@ -3,21 +3,24 @@
 # 손으로 관리하고 싶으면 autoCollected 를 false 로 바꾸세요 — 그러면 수집기가 건드리지 않습니다.
 company: 당근
 title: Software Engineer, Backend - 광고
-track: data
+track: dev
 level: unknown
 employmentType: 정규직
 location: SEOUL
 source: https://about.daangn.com?gh_jid=6640363003
 postedAt: 2026-12-18
-collectedAt: 2026-12-22
+collectedAt: 2026-12-23
 status: open
 autoCollected: true
 collectedFrom: greenhouse
 required:
+  - api-design
+  - cloud-aws
+  - cloud-gcp
   - data-pipeline
-  - docker
-  - ml-fundamentals
-  - signal-processing-fundamentals
+  - distributed-systems
+  - kubernetes
+  - spark-bigdata
   - sql
 preferred: []
 role: backend

@@ -1,0 +1,11 @@
+name: Azure
+category: programming
+weight: nice
+aliases: [Azure, Microsoft Azure, Azure ML, Azure Databricks, Azure DevOps]
+summary: >-
+  엔터프라이즈 고객을 상대하는 조직에서 요구됩니다. 솔루션·FDE 직무 공고에 특히 자주 등장합니다.
+howToPrepare:
+  - 고객사 환경이 Azure인 경우가 많다는 점을 염두에 둔다. 솔루션 직군을 노린다면 세 클라우드를 얕게라도 아는 편이 낫다.
+provenBy:
+  - Azure 환경에서 배포하거나 연동한 경험
+relatedSkills: [cloud-aws, cloud-gcp, customer-facing]

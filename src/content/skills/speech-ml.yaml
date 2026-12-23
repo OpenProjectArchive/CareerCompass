@@ -1,0 +1,15 @@
+name: 음성 인식 · 합성
+category: ml
+weight: nice
+aliases: [speech recognition, 음성인식, 음성 인식, ASR, TTS, text-to-speech, 음성합성, speaker diarization, 화자 분리, Whisper, wav2vec, 음성 모델]
+summary: >-
+  말소리를 글자로, 글자를 말소리로 바꾸는 일. 신호처리와 딥러닝이 맞닿는 영역이라
+  신경신호 전공자가 역량을 그대로 옮겨 쓸 수 있는 몇 안 되는 분야입니다.
+howToPrepare:
+  - 멜 스펙트로그램을 직접 계산해본다. 시간-주파수 분석을 해봤다면 이미 절반은 아는 내용이다.
+  - WER(단어 오류율)이 어떻게 계산되는지, 왜 낮은 WER이 항상 좋은 경험은 아닌지 설명할 수 있게 한다.
+  - 잡음·억양·겹쳐 말하기에서 성능이 어떻게 무너지는지 직접 측정한다.
+provenBy:
+  - 공개 음성 데이터셋에서 기준선을 재현하고 조건별 성능을 쪼개어 보고한 기록
+  - 실시간 처리 지연을 측정한 데모
+relatedSkills: [audio-speech-dsp, time-frequency-analysis, pytorch]

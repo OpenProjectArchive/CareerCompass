@@ -9,14 +9,17 @@ employmentType: 정규직
 location: San Francisco, CA; Mountain View, CA, USA
 source: https://careers.withwaymo.com/jobs?gh_jid=7939542
 postedAt: 2026-12-08
-collectedAt: 2026-12-22
+collectedAt: 2026-12-23
 status: open
 autoCollected: true
 collectedFrom: greenhouse
 required:
+  - cpp
+  - java-jvm
   - ml-fundamentals
   - python
   - pytorch
+  - tensorflow-jax
 preferred: []
 role: ml-engineer
 degree: bachelor

@@ -1,0 +1,13 @@
+name: 피처 스토어
+category: ml
+weight: nice
+aliases: [feature store, 피처 스토어, feature engineering pipeline, training serving skew, 학습 서빙 불일치, Feast, point-in-time correctness]
+summary: >-
+  학습에 쓴 피처와 서빙에 쓰는 피처가 어긋나지 않게 관리하는 구조. 규모가 있는 ML 조직의
+  공고에서 보이고, 이 문제를 겪어봤는지로 경험의 깊이가 드러납니다.
+howToPrepare:
+  - 학습-서빙 불일치가 어떻게 생기는지 구체적인 시나리오를 하나 설명할 수 있게 한다.
+  - 시점 정합성(point-in-time correctness)이 왜 어려운지 이해한다. 미래 정보 누수의 전형적인 경로다.
+provenBy:
+  - 학습과 서빙에서 같은 피처 코드를 쓰도록 구성한 파이프라인
+relatedSkills: [data-pipeline, mlops-tooling, data-quality]

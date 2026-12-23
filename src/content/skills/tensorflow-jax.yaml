@@ -1,0 +1,14 @@
+name: TensorFlow · JAX
+category: ml
+weight: nice
+aliases: [TensorFlow, 텐서플로, 텐서플로우, Keras, JAX, Flax, XLA, TFLite]
+summary: >-
+  PyTorch가 아닌 쪽의 프레임워크. 구글 계열 조직과 온디바이스·대규모 학습 환경에서 여전히 쓰입니다.
+  PyTorch만 해온 지원자가 걸리는 지점이라 따로 세어둡니다.
+howToPrepare:
+  - PyTorch와의 핵심 차이(그래프 실행, 함수 변환, 컴파일)를 설명할 수 있게 한다.
+  - JAX의 jit·vmap·grad를 작은 예제로 직접 써본다. 사고방식이 다르다는 걸 느끼는 게 목적이다.
+  - 이미 가진 PyTorch 프로젝트 하나를 옮겨본다. 가장 빠른 학습법이다.
+provenBy:
+  - 같은 모델을 두 프레임워크로 구현해 비교한 기록
+relatedSkills: [pytorch, distributed-training, model-optimization]

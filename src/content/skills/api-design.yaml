@@ -1,0 +1,15 @@
+name: API 설계
+category: programming
+weight: important
+aliases: [REST API, RESTful, gRPC, GraphQL, API 설계, endpoint, 엔드포인트, OpenAPI, Swagger, 웹 서비스, FastAPI, Flask, Django]
+summary: >-
+  다른 프로그램이 쓸 수 있는 인터페이스를 만드는 일. 모델을 서비스로 내보내는 순간
+  반드시 필요해지고, 연구 배경 지원자가 가장 빨리 메울 수 있는 간극이기도 합니다.
+howToPrepare:
+  - 자기 모델을 FastAPI로 감싸 엔드포인트로 노출해본다. 반나절이면 되고 포트폴리오에 바로 들어간다.
+  - 오류를 어떻게 돌려줄지 정해둔다. 성공 경로만 만든 API는 바로 티가 난다.
+  - 버전 관리와 하위 호환을 어떻게 할지 생각해둔다. 실무에서 가장 자주 부딪히는 문제다.
+provenBy:
+  - 문서가 붙어 있고 실제로 호출 가능한 API
+  - 입력 검증과 오류 처리가 설계된 서비스 코드
+relatedSkills: [python, distributed-systems, docker]

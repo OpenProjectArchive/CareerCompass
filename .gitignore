@@ -29,3 +29,7 @@ dev-server.log
 
 # Claude Code local config
 .claude/
+
+# 수집기 로그
+collect.log
+build.log

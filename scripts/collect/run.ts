@@ -56,6 +56,26 @@ interface SkillInfo {
   name: string;
   aliases: string[];
   category: string;
+  /** false 면 역량 '이름'으로는 본문을 찾지 않습니다 (Go 처럼 흔한 단어일 때) */
+  matchByName: boolean;
+}
+
+/**
+ * 윈도우에서 수백 개 파일을 연달아 쓰면 동기화 클라이언트(OneDrive 등)나 백신이
+ * 파일을 잠깐 잡아 UNKNOWN(errno -4094) 으로 실패합니다. 잠깐 기다렸다 다시 씁니다.
+ * 리눅스 러너에서는 첫 번째 시도에서 끝나므로 비용이 없습니다.
+ */
+async function writeFileRetrying(path: string, body: string, attempts = 5): Promise<void> {
+  for (let i = 1; ; i++) {
+    try {
+      await writeFile(path, body, 'utf8');
+      return;
+    } catch (err) {
+      const code = (err as NodeJS.ErrnoException).code;
+      if (i >= attempts || (code !== 'UNKNOWN' && code !== 'EBUSY' && code !== 'EPERM')) throw err;
+      await new Promise((r) => setTimeout(r, 150 * i));
+    }
+  }
 }
 
 async function loadSkills(): Promise<SkillInfo[]> {
@@ -68,6 +88,7 @@ async function loadSkills(): Promise<SkillInfo[]> {
       name: data.name,
       aliases: data.aliases ?? [],
       category: data.category as string,
+      matchByName: data.matchByName ?? true,
     });
   }
   return out;
@@ -213,7 +234,7 @@ async function main() {
         continue;
       }
       const text = htmlToText(job.description);
-      const match = matchSkills(text, terms);
+      const match = matchSkills(text, terms, job.company);
 
       if (match.score < MIN_SKILL_MATCHES || match.technical < MIN_TECHNICAL_MATCHES) {
         skipped++;
@@ -267,7 +288,7 @@ async function main() {
         skipped++;
         continue;
       }
-      if (!DRY_RUN) await writeFile(path, toYaml(record), 'utf8');
+      if (!DRY_RUN) await writeFileRetrying(path, toYaml(record));
       written++;
       kept++;
     }

@@ -1,0 +1,17 @@
+name: 분석 엔지니어링 (dbt)
+category: data
+weight: nice
+aliases: [dbt, data build tool, analytics engineering, 분석 엔지니어링, 데이터 마트, data mart, 변환 레이어, SQL 모델링]
+summary: >-
+  원천 데이터를 분석하기 좋은 형태로 바꾸는 층을 코드로 관리하는 방식. 데이터 조직이
+  일정 규모를 넘으면 거의 반드시 도입하고, 공고에서도 빠르게 늘고 있습니다.
+howToPrepare:
+  - SQL 변환에 버전 관리·테스트·문서를 붙인다는 발상 자체를 이해한다.
+  - 데이터 테스트(널 검사, 유일성, 참조 무결성)를 직접 걸어본다.
+provenBy:
+  - 변환 로직이 코드로 관리되고 테스트가 붙어 있는 저장소
+resources:
+  - title: dbt 문서
+    url: https://docs.getdbt.com/
+    type: docs
+relatedSkills: [sql, data-quality, data-modeling]

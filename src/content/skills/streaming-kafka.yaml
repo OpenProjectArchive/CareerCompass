@@ -1,0 +1,18 @@
+name: 스트리밍 처리
+category: data
+weight: nice
+aliases: [Kafka, 카프카, Apache Flink, Kinesis, Pub/Sub, stream processing, 스트리밍 처리, 실시간 데이터 처리, event-driven, 이벤트 기반, exactly-once]
+summary: >-
+  데이터를 모아뒀다 처리하지 않고 흘러오는 대로 처리하는 방식. 실시간 추천·이상 탐지·모니터링이
+  필요한 조직에서 요구합니다. 배치와 사고방식이 다릅니다.
+howToPrepare:
+  - 이벤트 시각과 처리 시각이 다르다는 점, 늦게 도착한 데이터를 어떻게 다룰지 이해한다. 스트리밍의 본질적 난제다.
+  - 정확히 한 번 처리(exactly-once)가 왜 어려운지 설명할 수 있게 한다.
+  - 로컬에서 간단한 프로듀서-컨슈머를 돌려본다.
+provenBy:
+  - 스트리밍 파이프라인을 구성하고 지연·유실을 측정한 기록
+resources:
+  - title: Apache Kafka 문서
+    url: https://kafka.apache.org/documentation/
+    type: docs
+relatedSkills: [data-pipeline, distributed-systems, realtime-bci]

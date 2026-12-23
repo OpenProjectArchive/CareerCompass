@@ -1,0 +1,15 @@
+name: 모델 평가 · 벤치마크
+category: ml
+weight: core
+aliases: [evaluation metric, 평가 지표, benchmark, 벤치마크, offline evaluation, 오프라인 평가, eval harness, 모델 평가, precision recall, ROC AUC, 혼동 행렬, confusion matrix]
+summary: >-
+  모델이 실제로 쓸 만한지 판단하는 일. 지원자 대부분이 정확도 하나만 들고 오기 때문에,
+  평가를 제대로 설계할 줄 아는 것만으로도 눈에 띕니다.
+howToPrepare:
+  - 과제에 맞는 지표를 고르는 근거를 말할 수 있게 한다. 불균형 데이터에서 정확도를 쓰는 순간 끝이다.
+  - 평가셋이 학습셋과 어떻게 오염되는지(누수) 구체적인 경로를 안다. 시간·사용자·그룹 기준 분할을 구분한다.
+  - 지표 하나가 아니라 오류 사례를 직접 들여다보는 습관을 들인다. 어디서 틀리는지가 다음 작업을 정한다.
+provenBy:
+  - 오류 분석 결과를 유형별로 분류하고 다음 개선안을 도출한 보고서
+  - 데이터 누수를 발견하고 분할 방식을 바꾼 경험
+relatedSkills: [statistics, ab-testing, ml-fundamentals]

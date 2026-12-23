@@ -9,15 +9,18 @@ employmentType: 정규직
 location: USA - Remote
 source: https://jobs.ashbyhq.com/Deepgram/d98e6723-3485-4b58-9494-d6bf028fa905
 postedAt: 2026-07-10
-collectedAt: 2026-12-22
+collectedAt: 2026-12-23
 status: open
 autoCollected: true
 collectedFrom: ashby
 required:
+  - audio-speech-dsp
+  - cpp
   - git
   - ml-fundamentals
   - python
   - pytorch
+  - rust
 preferred: []
 role: backend
 yearsMin: 3

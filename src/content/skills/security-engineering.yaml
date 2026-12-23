@@ -1,0 +1,15 @@
+name: 보안 엔지니어링
+category: domain
+weight: nice
+aliases: [threat model, 위협 모델링, penetration test, 모의 침투, OWASP, SOC 2, 시큐어 코딩, secure coding, 침해 대응, incident response, 취약점 진단]
+summary: >-
+  시스템을 공격자 관점에서 보는 일. 전담 보안 공고 외에도, 의료·금융 데이터를 다루는
+  조직에서는 일반 엔지니어에게도 기본 수준을 요구합니다.
+howToPrepare:
+  - 자기 프로젝트에 위협 모델을 한 번 그려본다. 무엇을 지키고 누구를 막는지부터 적는다.
+  - 비밀값 관리, 최소 권한, 입력 검증 — 이 세 가지만 제대로 해도 대부분의 사고를 막는다.
+  - 인증과 인가의 차이를 구체적인 구현 수준에서 설명할 수 있게 한다.
+provenBy:
+  - 취약점을 찾아 보고하거나 수정한 기록
+  - 권한 설계를 문서로 남긴 프로젝트
+relatedSkills: [distributed-systems, cloud-aws, healthcare-data]

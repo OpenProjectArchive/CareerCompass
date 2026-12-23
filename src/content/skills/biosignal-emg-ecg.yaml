@@ -1,0 +1,19 @@
+name: 생체신호 (EMG · ECG · PPG)
+category: signal
+weight: important
+aliases: [EMG, 근전도, ECG, EKG, 심전도, PPG, 광용적맥파, heart rate variability, HRV, 심박변이도, EDA, GSR, 피부전도, wearable sensor, 웨어러블 센서, 생체신호]
+summary: >-
+  뇌파 말고 몸에서 나오는 다른 신호들. 웨어러블·디지털 헬스 회사 공고에서 EEG보다 오히려
+  자주 요구되고, 신호처리 역량이 거의 그대로 이어집니다.
+howToPrepare:
+  - 각 신호의 주파수 대역과 전형적인 잡음원을 외워둔다. 움직임 잡음을 어떻게 다루는지가 관건이다.
+  - 공개 데이터(PhysioNet)로 R-peak 검출 같은 고전적 과제를 직접 구현해본다.
+  - 임상 기준값과 소비자 기기 수준의 정확도 차이를 안다. 제품 쪽 면접에서 묻는다.
+provenBy:
+  - 공개 생체신호 데이터로 검출·분류 파이프라인을 구현한 저장소
+  - 움직임 잡음 아래에서 성능을 측정한 기록
+resources:
+  - title: PhysioNet 공개 생체신호 데이터
+    url: https://physionet.org/
+    type: dataset
+relatedSkills: [signal-processing-fundamentals, eeg-preprocessing, embedded-firmware]

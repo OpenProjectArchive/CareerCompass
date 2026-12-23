@@ -9,18 +9,26 @@ employmentType: 정규직
 location: Remote
 source: https://job-boards.greenhouse.io/figure/jobs/8934099002
 postedAt: 2026-12-15
-collectedAt: 2026-12-22
+collectedAt: 2026-12-23
 status: open
 autoCollected: true
 collectedFrom: greenhouse
 required:
-  - data-pipeline
-  - data-visualization
+  - bayesian-methods
+  - cloud-aws
+  - cloud-gcp
+  - computer-vision
+  - llm-inference-serving
   - ml-fundamentals
+  - mlops-tooling
+  - model-monitoring
+  - nlp
   - python
   - pytorch
   - sql
   - statistics
+  - technical-leadership
+  - tensorflow-jax
 preferred: []
 role: research-scientist
 degree: phd

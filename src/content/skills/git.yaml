@@ -1,7 +1,7 @@
 name: Git · 버전 관리
 category: programming
 weight: core
-aliases: [git, 깃, GitHub, 버전관리, 형상관리, PR, 코드리뷰]
+aliases: [git, 깃, GitHub, 버전관리, 형상관리, 코드리뷰, code review, pull request]
 summary: >-
   코드를 혼자 쓰다가 팀에 들어가면 가장 먼저 부딪히는 지점. 연구직 공고에서도
   "버전 관리 경험"이 요구사항으로 올라오는 경우가 늘고 있습니다.

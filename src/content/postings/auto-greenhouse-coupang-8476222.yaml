@@ -3,22 +3,33 @@
 # 손으로 관리하고 싶으면 autoCollected 를 false 로 바꾸세요 — 그러면 수집기가 건드리지 않습니다.
 company: 쿠팡
 title: Staff Security Infra Architect (Global Operations & Transportation)
-track: dev
+track: neuro
 level: senior
 employmentType: 정규직
 location: Seoul, South Korea
 source: https://www.coupang.jobs/en/jobs/?gh_jid=8476222
 postedAt: 2026-12-21
-collectedAt: 2026-12-22
+collectedAt: 2026-12-23
 status: open
 autoCollected: true
 collectedFrom: greenhouse
 required:
+  - cloud-aws
+  - computer-vision
   - cs-fundamentals
+  - kubernetes
+  - linux-systems
+  - python
+  - terraform-iac
+preferred:
+  - api-design
+  - ci-cd
+  - cloud-azure
+  - cloud-gcp
   - docker
   - medical-device-regulation
-  - python
-preferred: []
+  - model-evaluation
+  - security-engineering
 role: security
 degree: bachelor
 yearsMin: 10

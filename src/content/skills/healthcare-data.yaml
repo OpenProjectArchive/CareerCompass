@@ -1,0 +1,19 @@
+name: 의료 데이터 · 보건의료 규정
+category: domain
+weight: nice
+aliases: [HIPAA, 개인정보보호법, PHI, 환자 정보, EHR, EMR, 전자의무기록, FHIR, HL7, DICOM, 의료 데이터, 비식별화, de-identification, 가명정보]
+summary: >-
+  환자 데이터를 다룰 때 따라오는 형식과 규정. 디지털 헬스·임상 AI 회사 공고에서
+  기술 역량만큼 중요하게 보는 부분입니다. 모르면 일을 시작할 수가 없습니다.
+howToPrepare:
+  - 식별 정보·가명 정보·익명 정보의 경계를 정확히 구분한다. 실무에서 가장 자주 틀리는 부분이다.
+  - DICOM이나 FHIR 같은 표준 포맷을 한 번은 직접 파싱해본다.
+  - 공개 의료 데이터셋을 쓸 때의 사용 조건을 읽어보는 습관을 들인다.
+provenBy:
+  - 의료 데이터 표준 포맷을 다룬 프로젝트
+  - 비식별화 절차를 설계하거나 수행한 경험
+resources:
+  - title: HL7 FHIR 명세
+    url: https://www.hl7.org/fhir/
+    type: docs
+relatedSkills: [clinical-trials, medical-device-regulation, data-quality]

@@ -1,0 +1,15 @@
+name: 분산 시스템 설계
+category: programming
+weight: important
+aliases: [distributed system, 분산 시스템, system design, 시스템 설계, microservice, 마이크로서비스, 수평 확장, horizontal scaling, 분산 트랜잭션]
+summary: >-
+  여러 대의 서버가 함께 일할 때 생기는 문제를 다루는 일. 시니어 공고의 핵심 평가 항목이고,
+  시스템 설계 면접이 따로 있는 경우 사실상 여기만 봅니다.
+howToPrepare:
+  - 일관성과 가용성이 왜 동시에 만족되지 않는지, 실제 제품에서 어느 쪽을 포기하는지 사례로 설명한다.
+  - 캐시 무효화·재시도·멱등성을 자기 언어로 설명할 수 있게 한다. 면접의 단골이다.
+  - 익숙한 서비스 하나를 골라 설계를 그려본다. 트래픽 추정부터 시작하는 습관을 들인다.
+provenBy:
+  - 설계 결정과 그 트레이드오프를 문서로 남긴 프로젝트
+  - 장애를 겪고 원인을 분석해 구조를 바꾼 경험
+relatedSkills: [api-design, kubernetes, cs-fundamentals]

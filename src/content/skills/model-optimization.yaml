@@ -1,0 +1,19 @@
+name: 모델 경량화
+category: ml
+weight: nice
+aliases: [양자화, quantization, pruning, 가지치기, distillation, 지식 증류, knowledge distillation, ONNX, TensorRT, 모델 압축, model compression, INT8]
+summary: >-
+  정확도를 크게 잃지 않으면서 모델을 작고 빠르게 만드는 일. 온디바이스나 대규모 서빙을 하는
+  조직에서 요구합니다. 의료기기·임베디드 쪽에서도 자주 보입니다.
+howToPrepare:
+  - 같은 모델에 INT8 양자화를 적용하고 정확도 손실과 속도 이득을 함께 기록한다. 한쪽만 말하면 의미가 없다.
+  - 양자화 인식 학습(QAT)과 사후 양자화(PTQ)의 차이와 선택 기준을 설명할 수 있게 한다.
+  - ONNX로 내보내고 다른 런타임에서 돌려본다. 변환이 깨지는 지점을 겪어보는 게 중요하다.
+provenBy:
+  - 압축 전후의 정확도·지연·모델 크기를 함께 담은 비교표
+  - 목표 하드웨어에서 실제로 동작시킨 기록
+resources:
+  - title: ONNX Runtime 문서
+    url: https://onnxruntime.ai/docs/
+    type: docs
+relatedSkills: [llm-inference-serving, embedded-firmware, pytorch]

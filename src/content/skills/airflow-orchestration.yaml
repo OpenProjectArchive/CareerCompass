@@ -1,0 +1,18 @@
+name: 워크플로 오케스트레이션
+category: data
+weight: important
+aliases: [Airflow, 에어플로우, Dagster, Prefect, DAG, 스케줄링, workflow orchestration, 배치 스케줄러, cron job 관리, 의존성 관리]
+summary: >-
+  작업들을 순서대로, 실패하면 다시, 정해진 시각에 돌리는 체계. 데이터 엔지니어 공고에서
+  사실상 필수로 요구되고, ML 파이프라인에도 같은 도구가 쓰입니다.
+howToPrepare:
+  - 작업 간 의존성을 DAG로 표현하는 사고에 익숙해진다. 스크립트를 순서대로 부르는 것과 다르다.
+  - 실패했을 때 어디서부터 다시 돌릴지, 멱등성을 어떻게 보장할지 설계해본다. 이게 핵심이다.
+  - 백필(과거 구간 재처리)을 해본다. 실무에서 반드시 마주친다.
+provenBy:
+  - 실제로 스케줄에 맞춰 도는 파이프라인과 실패 복구 설계
+relatedSkills: [data-pipeline, spark-bigdata, ci-cd]
+resources:
+  - title: Apache Airflow 문서
+    url: https://airflow.apache.org/docs/
+    type: docs

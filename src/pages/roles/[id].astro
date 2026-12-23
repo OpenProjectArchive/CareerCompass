@@ -57,10 +57,10 @@ const enough = s.total >= ENOUGH;
     ) : (
       <>
         <section class="mb-12">
-          <h2 class="mb-1 text-xl font-bold tracking-tight text-ink-1">공고가 말하는 것</h2>
+          <h2 class="mb-1 text-xl font-bold tracking-tight text-ink-1">요구사항 집계</h2>
           <p class="mb-5 text-sm text-ink-2">
             이 직무로 분류된 공고 <strong class="font-semibold text-ink-1">{s.total}건</strong>에서
-            뽑아낸 숫자입니다. 여기까지는 데이터이고, 아래 "어떻게 준비하나"부터는 판단입니다.
+            집계한 수치입니다. 이 절까지는 공고에서 추출한 데이터이며, 이후 "준비 방향"은 해석입니다.
           </p>
 
           <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -184,7 +184,7 @@ const enough = s.total >= ENOUGH;
   }
 
   <section class="mb-12">
-    <h2 class="mb-1 text-xl font-bold tracking-tight text-ink-1">어떻게 준비하나</h2>
+    <h2 class="mb-1 text-xl font-bold tracking-tight text-ink-1">준비 방향</h2>
     <p class="mb-5 max-w-3xl text-sm leading-relaxed text-ink-2">
       여기부터는 공고에서 뽑은 숫자가 아니라 판단입니다. 위 요구 역량을 무엇으로 증명할 것인가에
       대한 답이고, 정답은 아닙니다.
@@ -193,11 +193,11 @@ const enough = s.total >= ENOUGH;
     <div
       class="mb-6 flex gap-3 rounded-lg border border-line bg-surface-2 p-4 text-sm leading-relaxed text-ink-2"
     >
-      <span class="shrink-0 font-semibold text-ink-1">서류에서 흔히 떨어지는 이유</span>
+      <span class="shrink-0 font-semibold text-ink-1">주요 서류 탈락 요인</span>
       <span>{meta.commonReject}</span>
     </div>
 
-    <h3 class="mb-3 text-base font-semibold text-ink-1">포트폴리오에 올릴 것</h3>
+    <h3 class="mb-3 text-base font-semibold text-ink-1">포트폴리오 구성 항목</h3>
     <ol class="mb-8 space-y-3">
       {
         meta.artifacts.map((a, i) => (
@@ -210,14 +210,14 @@ const enough = s.total >= ENOUGH;
               </span>
             </div>
             <p class="text-sm leading-relaxed text-ink-2">
-              <span class="text-ink-3">증명하는 것 —</span> {a.proves}
+              <span class="text-ink-3">증빙 내용 —</span> {a.proves}
             </p>
           </li>
         ))
       }
     </ol>
 
-    <h3 class="mb-3 text-base font-semibold text-ink-1">이력서에서 먼저 보는 것</h3>
+    <h3 class="mb-3 text-base font-semibold text-ink-1">이력서 우선 기재 항목</h3>
     <ul class="space-y-1.5 text-sm leading-relaxed text-ink-2">
       {
         meta.resumeFocus.map((r) => (
@@ -233,7 +233,7 @@ const enough = s.total >= ENOUGH;
   {
     topCompanies.length > 0 && (
       <section class="mb-12">
-        <h2 class="mb-4 text-xl font-bold tracking-tight text-ink-1">이 직무를 뽑는 곳</h2>
+        <h2 class="mb-4 text-xl font-bold tracking-tight text-ink-1">주요 채용 기업</h2>
         <div class="flex flex-wrap gap-2">
           {topCompanies.map(([c, n]) => (
             <span class="rounded-md border border-line bg-surface-2 px-2.5 py-1 text-sm text-ink-2">

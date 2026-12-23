@@ -9,12 +9,14 @@ employmentType: 정규직
 location: US-NC-Remote
 source: https://jobs.ashbyhq.com/snowflake/e0ffd65a-3914-47a3-b65b-1e0dcf57e304
 postedAt: 2026-12-08
-collectedAt: 2026-12-22
+collectedAt: 2026-12-23
 status: open
 autoCollected: true
 collectedFrom: ashby
 required:
+  - customer-facing
   - data-pipeline
+  - data-warehouse
   - python
   - sql
 preferred: []

@@ -1,0 +1,14 @@
+name: 오디오 신호처리
+category: signal
+weight: nice
+aliases: [audio processing, 오디오 신호처리, 음향, acoustics, 멜 스펙트로그램, mel spectrogram, MFCC, beamforming, 빔포밍, noise suppression, 잡음 제거, echo cancellation, 음성 전처리]
+summary: >-
+  소리를 다루는 신호처리. 신경신호 전공자가 가장 자연스럽게 옮겨갈 수 있는 분야입니다.
+  다루는 수학이 거의 같고, 채용 규모는 훨씬 큽니다.
+howToPrepare:
+  - 멜 스케일이 왜 로그에 가까운지, MFCC가 무엇을 버리는지 설명할 수 있게 한다.
+  - 마이크 여러 개로 방향을 추정하는 빔포밍을 구현해본다. 공간 필터링은 EEG에서도 쓰는 개념이다.
+  - 실시간 처리에서의 지연 예산을 계산해본다. 통화나 보청기 쪽은 수 밀리초 단위로 따진다.
+provenBy:
+  - 오디오 전처리 파이프라인과 지연·품질 측정 결과
+relatedSkills: [time-frequency-analysis, speech-ml, realtime-bci]

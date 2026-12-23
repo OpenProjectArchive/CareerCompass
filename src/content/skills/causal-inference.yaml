@@ -1,0 +1,14 @@
+name: 인과 추론
+category: research
+weight: nice
+aliases: [causal inference, 인과추론, 인과 추론, propensity score, 성향 점수, instrumental variable, 도구변수, difference-in-differences, 이중차분, uplift modeling, confounding, 교란 변수, counterfactual, 반사실]
+summary: >-
+  실험을 못 하는 상황에서 원인과 결과를 가려내는 방법. 데이터 사이언티스트 공고에서
+  A/B 테스트 다음으로 요구되고, 의학 연구 배경이 있으면 이미 익숙한 사고방식입니다.
+howToPrepare:
+  - 상관과 인과를 가르는 조건을 구체적으로 설명할 수 있게 한다. 교란 변수를 어떻게 다루는지가 핵심이다.
+  - 관측 데이터로 처치 효과를 추정하는 방법을 하나는 직접 구현해본다.
+  - 가정이 깨지면 결론이 어떻게 무너지는지 말할 수 있게 한다. 이 분야는 가정이 전부다.
+provenBy:
+  - 관측 데이터로 효과를 추정하고 가정을 명시한 분석 보고서
+relatedSkills: [statistics, ab-testing, experiment-design]

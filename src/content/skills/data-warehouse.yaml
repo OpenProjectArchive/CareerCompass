@@ -1,0 +1,15 @@
+name: 데이터 웨어하우스
+category: data
+weight: important
+aliases: [data warehouse, 데이터 웨어하우스, Snowflake, BigQuery, Redshift, 데이터 레이크, data lake, lakehouse, 레이크하우스, Delta Lake, Iceberg, Parquet, 컬럼형 저장]
+summary: >-
+  분석용으로 데이터를 모아두는 저장소. 데이터 직군 공고에서 어떤 제품을 쓰는지가 거의 항상 명시되고,
+  제품은 달라도 개념은 같습니다.
+howToPrepare:
+  - 컬럼형 저장이 왜 분석 쿼리에 빠른지 설명할 수 있게 한다.
+  - 파티셔닝과 클러스터링으로 스캔량을 줄이는 연습을 한다. 비용이 곧 스캔량이다.
+  - 웨어하우스와 레이크의 차이, 요즘 왜 섞이는지 자기 말로 정리해둔다.
+provenBy:
+  - 스캔량이나 쿼리 시간을 측정해 개선한 기록
+  - 스키마를 직접 설계한 분석 환경
+relatedSkills: [sql, data-modeling, spark-bigdata]

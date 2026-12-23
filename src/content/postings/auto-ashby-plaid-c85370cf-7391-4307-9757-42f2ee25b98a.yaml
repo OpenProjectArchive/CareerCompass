@@ -9,13 +9,14 @@ employmentType: 정규직
 location: San Francisco HQ
 source: https://jobs.ashbyhq.com/plaid/c85370cf-7391-4307-9757-42f2ee25b98a
 postedAt: 2026-09-10
-collectedAt: 2026-12-22
+collectedAt: 2026-12-23
 status: open
 autoCollected: true
 collectedFrom: ashby
 required:
-  - data-pipeline
+  - airflow-orchestration
   - data-visualization
+  - dbt-analytics-engineering
   - ml-fundamentals
   - python
   - sql

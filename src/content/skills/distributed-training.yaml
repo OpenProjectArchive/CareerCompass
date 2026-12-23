@@ -1,0 +1,19 @@
+name: 분산 학습
+category: ml
+weight: important
+aliases: [분산 학습, distributed training, DDP, DistributedDataParallel, FSDP, DeepSpeed, Megatron, data parallel, model parallel, 멀티 GPU, multi-GPU, 멀티노드]
+summary: >-
+  모델이나 데이터가 GPU 한 장에 안 들어갈 때 쓰는 기술. 큰 모델을 다루는 조직에서는 필수이고,
+  "GPU 여러 장 써봤다"가 아니라 "통신 병목을 찾아 고쳐봤다"를 봅니다.
+howToPrepare:
+  - 데이터 병렬과 모델 병렬이 각각 무엇을 쪼개는지, 언제 어느 쪽이 필요한지 구분한다.
+  - 2장 이상의 GPU로 실제 학습을 돌려보고 선형 확장이 왜 안 되는지 관찰한다. all-reduce 비용이 답이다.
+  - 그래디언트 누적, 혼합정밀도, 체크포인팅이 메모리와 속도에 각각 어떤 영향을 주는지 측정한다.
+provenBy:
+  - GPU 수를 늘려가며 처리량 확장 곡선을 기록한 실험
+  - 분산 학습 중 발생한 문제(데드락, 동기화, OOM)를 진단하고 해결한 기록
+resources:
+  - title: PyTorch 분산 학습 문서
+    url: https://pytorch.org/docs/stable/distributed.html
+    type: docs
+relatedSkills: [pytorch, llm-inference-serving, cloud-gcp]

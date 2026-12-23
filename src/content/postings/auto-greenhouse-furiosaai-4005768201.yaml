@@ -9,15 +9,16 @@ employmentType: 인턴
 location: Seoul, South Korea
 source: https://furiosa.ai/careers?gh_jid=4005768201
 postedAt: 2026-12-10
-collectedAt: 2026-12-22
+collectedAt: 2026-12-23
 status: open
 autoCollected: true
 collectedFrom: greenhouse
 required:
-  - cs-fundamentals
-  - paper-writing
   - pytorch
-preferred: []
+preferred:
+  - nlp
+  - paper-writing
+  - transformers-llm
 role: research-engineer
 yearsMin: 0
 wantsPublications: true

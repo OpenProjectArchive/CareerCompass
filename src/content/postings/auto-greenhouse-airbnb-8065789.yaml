@@ -9,15 +9,26 @@ employmentType: 정규직
 location: United States
 source: https://careers.airbnb.com/positions/8065789?gh_jid=8065789
 postedAt: 2026-12-15
-collectedAt: 2026-12-22
+collectedAt: 2026-12-23
 status: open
 autoCollected: true
 collectedFrom: greenhouse
 required:
-  - data-pipeline
+  - ab-testing
+  - airflow-orchestration
+  - classical-ml
+  - cpp
+  - data-warehouse
+  - java-jvm
+  - kubernetes
   - ml-fundamentals
+  - nlp
   - python
   - pytorch
+  - recommender-systems
+  - streaming-kafka
+  - tensorflow-jax
+  - transformers-llm
 preferred: []
 role: ml-engineer
 degree: phd

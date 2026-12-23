@@ -9,14 +9,18 @@ employmentType: 정규직
 location: London
 source: https://jobs.ashbyhq.com/speechmatics/9216ddfd-cb98-4b91-b4b5-c0ab26abaf5c
 postedAt: 2026-10-02
-collectedAt: 2026-12-22
+collectedAt: 2026-12-23
 status: open
 autoCollected: true
 collectedFrom: ashby
 required:
+  - distributed-training
   - ml-fundamentals
   - python
   - pytorch
+  - speech-ml
+  - tensorflow-jax
+  - transformers-llm
 preferred: []
 role: ml-engineer
 wantsPublications: true

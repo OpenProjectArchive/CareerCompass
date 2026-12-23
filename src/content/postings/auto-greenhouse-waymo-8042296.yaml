@@ -9,13 +9,16 @@ employmentType: 정규직
 location: San Francisco, CA, USA; Mountain View, CA, USA
 source: https://careers.withwaymo.com/jobs?gh_jid=8042296
 postedAt: 2026-12-08
-collectedAt: 2026-12-22
+collectedAt: 2026-12-23
 status: open
 autoCollected: true
 collectedFrom: greenhouse
 required:
-  - data-pipeline
+  - airflow-orchestration
+  - cloud-gcp
+  - data-warehouse
   - python
+  - spark-bigdata
   - sql
   - statistics
 preferred: []

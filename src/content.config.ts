@@ -82,6 +82,11 @@ const skills = defineCollection({
     weight: z.enum(SKILL_WEIGHTS).default('important'),
     /** 공고 원문에서 이 역량을 가리키는 다른 표현들 */
     aliases: z.array(z.string()).default([]),
+    /**
+     * 역량 '이름' 자체를 공고 본문에서 찾을지. 이름이 흔한 단어인 경우(Go)
+     * 켜두면 오탐이 쏟아지므로 끕니다. 그때는 aliases 만으로 매칭합니다.
+     */
+    matchByName: z.boolean().default(true),
     summary: z.string(),
     /** 무엇을 어떻게 준비하면 되는지 — 순서대로 */
     howToPrepare: z.array(z.string()).default([]),

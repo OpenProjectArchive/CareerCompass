@@ -3,18 +3,18 @@
 # 손으로 관리하고 싶으면 autoCollected 를 false 로 바꾸세요 — 그러면 수집기가 건드리지 않습니다.
 company: Robinhood
 title: Enterprise Risk Management Intern (Summer 2027)
-track: data
+track: dev
 level: intern
 employmentType: 인턴
 location: Washington, DC
 source: https://boards.greenhouse.io/robinhood/jobs/8421861?t=gh_src=&gh_jid=8421861
 postedAt: 2026-12-01
-collectedAt: 2026-12-22
+collectedAt: 2026-12-23
 status: open
 autoCollected: true
 collectedFrom: greenhouse
 required:
-  - data-pipeline
+  - java-jvm
   - python
   - sql
 preferred: []

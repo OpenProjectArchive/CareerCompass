@@ -1,0 +1,19 @@
+name: Go
+category: programming
+weight: nice
+aliases: [Golang, Go 언어, goroutine, 고루틴, Go 로 작성]
+# 이름("Go")으로는 매칭하지 않습니다 — "Go to market" 같은 문장에 전부 걸립니다.
+matchByName: false
+summary: >-
+  인프라와 네트워크 서비스 쪽에서 많이 쓰입니다. 클라우드 네이티브 도구 대부분이 Go로 쓰여 있어
+  플랫폼 팀 공고에 자주 등장합니다.
+howToPrepare:
+  - 고루틴과 채널로 동시성을 다뤄본다. 이 언어를 쓰는 이유가 대부분 여기 있다.
+  - 명시적인 오류 처리 관례에 익숙해진다. 예외에 익숙한 사람에게는 낯설다.
+provenBy:
+  - Go로 만든 서비스나 CLI 도구
+resources:
+  - title: Go 공식 문서
+    url: https://go.dev/doc/
+    type: docs
+relatedSkills: [distributed-systems, kubernetes]

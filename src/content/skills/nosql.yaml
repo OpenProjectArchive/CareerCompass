@@ -1,0 +1,13 @@
+name: NoSQL · 키밸류 저장소
+category: data
+weight: nice
+aliases: [NoSQL, MongoDB, 몽고DB, Cassandra, DynamoDB, Redis, 레디스, Elasticsearch, 일래스틱서치, document store, key-value store]
+summary: >-
+  관계형이 아닌 저장소들. 캐시·검색·대규모 쓰기처럼 관계형이 불편한 자리에서 쓰이고,
+  벡터 검색이 붙으면서 ML 쪽 공고에도 들어오기 시작했습니다.
+howToPrepare:
+  - 왜 관계형 대신 이걸 쓰는지 각 경우마다 설명할 수 있게 한다. "빨라서"는 답이 아니다.
+  - 접근 패턴을 먼저 정하고 스키마를 설계하는 순서를 익힌다. 관계형과 반대다.
+provenBy:
+  - 저장소 선택 근거를 적어둔 설계 문서
+relatedSkills: [rag-retrieval, distributed-systems, data-modeling]

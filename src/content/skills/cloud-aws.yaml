@@ -1,0 +1,15 @@
+name: AWS
+category: programming
+weight: important
+aliases: [AWS, Amazon Web Services, EC2, S3 버킷, AWS Lambda, SageMaker, Redshift, DynamoDB, 아마존 웹 서비스]
+summary: >-
+  가장 널리 쓰이는 클라우드. 수집된 공고에서 클라우드 요구 중 다수를 차지합니다.
+  "써봤다"보다 비용과 권한을 다뤄봤는지를 묻는 경우가 많습니다.
+howToPrepare:
+  - 스토리지·컴퓨트·권한(IAM) 세 축만 먼저 확실히 한다. 나머지 서비스는 필요할 때 읽으면 된다.
+  - 프리티어로 작은 서비스를 올려보고 비용이 어디서 발생하는지 확인한다.
+  - 권한을 최소로 주는 연습을 한다. 모든 권한을 열어두고 쓰는 습관은 면접에서 지적당한다.
+provenBy:
+  - 실제로 배포해 운영한 서비스와 그 구성도
+  - 비용을 측정하고 줄인 경험
+relatedSkills: [cloud-gcp, terraform-iac, kubernetes]

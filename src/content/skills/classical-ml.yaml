@@ -1,0 +1,19 @@
+name: 전통 머신러닝 · 부스팅
+category: ml
+weight: important
+aliases: [scikit-learn, sklearn, XGBoost, LightGBM, CatBoost, gradient boosting, 그래디언트 부스팅, random forest, 랜덤 포레스트, SVM, 결정 트리, decision tree, 피처 엔지니어링, feature engineering]
+summary: >-
+  표 형태 데이터에서는 여전히 딥러닝보다 강한 경우가 많습니다. 데이터 사이언티스트 공고에서
+  딥러닝보다 자주 요구되고, 면접에서도 "왜 이 모델을 골랐나"를 여기로 묻습니다.
+howToPrepare:
+  - 부스팅이 왜 잘 되는지, 과적합을 어디서 막는지 설명할 수 있게 한다.
+  - 피처 중요도를 해석할 때의 함정(상관된 변수, 카디널리티 편향)을 안다.
+  - 같은 문제에 선형 모델·트리·신경망을 모두 돌려보고 선택 근거를 적어본다.
+provenBy:
+  - 모델 선택 근거와 피처 설계 과정을 문서로 남긴 프로젝트
+  - 해석 가능성과 성능을 함께 논의한 분석 보고서
+resources:
+  - title: scikit-learn 사용자 가이드
+    url: https://scikit-learn.org/stable/user_guide.html
+    type: docs
+relatedSkills: [ml-fundamentals, statistics, data-modeling]

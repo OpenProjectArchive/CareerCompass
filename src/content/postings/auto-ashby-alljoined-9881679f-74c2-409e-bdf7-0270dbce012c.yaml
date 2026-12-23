@@ -9,11 +9,12 @@ employmentType: 정규직
 location: San Francisco
 source: https://jobs.ashbyhq.com/alljoined/9881679f-74c2-409e-bdf7-0270dbce012c
 postedAt: 2025-11-22
-collectedAt: 2026-12-22
+collectedAt: 2026-12-23
 status: open
 autoCollected: true
 collectedFrom: ashby
 required:
+  - classical-ml
   - fmri-neuroimaging
   - ml-fundamentals
   - mne-python

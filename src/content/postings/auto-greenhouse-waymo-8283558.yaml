@@ -9,14 +9,21 @@ employmentType: 인턴
 location: Mountain View, California, United States
 source: https://careers.withwaymo.com/jobs?gh_jid=8283558
 postedAt: 2026-12-10
-collectedAt: 2026-12-22
+collectedAt: 2026-12-23
 status: open
 autoCollected: true
 collectedFrom: greenhouse
 required:
+  - autonomous-driving
+  - cpp
+  - distributed-training
+  - generative-models
+  - llm-finetuning
   - ml-fundamentals
   - python
   - pytorch
+  - reinforcement-learning
+  - tensorflow-jax
 preferred: []
 role: ml-engineer
 degree: phd

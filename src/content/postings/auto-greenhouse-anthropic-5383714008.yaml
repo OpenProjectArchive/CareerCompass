@@ -9,14 +9,22 @@ employmentType: 정규직
 location: San Francisco, CA | New York City, NY
 source: https://job-boards.greenhouse.io/anthropic/jobs/5383714008
 postedAt: 2026-12-10
-collectedAt: 2026-12-22
+collectedAt: 2026-12-23
 status: open
 autoCollected: true
 collectedFrom: greenhouse
 required:
+  - ci-cd
+  - cloud-gcp
+  - embedded-firmware
   - git
+  - linux-systems
   - python
   - signal-processing-fundamentals
+  - streaming-kafka
+  - terraform-iac
+  - transformers-llm
+  - typescript-javascript
 preferred: []
 degree: bachelor
 yearsMin: 10

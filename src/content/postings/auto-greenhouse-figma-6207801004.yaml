@@ -9,15 +9,18 @@ employmentType: 인턴
 location: San Francisco, CA • New York, NY
 source: https://boards.greenhouse.io/figma/jobs/6207801004?gh_jid=6207801004
 postedAt: 2026-10-27
-collectedAt: 2026-12-22
+collectedAt: 2026-12-23
 status: open
 autoCollected: true
 collectedFrom: greenhouse
 required:
+  - computer-vision
   - git
   - ml-fundamentals
+  - nlp
   - python
   - pytorch
+  - tensorflow-jax
 preferred: []
 role: research-scientist
 degree: phd

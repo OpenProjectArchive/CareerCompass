@@ -3,19 +3,26 @@
 # 손으로 관리하고 싶으면 autoCollected 를 false 로 바꾸세요 — 그러면 수집기가 건드리지 않습니다.
 company: Snowflake
 title: Activation Solution Engineer
-track: data
+track: dev
 level: unknown
 employmentType: 정규직
 location: AU-Melbourne
 source: https://jobs.ashbyhq.com/snowflake/e2eb1e01-4aa9-4df8-8bec-1f0e0fe8f90e
 postedAt: 2026-11-04
-collectedAt: 2026-12-22
+collectedAt: 2026-12-23
 status: open
 autoCollected: true
 collectedFrom: ashby
 required:
+  - cloud-aws
+  - cloud-azure
+  - cloud-gcp
   - data-pipeline
+  - data-warehouse
+  - dbt-analytics-engineering
+  - java-jvm
   - python
+  - spark-bigdata
   - sql
 preferred: []
 role: solutions-fde

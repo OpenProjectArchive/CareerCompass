@@ -398,7 +398,7 @@ export default function ReadinessTool({ postings, skills, roles }: Props) {
                         {a.title}
                       </span>
                       <span className="mt-0.5 block text-sm leading-relaxed text-ink-2">
-                        <span className="text-ink-3">증명하는 것 —</span> {a.proves}
+                        <span className="text-ink-3">증빙 내용 —</span> {a.proves}
                       </span>
                     </span>
                     <span className="ml-auto shrink-0 self-start rounded border border-line bg-surface-3 px-1.5 py-0.5 text-[11px] text-ink-2">

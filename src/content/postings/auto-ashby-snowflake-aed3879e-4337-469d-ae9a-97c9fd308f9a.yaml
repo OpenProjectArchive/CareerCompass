@@ -3,18 +3,20 @@
 # 손으로 관리하고 싶으면 autoCollected 를 false 로 바꾸세요 — 그러면 수집기가 건드리지 않습니다.
 company: Snowflake
 title: Analytics Engineer
-track: dev
+track: data
 level: unknown
 employmentType: 정규직
 location: US-CA-Dublin
 source: https://jobs.ashbyhq.com/snowflake/aed3879e-4337-469d-ae9a-97c9fd308f9a
 postedAt: 2026-12-09
-collectedAt: 2026-12-22
+collectedAt: 2026-12-23
 status: open
 autoCollected: true
 collectedFrom: ashby
 required:
-  - data-pipeline
+  - airflow-orchestration
+  - data-warehouse
+  - dbt-analytics-engineering
   - git
   - python
   - sql

@@ -1,0 +1,19 @@
+name: LLM 파인튜닝
+category: ml
+weight: important
+aliases: [파인튜닝, fine-tuning, finetuning, LoRA, QLoRA, PEFT, RLHF, DPO, instruction tuning, SFT, 지시 학습]
+summary: >-
+  사전학습된 모델을 특정 과제나 도메인에 맞추는 일. 사전학습을 직접 할 수 있는 조직은 적지만
+  파인튜닝은 거의 모든 LLM 제품 팀이 합니다. 그래서 공고에서 더 자주 보입니다.
+howToPrepare:
+  - LoRA가 무엇을 얼리고 무엇을 학습시키는지, 왜 메모리가 줄어드는지 설명할 수 있게 한다.
+  - 공개 모델 하나를 자기 데이터로 튜닝해보고, 튜닝 전후를 같은 평가셋으로 비교한다. 비교 없는 튜닝은 증거가 안 된다.
+  - 데이터 품질이 하이퍼파라미터보다 중요하다는 걸 직접 겪어본다. 수백 건의 잘 만든 예시가 수만 건의 잡음을 이긴다.
+provenBy:
+  - 파인튜닝 전후 평가 지표를 같은 기준으로 비교한 보고서
+  - 학습 데이터를 직접 만들고 그 설계 근거를 적어둔 기록
+resources:
+  - title: Hugging Face PEFT 문서
+    url: https://huggingface.co/docs/peft
+    type: docs
+relatedSkills: [transformers-llm, model-evaluation, distributed-training]

@@ -1,0 +1,17 @@
+name: 프론트엔드 · React
+category: programming
+weight: nice
+aliases: [React, 리액트, Next.js, Vue, frontend, 프론트엔드, 웹 UI, Tailwind, 상태 관리, state management]
+summary: >-
+  사용자가 보는 화면을 만드는 일. 전담 프론트엔드 공고 외에도, 연구 결과를 내부에 보여주는
+  도구를 직접 만들 수 있는 사람을 찾는 자리에서 요구됩니다.
+howToPrepare:
+  - 상태가 언제 다시 그려지는지 이해한다. 여기만 알아도 대부분의 버그가 설명된다.
+  - 데이터를 불러오는 동안과 실패했을 때의 화면을 반드시 만든다. 빠뜨리면 바로 지적당한다.
+provenBy:
+  - 실제로 접속 가능한 웹 도구
+resources:
+  - title: React 공식 문서
+    url: https://react.dev/learn
+    type: docs
+relatedSkills: [typescript-javascript, bi-dashboards, data-visualization]

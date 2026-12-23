@@ -3,20 +3,27 @@
 # 손으로 관리하고 싶으면 autoCollected 를 false 로 바꾸세요 — 그러면 수집기가 건드리지 않습니다.
 company: Waymo
 title: 2027 Summer Intern, PhD, Generative Sensor Simulation
-track: ml
+track: neuro
 level: intern
 employmentType: 인턴
 location: Mountain View, California, United States
 source: https://careers.withwaymo.com/jobs?gh_jid=8414710
 postedAt: 2026-12-07
-collectedAt: 2026-12-22
+collectedAt: 2026-12-23
 status: open
 autoCollected: true
 collectedFrom: greenhouse
 required:
+  - autonomous-driving
+  - computer-vision
+  - distributed-training
+  - generative-models
   - ml-fundamentals
+  - nlp
   - python
   - pytorch
+  - sensor-fusion
+  - tensorflow-jax
 preferred: []
 degree: phd
 yearsMin: 0

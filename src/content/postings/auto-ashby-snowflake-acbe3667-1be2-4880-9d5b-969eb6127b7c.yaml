@@ -3,20 +3,28 @@
 # 손으로 관리하고 싶으면 autoCollected 를 false 로 바꾸세요 — 그러면 수집기가 건드리지 않습니다.
 company: Snowflake
 title: Software Engineering Manager, AI Migrations (Forward Deployed)
-track: data
+track: dev
 level: unknown
 employmentType: 정규직
 location: US-CA-Menlo Park
 source: https://jobs.ashbyhq.com/snowflake/acbe3667-1be2-4880-9d5b-969eb6127b7c
 postedAt: 2026-10-16
-collectedAt: 2026-12-22
+collectedAt: 2026-12-23
 status: open
 autoCollected: true
 collectedFrom: ashby
 required:
+  - bi-dashboards
+  - cloud-aws
+  - cloud-azure
+  - cloud-gcp
   - data-pipeline
+  - dbt-analytics-engineering
+  - linux-systems
   - python
+  - spark-bigdata
   - sql
+  - technical-leadership
 preferred: []
 role: ml-engineer
 yearsMin: 7

@@ -10,17 +10,26 @@ location: Menlo Park, California, United States; New York, New York, United Stat
   Washington, United States
 source: https://job-boards.greenhouse.io/moloco/jobs/7655058003
 postedAt: 2026-12-01
-collectedAt: 2026-12-22
+collectedAt: 2026-12-23
 status: open
 autoCollected: true
 collectedFrom: greenhouse
 required:
+  - causal-inference
+  - classical-ml
+  - cloud-aws
+  - cloud-gcp
+  - cpp
   - data-pipeline
+  - data-quality
+  - data-warehouse
+  - kubernetes
   - ml-fundamentals
   - python
   - pytorch
   - sql
   - statistics
+  - tensorflow-jax
 preferred: []
 role: ml-engineer
 yearsMin: 12

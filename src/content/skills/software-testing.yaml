@@ -1,0 +1,15 @@
+name: 테스트 작성
+category: programming
+weight: important
+aliases: [unit test, 단위 테스트, pytest, 테스트 코드, test coverage, 테스트 커버리지, integration test, 통합 테스트, TDD, mocking]
+summary: >-
+  코드가 의도대로 도는지 자동으로 확인하는 장치. 연구 코드에는 거의 없고 제품 코드에는 반드시 있어서,
+  서류와 면접 모두에서 연구 배경 지원자를 가르는 지점이 됩니다.
+howToPrepare:
+  - 기존 프로젝트에 테스트를 나중에 붙여본다. 테스트하기 어려운 코드가 왜 그런지 알게 된다.
+  - 무엇을 테스트하지 않을지도 정한다. 커버리지 숫자만 좇으면 쓸모없는 테스트가 쌓인다.
+  - 데이터나 모델이 끼어 있는 코드를 어떻게 테스트할지 생각해둔다. ML 쪽 면접 질문으로 나온다.
+provenBy:
+  - 테스트가 함께 있는 공개 저장소
+  - 버그를 재현하는 테스트를 먼저 쓰고 고친 경험
+relatedSkills: [python, ci-cd, git]

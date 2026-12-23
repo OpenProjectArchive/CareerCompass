@@ -9,15 +9,24 @@ employmentType: 정규직
 location: SEOUL
 source: https://about.daangn.com?gh_jid=7762062003
 postedAt: 2026-12-18
-collectedAt: 2026-12-22
+collectedAt: 2026-12-23
 status: open
 autoCollected: true
 collectedFrom: greenhouse
 required:
-  - docker
+  - api-design
+  - ci-cd
+  - cloud-gcp
+  - data-warehouse
   - git
+  - java-jvm
+  - nosql
   - python
+  - react-frontend
   - sql
+  - streaming-kafka
+  - transformers-llm
+  - typescript-javascript
 preferred: []
 role: backend
 yearsMin: 3

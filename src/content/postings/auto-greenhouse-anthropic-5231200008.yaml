@@ -9,15 +9,17 @@ employmentType: 정규직
 location: London, UK
 source: https://job-boards.greenhouse.io/anthropic/jobs/5231200008
 postedAt: 2026-12-10
-collectedAt: 2026-12-22
+collectedAt: 2026-12-23
 status: open
 autoCollected: true
 collectedFrom: greenhouse
 required:
+  - causal-inference
   - ml-fundamentals
   - paper-writing
   - python
   - sql
+  - time-series-ml
 preferred: []
 role: data-scientist
 degree: bachelor

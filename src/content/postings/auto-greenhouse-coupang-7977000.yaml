@@ -9,19 +9,23 @@ employmentType: 정규직
 location: Mountain View, USA
 source: https://www.coupang.jobs/en/jobs/?gh_jid=7977000
 postedAt: 2026-12-22
-collectedAt: 2026-12-22
+collectedAt: 2026-12-23
 status: open
 autoCollected: true
 collectedFrom: greenhouse
 required:
-  - data-pipeline
-  - docker
+  - java-jvm
   - ml-fundamentals
   - python
-  - pytorch
-  - sql
   - statistics
-preferred: []
+preferred:
+  - classical-ml
+  - cloud-aws
+  - cloud-gcp
+  - data-warehouse
+  - mlops-tooling
+  - pytorch
+  - tensorflow-jax
 role: ml-engineer
 degree: bachelor
 yearsMin: 7

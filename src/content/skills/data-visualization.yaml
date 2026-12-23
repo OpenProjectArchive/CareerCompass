@@ -1,7 +1,7 @@
 name: 결과 시각화
 category: research
 weight: important
-aliases: [시각화, visualization, matplotlib, 그래프, figure, 토포맵]
+aliases: [시각화, visualization, matplotlib, seaborn, plotly, 토포맵, 결과 그래프]
 summary: >-
   분석 결과를 남이 이해할 수 있게 그리는 능력. 논문 figure와 사내 보고 모두에 쓰이고,
   포트폴리오의 설득력을 가장 크게 좌우하는 요소이기도 합니다.

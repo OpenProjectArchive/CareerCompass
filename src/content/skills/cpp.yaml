@@ -1,0 +1,19 @@
+name: C++
+category: programming
+weight: nice
+aliases: [C++, 씨쁠쁠, STL, RAII, CUDA, 커널 작성]
+summary: >-
+  성능이 중요한 곳에서 여전히 쓰입니다. 자율주행·로보틱스·의료기기·추론 엔진 공고에서 요구되고,
+  신호처리를 실시간으로 돌려야 하는 자리에서도 나옵니다.
+howToPrepare:
+  - 메모리 소유권을 누가 갖는지 항상 의식하는 습관을 들인다. 스마트 포인터는 그 결과지 시작이 아니다.
+  - 파이썬으로 짠 신호처리 루틴 하나를 C++로 옮겨 속도를 비교해본다. 포트폴리오에 바로 쓸 수 있다.
+  - CUDA까지 간다면 메모리 계층과 커널 실행 구성을 이해하는 데 시간을 쓴다.
+provenBy:
+  - 성능을 수치로 비교한 구현 저장소
+  - 실시간 제약을 만족시킨 코드와 측정 결과
+resources:
+  - title: cppreference
+    url: https://en.cppreference.com/w/
+    type: docs
+relatedSkills: [embedded-firmware, realtime-bci, model-optimization]

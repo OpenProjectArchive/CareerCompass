@@ -1,0 +1,15 @@
+name: 추천 시스템
+category: ml
+weight: important
+aliases: [추천 시스템, recommender, recommendation system, collaborative filtering, 협업 필터링, ranking model, 랭킹 모델, CTR prediction, personalization, 개인화, retrieval and ranking]
+summary: >-
+  사용자에게 무엇을 보여줄지 정하는 모델. 커머스·콘텐츠 회사의 ML 공고에서 가장 큰 비중을 차지하고,
+  국내 대기업 ML 채용도 상당수가 여기입니다.
+howToPrepare:
+  - 후보 생성(retrieval)과 순위 결정(ranking)이 왜 나뉘어 있는지, 각 단계의 제약이 무엇인지 설명한다.
+  - 오프라인 지표(NDCG, AUC)가 좋아도 온라인 지표가 나빠지는 경우를 안다. 이게 이 분야의 핵심 난제다.
+  - 콜드 스타트와 피드백 루프 문제를 어떻게 다루는지 자기 생각을 정리해둔다.
+provenBy:
+  - 공개 데이터로 retrieval·ranking 2단계를 모두 구현한 프로젝트
+  - 오프라인 지표와 가정한 온라인 효과를 분리해 논의한 기록
+relatedSkills: [ab-testing, data-pipeline, ml-fundamentals]

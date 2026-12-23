@@ -3,21 +3,24 @@
 # 손으로 관리하고 싶으면 autoCollected 를 false 로 바꾸세요 — 그러면 수집기가 건드리지 않습니다.
 company: 크래프톤
 title: "[AI Transformation Dept.] AX Platform Engineer (7년 이상)"
-track: dev
+track: ml
 level: unknown
 employmentType: 정규직
 location: Seoul; Seoul, South Korea
 source: https://job-boards.greenhouse.io/krafton/jobs/8862959002
 postedAt: 2026-12-08
-collectedAt: 2026-12-22
+collectedAt: 2026-12-23
 status: open
 autoCollected: true
 collectedFrom: greenhouse
 required:
+  - ci-cd
   - cs-fundamentals
-  - data-pipeline
-  - docker
+  - distributed-systems
+  - kubernetes
+  - rag-retrieval
   - sql
+  - transformers-llm
 preferred: []
 role: ml-engineer
 yearsMin: 6

@@ -9,14 +9,21 @@ employmentType: 정규직
 location: Mountain View, California, USA
 source: https://careers.withwaymo.com/jobs?gh_jid=7438328
 postedAt: 2026-12-07
-collectedAt: 2026-12-22
+collectedAt: 2026-12-23
 status: open
 autoCollected: true
 collectedFrom: greenhouse
 required:
-  - data-pipeline
+  - cloud-gcp
+  - cpp
+  - data-quality
+  - data-warehouse
+  - java-jvm
+  - nosql
   - python
+  - spark-bigdata
   - sql
+  - streaming-kafka
 preferred: []
 role: data-engineer
 yearsMin: 6

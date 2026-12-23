@@ -3,17 +3,20 @@
 # 손으로 관리하고 싶으면 autoCollected 를 false 로 바꾸세요 — 그러면 수집기가 건드리지 않습니다.
 company: Snowflake
 title: Senior Software Engineer - Snowflake Feature Store
-track: data
+track: ml
 level: senior
 employmentType: 정규직
 location: US-WA-Bellevue
 source: https://jobs.ashbyhq.com/snowflake/3744bda5-c74a-4fa0-abb2-73da7fcfef09
 postedAt: 2026-09-15
-collectedAt: 2026-12-22
+collectedAt: 2026-12-23
 status: open
 autoCollected: true
 collectedFrom: ashby
 required:
+  - classical-ml
+  - feature-store
+  - java-jvm
   - ml-fundamentals
   - python
   - sql

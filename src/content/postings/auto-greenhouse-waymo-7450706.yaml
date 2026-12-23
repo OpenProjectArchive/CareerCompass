@@ -9,14 +9,18 @@ employmentType: 정규직
 location: Mountain View, California, United States; San Francisco, California, United States
 source: https://careers.withwaymo.com/jobs?gh_jid=7450706
 postedAt: 2026-12-07
-collectedAt: 2026-12-22
+collectedAt: 2026-12-23
 status: open
 autoCollected: true
 collectedFrom: greenhouse
 required:
+  - autonomous-driving
+  - computer-vision
+  - cpp
   - ml-fundamentals
   - python
   - pytorch
+  - tensorflow-jax
 preferred: []
 role: signal-processing
 degree: bachelor

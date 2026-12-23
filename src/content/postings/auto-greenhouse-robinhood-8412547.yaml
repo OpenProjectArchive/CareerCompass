@@ -9,13 +9,14 @@ employmentType: 인턴
 location: Chicago, IL; Menlo Park, CA
 source: https://boards.greenhouse.io/robinhood/jobs/8412547?t=gh_src=&gh_jid=8412547
 postedAt: 2026-12-01
-collectedAt: 2026-12-22
+collectedAt: 2026-12-23
 status: open
 autoCollected: true
 collectedFrom: greenhouse
 required:
-  - data-pipeline
+  - bi-dashboards
   - python
+  - spark-bigdata
   - sql
 preferred: []
 degree: bachelor

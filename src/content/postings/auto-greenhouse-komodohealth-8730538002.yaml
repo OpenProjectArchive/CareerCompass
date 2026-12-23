@@ -3,18 +3,23 @@
 # 손으로 관리하고 싶으면 autoCollected 를 false 로 바꾸세요 — 그러면 수집기가 건드리지 않습니다.
 company: Komodo Health
 title: "Senior Consultant, Analytics Consulting "
-track: data
+track: ml
 level: senior
 employmentType: 정규직
 location: United States
 source: https://job-boards.greenhouse.io/komodohealth/jobs/8730538002
 postedAt: 2026-12-09
-collectedAt: 2026-12-22
+collectedAt: 2026-12-23
 status: open
 autoCollected: true
 collectedFrom: greenhouse
 required:
+  - cloud-aws
+  - cloud-azure
+  - cloud-gcp
+  - computer-vision
   - data-visualization
+  - healthcare-data
   - ml-fundamentals
   - python
   - sql

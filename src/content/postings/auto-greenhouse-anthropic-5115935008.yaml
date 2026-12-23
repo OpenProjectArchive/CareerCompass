@@ -9,15 +9,21 @@ employmentType: 연구원
 location: London, UK
 source: https://job-boards.greenhouse.io/anthropic/jobs/5115935008
 postedAt: 2026-12-10
-collectedAt: 2026-12-22
+collectedAt: 2026-12-23
 status: open
 autoCollected: true
 collectedFrom: greenhouse
 required:
+  - cpp
+  - kubernetes
   - ml-fundamentals
   - paper-writing
   - python
   - pytorch
+  - reinforcement-learning
+  - rust
+  - tensorflow-jax
+  - transformers-llm
 preferred: []
 role: research-engineer
 degree: bachelor

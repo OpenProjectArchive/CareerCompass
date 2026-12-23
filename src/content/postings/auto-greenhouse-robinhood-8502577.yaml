@@ -3,20 +3,21 @@
 # 손으로 관리하고 싶으면 autoCollected 를 false 로 바꾸세요 — 그러면 수집기가 건드리지 않습니다.
 company: Robinhood
 title: Senior Data Scientist, Brokerage
-track: data
+track: ml
 level: senior
 employmentType: 정규직
 location: Menlo Park, CA; New York, NY
 source: https://boards.greenhouse.io/robinhood/jobs/8502577?t=gh_src=&gh_jid=8502577
 postedAt: 2026-12-21
-collectedAt: 2026-12-22
+collectedAt: 2026-12-23
 status: open
 autoCollected: true
 collectedFrom: greenhouse
 required:
-  - data-pipeline
+  - causal-inference
   - ml-fundamentals
   - python
+  - recommender-systems
   - sql
 preferred: []
 role: data-scientist

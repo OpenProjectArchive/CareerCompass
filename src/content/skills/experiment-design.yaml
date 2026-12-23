@@ -1,7 +1,7 @@
 name: 실험 설계
 category: research
 weight: important
-aliases: [실험설계, experiment design, 프로토콜, IRB, 피험자 모집, 데이터 수집]
+aliases: [실험설계, experiment design, 실험 프로토콜, 피험자 모집, 대조 조건, counterbalancing, 사전 등록, preregistration]
 summary: >-
   자극 설계, 조건 균형, 시행 수 산정, 피험자 모집과 IRB. 분석만 해본 지원자와
   데이터를 직접 만들어본 지원자는 면접에서 금방 갈립니다. 데이터 수집까지 해봤다면

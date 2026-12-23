@@ -1,0 +1,15 @@
+name: 스파이크 소팅 · 신경 디코딩
+category: signal
+weight: important
+aliases: [spike sorting, 스파이크 소팅, neural decoding, 신경 디코딩, single unit, 단일 세포 기록, multi-unit, 전극 어레이, Utah array, Neuropixels, firing rate, 발화율, 침습 BCI, intracortical]
+summary: >-
+  뇌에 꽂은 전극에서 나온 신호를 개별 뉴런 단위로 분리하고 의도를 읽어내는 일.
+  침습형 BCI 회사의 핵심 역량이고, 비침습 EEG와는 다루는 기술이 꽤 다릅니다.
+howToPrepare:
+  - 공개 전기생리 데이터로 스파이크 검출부터 클러스터링까지 한 번 끝까지 해본다. Neuropixels 공개 데이터가 접근하기 좋다.
+  - 드리프트와 전극 이동 때문에 같은 뉴런이 달라 보이는 문제를 겪어본다. 실제 현장의 핵심 난제다.
+  - 디코더 성능을 오프라인과 온라인(폐루프)에서 나눠 생각한다. 둘은 전혀 다른 숫자가 나온다.
+provenBy:
+  - 공개 데이터로 소팅 파이프라인을 구현하고 품질 지표를 보고한 저장소
+  - 디코딩 정확도를 시간 경과에 따라 측정한 기록
+relatedSkills: [signal-processing-fundamentals, realtime-bci, neuroscience-basics]

@@ -1,0 +1,19 @@
+name: 추론 서빙 · 최적화
+category: ml
+weight: important
+aliases: [vLLM, TensorRT, Triton Inference, inference server, 추론 서버, 서빙, model serving, TorchServe, KV cache, continuous batching, 추론 지연, inference latency]
+summary: >-
+  학습된 모델을 실제 트래픽 아래에서 돌리는 일. ML 엔지니어 공고에서 학습 역량보다 이쪽을
+  더 비중 있게 보는 자리가 많습니다. 지연과 비용이 곧 제품 품질이기 때문입니다.
+howToPrepare:
+  - 같은 모델을 순진하게 서빙했을 때와 배칭·KV 캐시를 적용했을 때의 처리량 차이를 직접 측정한다.
+  - p50이 아니라 p99 지연을 본다. 평균만 보면 실제 사용자 경험을 놓친다.
+  - GPU 메모리에서 가중치·활성값·KV 캐시가 각각 얼마를 쓰는지 계산할 수 있게 한다.
+provenBy:
+  - 처리량·지연·비용을 최적화 전후로 비교한 벤치마크 기록
+  - 부하 테스트 결과와 그에 따른 설정 변경 근거
+resources:
+  - title: vLLM 문서
+    url: https://docs.vllm.ai/
+    type: docs
+relatedSkills: [model-optimization, kubernetes, distributed-training]

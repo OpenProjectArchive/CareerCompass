@@ -1,0 +1,15 @@
+name: 자율주행 · 로보틱스 도메인
+category: domain
+weight: nice
+aliases: [autonomous driving, 자율주행, self-driving, robotics, 로보틱스, perception stack, 인지 시스템, motion planning, 경로 계획, functional safety, 주행 시뮬레이션]
+summary: >-
+  이 사이트가 수집한 공고에서 비중이 큰 분야입니다. 신호처리·센서·실시간 처리 역량이
+  그대로 쓰이는데도 지원을 안 해보는 경우가 많아, 생각보다 열려 있는 길입니다.
+howToPrepare:
+  - 인지·예측·계획·제어로 이어지는 스택 구조를 이해한다. 자기가 어디에 맞는지부터 정해야 한다.
+  - 안전이 성능보다 우선한다는 업계 특성을 이해한다. "정확도 99%"가 왜 부족한지 설명할 수 있어야 한다.
+  - 시뮬레이션에서의 검증이 왜 핵심인지, 실제 주행 데이터와 어떻게 다른지 안다.
+provenBy:
+  - 센서 데이터를 다룬 인지 관련 프로젝트
+  - 안전·실패 사례를 중심으로 분석한 기록
+relatedSkills: [computer-vision, sensor-fusion, reinforcement-learning]

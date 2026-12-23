@@ -9,15 +9,17 @@ employmentType: 정규직
 location: USA - Remote
 source: https://jobs.ashbyhq.com/Deepgram/7cf277bc-a192-4007-a77a-fafbf8276a5e
 postedAt: 2026-08-23
-collectedAt: 2026-12-22
+collectedAt: 2026-12-23
 status: open
 autoCollected: true
 collectedFrom: ashby
 required:
+  - generative-models
   - ml-fundamentals
   - python
   - pytorch
-preferred: []
+preferred:
+  - speech-ml
 role: research-scientist
 degree: phd
 wantsPublications: true

@@ -9,15 +9,17 @@ employmentType: 인턴
 location: Seoul
 source: https://job-boards.greenhouse.io/krafton/jobs/8401231002
 postedAt: 2026-11-18
-collectedAt: 2026-12-22
+collectedAt: 2026-12-23
 status: open
 autoCollected: true
 collectedFrom: greenhouse
 required:
   - cs-fundamentals
   - data-pipeline
+  - distributed-training
   - experiment-design
   - paper-writing
+  - transformers-llm
 preferred: []
 role: research-scientist
 degree: phd

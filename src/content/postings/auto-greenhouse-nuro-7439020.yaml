@@ -9,14 +9,20 @@ employmentType: 연구원
 location: Mountain View, California (HQ)
 source: https://nuro.ai/careersitem?gh_jid=7439020
 postedAt: 2026-12-17
-collectedAt: 2026-12-22
+collectedAt: 2026-12-23
 status: open
 autoCollected: true
 collectedFrom: greenhouse
 required:
+  - autonomous-driving
+  - cpp
+  - generative-models
+  - llm-finetuning
   - ml-fundamentals
   - python
   - pytorch
+  - reinforcement-learning
+  - transformers-llm
 preferred: []
 role: research-scientist
 degree: phd

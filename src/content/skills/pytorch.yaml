@@ -1,7 +1,7 @@
 name: PyTorch
 category: ml
 weight: core
-aliases: [파이토치, torch, TensorFlow, 딥러닝 프레임워크]
+aliases: [파이토치, torch, PyTorch Lightning, torchvision]
 summary: >-
   딥러닝 구현의 기본 도구. 연구직·엔지니어직 가릴 것 없이 거의 모든 ML 공고에 등장합니다.
   "써봤다"가 아니라 "학습 루프를 직접 짜고 디버깅할 수 있다" 수준을 요구합니다.

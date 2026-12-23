@@ -3,20 +3,23 @@
 # 손으로 관리하고 싶으면 autoCollected 를 false 로 바꾸세요 — 그러면 수집기가 건드리지 않습니다.
 company: Snowflake
 title: Software Engineer Intern AI/ML - Warsaw (2027)
-track: data
+track: ml
 level: intern
 employmentType: 인턴
 location: PL-Warsaw-Lixa C
 source: https://jobs.ashbyhq.com/snowflake/418a8f32-1658-47d9-9450-ed3a6e947215
 postedAt: 2026-10-12
-collectedAt: 2026-12-22
+collectedAt: 2026-12-23
 status: open
 autoCollected: true
 collectedFrom: ashby
 required:
-  - data-pipeline
+  - ci-cd
+  - java-jvm
+  - llm-inference-serving
   - python
   - pytorch
+  - tensorflow-jax
 preferred: []
 role: ml-engineer
 yearsMin: 0

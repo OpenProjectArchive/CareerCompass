@@ -1,0 +1,17 @@
+name: 인프라 코드화 (IaC)
+category: programming
+weight: nice
+aliases: [Terraform, 테라폼, infrastructure as code, IaC, CloudFormation, Pulumi, Ansible, 인프라 코드]
+summary: >-
+  인프라를 손으로 클릭하지 않고 코드로 정의하는 방식. 플랫폼·인프라 직무 공고에서 요구되고,
+  ML 플랫폼 팀 공고에도 자주 들어갑니다.
+howToPrepare:
+  - 상태 파일(state)이 무엇이고 왜 공유 저장소에 둬야 하는지 이해한다. 여기서 사고가 가장 많이 난다.
+  - 작은 리소스 하나를 코드로 만들고 지워본다. plan과 apply의 차이를 몸으로 안다.
+provenBy:
+  - 인프라 정의가 코드로 남아 있는 저장소
+resources:
+  - title: Terraform 문서
+    url: https://developer.hashicorp.com/terraform/docs
+    type: docs
+relatedSkills: [cloud-aws, ci-cd, kubernetes]

@@ -40,31 +40,31 @@ const recent = [...postings]
 <BaseLayout title="CareerCompass" section="home">
   <section class="mb-12">
     <h1 class="text-4xl font-bold tracking-tight sm:text-5xl">
-      이 직무는 실제로<br class="hidden sm:block" /> 무엇을 요구하나
+      직무별 요구 역량<br class="hidden sm:block" /> 정량 분석
     </h1>
     <p class="mt-5 max-w-2xl text-lg leading-relaxed text-ink-2">
-      채용공고 {postings.length}건에서 요구 학위·경력·역량·전형을 뽑아냈습니다. 직무를 고르면
-      박사를 몇 건이나 요구하는지, 어떤 역량이 자격요건에 가장 자주 걸리는지, 포트폴리오로
-      무엇을 내야 하는지가 숫자로 나옵니다.
+      채용공고 {postings.length}건에서 요구 학위·경력·역량·전형 단계를 추출해 집계했습니다.
+      직무를 선택하면 학위 요구 분포, 자격요건 기준 역량 순위, 제출물 요구 비율을
+      수치로 확인할 수 있습니다.
     </p>
     <div class="mt-7 flex flex-wrap gap-3">
       <a
         href={href('/roles')}
         class="rounded-lg bg-accent px-5 py-2.5 font-medium text-white transition-colors hover:bg-accent-hover"
       >
-        직무별로 보기
+        직무별 분석
       </a>
       <a
         href={href('/checklist')}
         class="rounded-lg border border-line-strong px-5 py-2.5 font-medium text-ink-1 transition-colors hover:bg-surface-2"
       >
-        내 준비 점검하기
+        준비도 진단
       </a>
       <a
         href={href('/sources')}
         class="rounded-lg border border-line-strong px-5 py-2.5 font-medium text-ink-1 transition-colors hover:bg-surface-2"
       >
-        공고 찾는 곳
+        공고 출처
       </a>
     </div>
   </section>
@@ -129,9 +129,9 @@ const recent = [...postings]
   <section class="mb-14 grid grid-cols-2 gap-4 lg:grid-cols-4">
     <StatTile label="수집된 공고" value={postings.length} unit="건" hint={`모집 중 ${openCount}건`} />
     <StatTile label="정리된 역량" value={skills.length} unit="개" hint="공고에서 추출·분류" />
-    <StatTile label="직무 트랙" value={tracks.length} unit="개" hint="트랙마다 준비 순서가 다릅니다" />
+    <StatTile label="직무 트랙" value={tracks.length} unit="개" hint="트랙별 준비 경로 상이" />
     <StatTile
-      label="가장 많이 요구된 역량"
+      label="요구 빈도 1위 역량"
       value={top?.total ?? 0}
       unit="건"
       hint={top ? top.skill.data.name : '공고를 추가하면 계산됩니다'}
@@ -139,7 +139,7 @@ const recent = [...postings]
   </section>
 
   <section class="mb-14">
-    <h2 class="text-2xl font-bold tracking-tight">직무별로 요구가 다릅니다</h2>
+    <h2 class="text-2xl font-bold tracking-tight">직무별 요구사항 비교</h2>
     <p class="mt-2 max-w-2xl text-ink-2">
       같은 ML 모델을 다뤄도 리서치 사이언티스트는 논문을, ML 엔지니어는 장애 대응을 봅니다.
       아래는 수집된 공고 제목에서 실제로 분류한 직무입니다.
@@ -189,7 +189,7 @@ const recent = [...postings]
   </section>
 
   <section class="mb-14">
-    <h2 class="text-2xl font-bold tracking-tight">어느 트랙으로 갈 것인가</h2>
+    <h2 class="text-2xl font-bold tracking-tight">직무 트랙</h2>
     <p class="mt-2 max-w-2xl text-ink-2">
       같은 "AI 직무"라도 연구직과 엔지니어직은 요구사항이 다릅니다. 먼저 트랙을 정하고 그
       트랙의 로드맵을 따라가는 편이 빠릅니다.
@@ -224,7 +224,7 @@ const recent = [...postings]
 
   <section class="mb-14 grid gap-10 lg:grid-cols-[1.4fr_1fr] lg:gap-12">
     <div>
-      <h2 class="text-2xl font-bold tracking-tight">가장 많이 요구되는 역량</h2>
+      <h2 class="text-2xl font-bold tracking-tight">요구 빈도 상위 역량</h2>
       <p class="mt-2 text-ink-2">
         자격요건에 걸린 것과 우대사항에 걸린 것을 나눠서 셉니다. 자격요건 쪽이 긴 역량부터
         손대는 게 효율적입니다.
@@ -242,7 +242,7 @@ const recent = [...postings]
     </div>
 
     <div>
-      <h2 class="text-2xl font-bold tracking-tight">무엇을 묻고 있나</h2>
+      <h2 class="text-2xl font-bold tracking-tight">요구 역량의 영역별 분포</h2>
       <p class="mt-2 text-ink-2">요구사항이 어느 영역에 몰려 있는지 봅니다.</p>
       <div class="mt-6">
         <CategoryBar data={byCategory} />

@@ -3,18 +3,27 @@
 # 손으로 관리하고 싶으면 autoCollected 를 false 로 바꾸세요 — 그러면 수집기가 건드리지 않습니다.
 company: Snowflake
 title: Senior Solutions Engineer
-track: data
+track: dev
 level: senior
 employmentType: 정규직
 location: KR-Seoul
 source: https://jobs.ashbyhq.com/snowflake/c82c0fbd-8d59-4a07-8023-3f559acf9c19
 postedAt: 2026-12-09
-collectedAt: 2026-12-22
+collectedAt: 2026-12-23
 status: open
 autoCollected: true
 collectedFrom: ashby
 required:
+  - bi-dashboards
+  - cloud-aws
+  - cloud-azure
+  - cloud-gcp
+  - customer-facing
+  - data-modeling
   - data-pipeline
+  - data-warehouse
+  - java-jvm
+  - mlops-tooling
   - python
   - sql
 preferred: []

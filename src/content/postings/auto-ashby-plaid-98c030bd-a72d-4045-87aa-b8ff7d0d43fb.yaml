@@ -3,19 +3,25 @@
 # 손으로 관리하고 싶으면 autoCollected 를 false 로 바꾸세요 — 그러면 수집기가 건드리지 않습니다.
 company: Plaid
 title: Senior Analytics Engineer
-track: dev
+track: data
 level: senior
 employmentType: 정규직
 location: San Francisco HQ
 source: https://jobs.ashbyhq.com/plaid/98c030bd-a72d-4045-87aa-b8ff7d0d43fb
 postedAt: 2026-10-16
-collectedAt: 2026-12-22
+collectedAt: 2026-12-23
 status: open
 autoCollected: true
 collectedFrom: ashby
 required:
+  - cloud-aws
+  - cloud-gcp
   - cs-fundamentals
+  - data-modeling
+  - data-warehouse
+  - dbt-analytics-engineering
   - python
+  - spark-bigdata
   - sql
   - statistics
 preferred: []

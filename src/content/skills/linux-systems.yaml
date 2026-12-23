@@ -1,0 +1,15 @@
+name: Linux · 시스템
+category: programming
+weight: important
+aliases: [Linux, 리눅스, bash, shell scripting, 셸 스크립트, 프로세스 관리, systemd, 메모리 관리, 파일 시스템, strace, 서버 운영]
+summary: >-
+  서버가 돌아가는 바닥. GPU 서버를 쓰는 연구실 경험이 있다면 이미 상당 부분 갖고 있지만,
+  "왜 느린가"를 추적해본 경험이 있는지가 갈림길입니다.
+howToPrepare:
+  - 프로세스·메모리·디스크·네트워크를 각각 어떤 명령으로 들여다보는지 손에 익힌다.
+  - 느린 프로그램의 원인을 추적해본다. CPU인지 I/O인지 구분하는 것부터 시작한다.
+  - 셸 스크립트로 반복 작업을 자동화해본다. 연구 환경에서 바로 쓸모가 있다.
+provenBy:
+  - 성능 문제를 진단하고 원인을 특정한 기록
+  - 서버 환경을 직접 구성하고 운영한 경험
+relatedSkills: [docker, cs-fundamentals, python]

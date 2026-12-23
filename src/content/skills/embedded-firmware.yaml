@@ -1,0 +1,15 @@
+name: 임베디드 · 펌웨어
+category: programming
+weight: nice
+aliases: [임베디드, embedded system, 펌웨어, firmware, RTOS, 마이크로컨트롤러, microcontroller, STM32, I2C, SPI, UART, 베어메탈, 저전력 설계]
+summary: >-
+  기기 안에서 도는 소프트웨어. 웨어러블 EEG, 의료기기, 로보틱스 공고의 핵심이고,
+  신경신호를 실제 하드웨어에서 측정하는 자리라면 반드시 나옵니다.
+howToPrepare:
+  - 보드 하나를 사서 센서를 붙이고 데이터를 받아본다. 타이밍과 노이즈를 직접 겪는 게 전부다.
+  - 인터럽트와 DMA가 왜 필요한지 실시간 샘플링을 직접 해보며 이해한다.
+  - 전력 소비를 측정해본다. 웨어러블 쪽에서는 이게 제품을 가른다.
+provenBy:
+  - 센서에서 데이터를 받아 처리까지 완성한 하드웨어 프로젝트
+  - 샘플링 지터나 전력 소비를 측정한 기록
+relatedSkills: [cpp, realtime-bci, signal-processing-fundamentals]

@@ -9,14 +9,18 @@ employmentType: 정규직
 location: San Francisco, CA | New York City, NY | Seattle, WA
 source: https://job-boards.greenhouse.io/anthropic/jobs/5110511008
 postedAt: 2026-12-10
-collectedAt: 2026-12-22
+collectedAt: 2026-12-23
 status: open
 autoCollected: true
 collectedFrom: greenhouse
 required:
+  - ci-cd
   - docker
   - git
+  - kubernetes
   - python
+  - rust
+  - technical-leadership
 preferred: []
 role: backend
 degree: bachelor

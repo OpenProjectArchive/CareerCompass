@@ -3,20 +3,24 @@
 # 손으로 관리하고 싶으면 autoCollected 를 false 로 바꾸세요 — 그러면 수집기가 건드리지 않습니다.
 company: 크래프톤
 title: "[Infra Div.] 클라우드·네트워크 보안 대응 엔지니어 (5~8년)"
-track: ml
+track: dev
 level: unknown
 employmentType: 정규직
 location: Seoul; Seoul, South Korea
 source: https://job-boards.greenhouse.io/krafton/jobs/8931497002
 postedAt: 2026-11-08
-collectedAt: 2026-12-22
+collectedAt: 2026-12-23
 status: open
 autoCollected: true
 collectedFrom: greenhouse
 required:
+  - cloud-aws
+  - cloud-azure
+  - cloud-gcp
   - cs-fundamentals
-  - experiment-design
   - sql
+  - terraform-iac
+  - transformers-llm
 preferred: []
 yearsMin: 5
 wantsPortfolio: true

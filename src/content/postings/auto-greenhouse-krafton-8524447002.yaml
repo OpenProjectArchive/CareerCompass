@@ -3,21 +3,34 @@
 # 손으로 관리하고 싶으면 autoCollected 를 false 로 바꾸세요 — 그러면 수집기가 건드리지 않습니다.
 company: 크래프톤
 title: "[AI Frontier Div.] AI Native Full Stack Engineer (10년 이상)"
-track: dev
+track: ml
 level: unknown
 employmentType: 정규직
 location: Seoul
 source: https://job-boards.greenhouse.io/krafton/jobs/8524447002
 postedAt: 2026-10-30
-collectedAt: 2026-12-22
+collectedAt: 2026-12-23
 status: open
 autoCollected: true
 collectedFrom: greenhouse
 required:
+  - ci-cd
+  - cloud-aws
+  - cloud-azure
+  - cloud-gcp
   - data-pipeline
   - docker
+  - java-jvm
+  - kubernetes
+  - llm-inference-serving
+  - nosql
   - python
+  - rag-retrieval
+  - react-frontend
   - sql
+  - technical-leadership
+  - terraform-iac
+  - typescript-javascript
 preferred: []
 role: ml-engineer
 yearsMin: 10

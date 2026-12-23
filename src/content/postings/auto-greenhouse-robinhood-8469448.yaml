@@ -9,15 +9,21 @@ employmentType: 정규직
 location: Menlo Park, CA
 source: https://boards.greenhouse.io/robinhood/jobs/8469448?t=gh_src=&gh_jid=8469448
 postedAt: 2026-12-17
-collectedAt: 2026-12-22
+collectedAt: 2026-12-23
 status: open
 autoCollected: true
 collectedFrom: greenhouse
 required:
-  - data-pipeline
+  - ci-cd
+  - cloud-aws
+  - cloud-azure
+  - cloud-gcp
   - docker
   - git
+  - kubernetes
+  - nosql
   - sql
+  - streaming-kafka
 preferred: []
 role: backend
 degree: bachelor
