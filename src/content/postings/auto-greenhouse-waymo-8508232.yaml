@@ -8,15 +8,15 @@ level: intern
 employmentType: 인턴
 location: Mountain View, California
 source: https://careers.withwaymo.com/jobs?gh_jid=8508232
-postedAt: 2026-12-22
-collectedAt: 2026-12-23
+postedAt: 2026-12-23
+collectedAt: 2026-12-24
 status: open
 autoCollected: true
 collectedFrom: greenhouse
 required:
   - autonomous-driving
   - computer-vision
-  - generative-models
+  - ml-fundamentals
   - python
   - pytorch
   - tensorflow-jax
