@@ -3,6 +3,12 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
+  # 수집 워크플로가 GITHUB_TOKEN 으로 푸시한 커밋은 위의 push 를 발생시키지 않습니다.
+  # 그래서 수집이 끝나면 따로 이어서 배포합니다.
+  workflow_run:
+    workflows: ['Collect job postings']
+    types: [completed]
+    branches: [main]
   # Actions 탭에서 손으로도 돌릴 수 있게
   workflow_dispatch:
 
@@ -19,6 +25,8 @@ concurrency:
 
 jobs:
   build:
+    # 수집이 실패했으면 배포하지 않습니다.
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     steps:
       - name: 저장소 체크아웃
