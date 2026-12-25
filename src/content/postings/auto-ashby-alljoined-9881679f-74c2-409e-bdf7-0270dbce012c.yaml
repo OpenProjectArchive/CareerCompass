@@ -9,7 +9,7 @@ employmentType: 정규직
 location: San Francisco
 source: https://jobs.ashbyhq.com/alljoined/9881679f-74c2-409e-bdf7-0270dbce012c
 postedAt: 2025-11-22
-collectedAt: 2026-12-24
+collectedAt: 2026-12-25
 status: open
 autoCollected: true
 collectedFrom: ashby
@@ -19,9 +19,9 @@ required:
   - ml-fundamentals
   - mne-python
   - neuroscience-basics
-  - paper-writing
   - python
   - pytorch
+  - reinforcement-learning
 preferred: []
 role: research-scientist
 degree: phd

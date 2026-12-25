@@ -9,8 +9,8 @@ employmentType: 인턴
 location: San Francisco, New York City, Seattle
 source: https://stripe.com/jobs/search?gh_jid=8328662
 postedAt: 2026-12-15
-collectedAt: 2026-12-23
-status: closed
+collectedAt: 2026-12-25
+status: open
 autoCollected: true
 collectedFrom: greenhouse
 required:
