@@ -9,8 +9,8 @@ employmentType: 정규직
 location: Hybrid - San Francisco, New York City
 source: https://job-boards.greenhouse.io/vercel/jobs/5649459004
 postedAt: 2026-12-17
-collectedAt: 2026-12-24
-status: closed
+collectedAt: 2026-12-26
+status: open
 autoCollected: true
 collectedFrom: greenhouse
 required:
