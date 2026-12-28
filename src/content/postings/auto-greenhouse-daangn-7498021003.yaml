@@ -2,14 +2,14 @@
 # 직접 고치면 다음 수집 때 덮어쓰입니다.
 # 손으로 관리하고 싶으면 autoCollected 를 false 로 바꾸세요 — 그러면 수집기가 건드리지 않습니다.
 company: 당근
-title: Software Engineer, Machine Learning - ML 인프라
+title: Software Engineer, Machine Learning - AI 인프라
 track: ml
 level: unknown
 employmentType: 정규직
 location: SEOUL
 source: https://about.daangn.com?gh_jid=7498021003
-postedAt: 2026-12-18
-collectedAt: 2026-12-27
+postedAt: 2026-12-27
+collectedAt: 2026-12-28
 status: open
 autoCollected: true
 collectedFrom: greenhouse
