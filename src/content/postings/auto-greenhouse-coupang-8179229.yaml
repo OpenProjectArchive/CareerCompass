@@ -2,14 +2,14 @@
 # 직접 고치면 다음 수집 때 덮어쓰입니다.
 # 손으로 관리하고 싶으면 autoCollected 를 false 로 바꾸세요 — 그러면 수집기가 건드리지 않습니다.
 company: 쿠팡
-title: Senior Director, Machine Learning Engineering-Eats
+title: Director, Machine Learning Engineering-Eats
 track: ml
 level: senior
 employmentType: 정규직
 location: Shanghai, China
 source: https://www.coupang.jobs/en/jobs/?gh_jid=8179229
-postedAt: 2026-12-03
-collectedAt: 2026-12-29
+postedAt: 2026-12-29
+collectedAt: 2026-12-30
 status: open
 autoCollected: true
 collectedFrom: greenhouse
