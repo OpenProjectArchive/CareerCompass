@@ -9,8 +9,8 @@ employmentType: 인턴
 location: Singapore
 source: https://stripe.com/jobs/search?gh_jid=8130883
 postedAt: 2026-12-15
-collectedAt: 2026-12-28
-status: closed
+collectedAt: 2026-12-31
+status: open
 autoCollected: true
 collectedFrom: greenhouse
 required:
