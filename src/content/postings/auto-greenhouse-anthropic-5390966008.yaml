@@ -2,14 +2,14 @@
 # 직접 고치면 다음 수집 때 덮어쓰입니다.
 # 손으로 관리하고 싶으면 autoCollected 를 false 로 바꾸세요 — 그러면 수집기가 건드리지 않습니다.
 company: Anthropic
-title: "Staff Software Engineer, GTM AI Engineering "
+title: Staff Software Engineer, GTM AI Engineering
 track: dev
 level: senior
 employmentType: 정규직
 location: Remote-Friendly (Travel-Required) | San Francisco, CA | Seattle, WA
 source: https://job-boards.greenhouse.io/anthropic/jobs/5390966008
-postedAt: 2026-12-10
-collectedAt: 2026-12-31
+postedAt: 2026-12-31
+collectedAt: 2027-01-01
 status: open
 autoCollected: true
 collectedFrom: greenhouse
