@@ -9,8 +9,8 @@ employmentType: 정규직
 location: Singapore
 source: https://stripe.com/jobs/search?gh_jid=8282171
 postedAt: 2026-12-20
-collectedAt: 2026-12-29
-status: closed
+collectedAt: 2027-01-02
+status: open
 autoCollected: true
 collectedFrom: greenhouse
 required:
